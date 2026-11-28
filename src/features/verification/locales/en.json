@@ -101,6 +101,8 @@
         "live": "Live"
       },
       "resubmitted": "Resubmitted",
+      "private": "Private",
+      "private_hint": "Catalog visible to the store's customers only",
       "owner_deletion": {
         "pending": "Owner is deleting their account",
         "completed": "Owner deleted their account"

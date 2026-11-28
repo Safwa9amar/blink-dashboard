@@ -101,6 +101,8 @@
         "live": "منشور"
       },
       "resubmitted": "أُعيد إرساله",
+      "private": "خاص",
+      "private_hint": "الكتالوج مرئي لعملاء المتجر فقط",
       "owner_deletion": {
         "pending": "المالك يحذف حسابه",
         "completed": "حُذف حساب المالك"

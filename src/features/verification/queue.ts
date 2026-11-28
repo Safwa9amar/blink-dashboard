@@ -309,6 +309,7 @@ function storeBasics(s: Rec, filter: StoreFilter) {
     views: [] as StoreView[],
     reviewNote,
     resubmitted: filter === "pending" && !!reviewNote,
+    visibility: s.visibility === "private" ? ("private" as const) : ("public" as const),
     ownerName: fullName(s.users),
     ownerPhone: isRecord(s.users) ? text(s.users.phone_number) : null,
     ownerDeletion: ownerDeletionOf(s.users),

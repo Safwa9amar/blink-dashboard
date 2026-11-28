@@ -169,6 +169,8 @@ export interface StoreRow {
   /** Sent back verbatim as `expected_updated_at`, so keep the raw string. */
   updated_at: string;
   users: UserRef | null;
+  /** Members-only catalog when "private". Absent before the column exists: read as "public". */
+  visibility?: "public" | "private";
   /** `store_products(count)` embed. */
   store_products?: { count: number }[] | null;
 }
@@ -236,6 +238,8 @@ export interface StoreQueueItem {
   reviewNote: string | null;
   /** Under review again after a rejection (it still carries the earlier note). */
   resubmitted: boolean;
+  /** Catalog visible to the store's customers only. Missing column / value = public. */
+  visibility: "public" | "private";
   ownerName: string;
   ownerPhone: string | null;
   /** The owner is deleting (or deleted) their account: the store can't be approved. */

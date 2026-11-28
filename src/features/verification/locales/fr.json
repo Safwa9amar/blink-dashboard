@@ -101,6 +101,8 @@
         "live": "En ligne"
       },
       "resubmitted": "Soumise à nouveau",
+      "private": "Privée",
+      "private_hint": "Catalogue visible uniquement par les clients de la boutique",
       "owner_deletion": {
         "pending": "Le propriétaire supprime son compte",
         "completed": "Compte du propriétaire supprimé"

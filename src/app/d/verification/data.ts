@@ -31,10 +31,11 @@ type Admin = Awaited<ReturnType<typeof createAdminClient>>;
 // also points at users): an owner leaving Blink can't have a store approved.
 const USER_COLS =
   "first_name, last_name, phone_number, account_deletion_requests!account_deletion_requests_user_id_fkey(status, created_at)";
+// "*" rather than a column list on purpose: `stores.visibility` ships with a
+// migration that may not be applied yet, and PostgREST fails the whole query on
+// an unknown column. With "*" a missing column is just an absent key (read as public).
 const STORE_SELECT = [
-  "id, owner_id, name, status, review_note, logo, image, gallery",
-  "location, city, wilaya, latitude, longitude, category_slugs, description",
-  "phone, whatsapp, email, hours, documents, document_review, created_at, updated_at",
+  "*",
   `users!stores_owner_id_fkey(${USER_COLS})`,
   "store_products(count)",
 ].join(", ");

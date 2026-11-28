@@ -98,6 +98,14 @@ export function StoreCard({
       badge={
         <>
           <Badge variant={STORE_FILTER_VARIANT[s.filter]}>{t(`stores.status.${s.filter}`)}</Badge>
+          {s.visibility === "private" && (
+            <span title={t("stores.private_hint")} className="inline-flex">
+              <Badge variant="primary">
+                <DashIcon name="lock" className="w-3 h-3 me-1 shrink-0" />
+                {t("stores.private")}
+              </Badge>
+            </span>
+          )}
           {s.resubmitted && <Badge variant="info">{t("stores.resubmitted")}</Badge>}
           {s.ownerDeletion && <Badge variant="danger">{t(`stores.owner_deletion.${s.ownerDeletion}`)}</Badge>}
           {s.filter === "live" && s.docSummary.pending > 0 && (
