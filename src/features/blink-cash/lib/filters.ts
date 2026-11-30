@@ -108,3 +108,37 @@ export const pageRange = (pageNo: number, size = LEDGER_PAGE_SIZE): [number, num
 ];
 
 export const pageCount = (total: number, size = LEDGER_PAGE_SIZE) => Math.max(1, Math.ceil(total / size));
+
+export const FLEXY_ORDER_STATUSES = ["pending", "sent", "unknown", "refunded", "failed", "rejected", "expired"] as const;
+export const FLEXY_KINDS = ["topup", "voucher"] as const;
+export const FLEXY_PAGE = 20;
+export const MERCHANT_WALLETS_PAGE = 20;
+
+export interface MerchantWalletFilters {
+  q: string;
+  status?: (typeof WALLET_STATUSES)[number];
+  page: number;
+}
+export function parseMerchantWalletFilters(sp: SearchParams): MerchantWalletFilters {
+  return { q: text(sp.q), status: pick(sp.status, WALLET_STATUSES), page: page(sp.page) };
+}
+
+export interface FlexyFilters {
+  q: string;
+  status?: (typeof FLEXY_ORDER_STATUSES)[number];
+  kind?: (typeof FLEXY_KINDS)[number];
+  /** YYYY-MM-DD, Algiers calendar day (inclusive). */
+  from?: string;
+  to?: string;
+  page: number;
+}
+export function parseFlexyFilters(sp: SearchParams): FlexyFilters {
+  return {
+    q: text(sp.q),
+    status: pick(sp.status, FLEXY_ORDER_STATUSES),
+    kind: pick(sp.kind, FLEXY_KINDS),
+    from: day(sp.from),
+    to: day(sp.to),
+    page: page(sp.page),
+  };
+}

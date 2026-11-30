@@ -13,6 +13,8 @@ export default async function BlinkCashLayout({ children }: { children: ReactNod
     { href: "/blink-cash", label: t("overview"), icon: "wallet" },
     { href: "/blink-cash/ledger", label: t("tab_ledger"), icon: "card" },
     { href: "/blink-cash/wallets", label: t("tab_wallets"), icon: "bank" },
+    { href: "/blink-cash/merchant-wallets", label: t("tab_merchant_wallets"), icon: "store" },
+    { href: "/blink-cash/flexy", label: t("tab_flexy"), icon: "phone" },
     { href: "/blink-cash/review", label: t("tab_review"), icon: "eye", count: review > 0 ? String(review) : undefined },
     { href: "/blink-cash/agents", label: t("agent_float"), icon: "store" },
     { href: "/blink-cash/dues", label: t("tab_dues"), icon: "dollar" },

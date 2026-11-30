@@ -19,3 +19,6 @@ export { Offers } from "./components/offers";
 export { SettingsFormView } from "./components/settings-form";
 export { Audit } from "./components/audit";
 export { ReconciliationView } from "./components/reconciliation";
+export { MerchantWallets } from "./components/merchant-wallets";
+export { MerchantWalletDetailView } from "./components/merchant-wallet-detail";
+export { Flexy } from "./components/flexy";
