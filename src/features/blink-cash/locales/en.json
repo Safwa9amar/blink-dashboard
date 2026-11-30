@@ -255,7 +255,9 @@
       "challenge_reward": "Challenge reward",
       "offer_bonus": "Offer bonus",
       "adjustment": "Adjustment",
-      "reversal": "Reversal"
+      "reversal": "Reversal",
+      "flexy_purchase": "Flexy / card purchase",
+      "flexy_refund": "Flexy / card refund"
     },
     "cancel_reason": {
       "rider": "Cancelled by the rider",

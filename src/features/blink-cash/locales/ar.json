@@ -255,7 +255,9 @@
       "challenge_reward": "مكافأة تحدٍّ",
       "offer_bonus": "مكافأة عرض",
       "adjustment": "تعديل",
-      "reversal": "عكس"
+      "reversal": "عكس",
+      "flexy_purchase": "شراء فليكسي / بطاقة",
+      "flexy_refund": "استرداد فليكسي / بطاقة"
     },
     "cancel_reason": {
       "rider": "ألغاه السائق",

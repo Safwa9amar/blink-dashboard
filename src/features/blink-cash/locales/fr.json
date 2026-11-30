@@ -255,7 +255,9 @@
       "challenge_reward": "Récompense de défi",
       "offer_bonus": "Bonus d'offre",
       "adjustment": "Ajustement",
-      "reversal": "Contre-passation"
+      "reversal": "Contre-passation",
+      "flexy_purchase": "Achat Flexy / carte",
+      "flexy_refund": "Remboursement Flexy / carte"
     },
     "cancel_reason": {
       "rider": "Annulée par le livreur",
