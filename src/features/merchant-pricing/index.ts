@@ -1,4 +1,13 @@
-export type { CatalogProduct, SuggestionStatus, ReviewStatus } from "./types";
+export type {
+  CatalogProduct,
+  SuggestionStatus,
+  ReviewStatus,
+  AdminLibraryProduct,
+  AdminLibraryMatch,
+  AddToLibraryInput,
+  AddToLibraryCode,
+  LibraryCategoryOption,
+} from "./types";
 export { CATALOG_PRODUCT_SELECT, PRICE_TOLERANCE, SUGGESTION_STATUS, REVIEW_STATUS } from "./types";
 export { toCatalogProduct, formatDa, formatDate, formatDateTime, isOverTolerance } from "./rows";
 export { ProductThumb, ProductCellView } from "./components/product-thumb";
@@ -20,3 +29,4 @@ export {
 } from "./price-changes";
 export { PriceMove, SourceBadge } from "./components/price-move";
 export { PriceHistory } from "./components/price-history";
+export { AddToLibraryModal } from "./components/add-to-library-modal";

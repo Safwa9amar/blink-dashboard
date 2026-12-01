@@ -86,7 +86,8 @@
       "applied_hint": "« Prix appliqué » signifie que le prix suggéré est en ligne — appliqué automatiquement s'il restait dans ±20 %, ou approuvé par l'équipe.",
       "suggested": "Suggéré {price}",
       "filter_prices": "Prix",
-      "filter_products": "Produits"
+      "filter_products": "Produits",
+      "product_approved": "Produit approuvé"
     },
     "errors": {
       "network": "Impossible de joindre Blink Server. Vérifiez votre connexion et réessayez.",
@@ -134,6 +135,55 @@
       "prev": "Page précédente",
       "next": "Page suivante",
       "baseline_hint": "« Prix initial » est le prix en vigueur au début de l’historique — rien d’antérieur n’est connu."
+    },
+    "library": {
+      "in_library": "Dans la Bibliothèque Blink",
+      "add": "Ajouter à la Bibliothèque Blink",
+      "add_title": "Ajouter ce produit à la Bibliothèque Blink ?",
+      "prompt_title": "Approuvé. L'ajouter à la Bibliothèque Blink ?",
+      "prompt_hint": "Facultatif : les autres commerçants pourront alors le choisir dans la bibliothèque. Rien n'est ajouté sans votre choix.",
+      "title": "Ajouter à la Bibliothèque Blink",
+      "intro": "Ajoutez « {name} » au catalogue partagé. Les photos du produit sont copiées et ce produit de boutique est lié à l'article de la bibliothèque.",
+      "loading": "Recherche d'articles similaires…",
+      "matches_title": "Déjà dans la bibliothèque ?",
+      "matches_hint": "Ces articles ressemblent à ce produit. Liez-en un plutôt que de créer un doublon.",
+      "match_barcode": "Même code-barres",
+      "match_name": "Nom similaire {percent} %",
+      "link": "Lier à cet article",
+      "link_instead": "Le lier plutôt",
+      "create_title": "Créer un nouvel article",
+      "create_title_or": "Ou créer un nouvel article",
+      "name_en": "Nom (anglais)",
+      "name_fr": "Nom (français)",
+      "name_ar": "Nom (arabe)",
+      "required": "Obligatoire",
+      "category": "Catégorie",
+      "category_placeholder": "Choisir une catégorie",
+      "category_required": "Choisissez une catégorie",
+      "status_label": "Statut",
+      "status_hint": "Les articles publiés sont visibles par les commerçants",
+      "status": {
+        "published": "Publié",
+        "draft": "Brouillon",
+        "archived": "Archivé"
+      },
+      "show_descriptions": "Ajouter des descriptions (facultatif)",
+      "hide_descriptions": "Masquer les descriptions",
+      "desc_en": "Description (anglais)",
+      "desc_fr": "Description (français)",
+      "desc_ar": "Description (arabe)",
+      "copy_hint": "Les photos, le code-barres, la marque et l'unité sont copiés depuis le produit.",
+      "create": "Créer et lier",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "success_created": "Ajouté à la Bibliothèque Blink et lié à ce produit.",
+      "success_linked": "Lié à l'article existant de la Bibliothèque Blink.",
+      "errors": {
+        "not_approved": "Seuls les produits approuvés peuvent être ajoutés à la Bibliothèque Blink.",
+        "already_in_library": "Ce produit est déjà dans la Bibliothèque Blink.",
+        "library_duplicate": "Un article avec le même code-barres existe déjà. Liez-le plutôt.",
+        "category_required": "Choisissez une catégorie pour l'article."
+      }
     }
   }
 }

@@ -16,10 +16,13 @@ export function ReviewDecision({
   onApprove,
   onReject,
   onDone,
+  onApproved,
 }: {
   onApprove: () => Promise<Result>;
   onReject: (note: string) => Promise<Result>;
   onDone: () => void;
+  /** When set, an approval calls this instead of `onDone` (e.g. to offer a follow-up step). */
+  onApproved?: () => void;
 }) {
   const t = useTranslations("merchant_pricing");
   const noteId = useId();
@@ -44,7 +47,8 @@ export function ReviewDecision({
         setError(result.error);
         return;
       }
-      onDone();
+      if (kind === "approve" && onApproved) onApproved();
+      else onDone();
     });
   }
 

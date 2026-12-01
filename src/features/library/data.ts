@@ -31,7 +31,13 @@ export { MAX_PRODUCT_PHOTOS } from "./types";
 // never renders blank.
 export function pickLang(field: LangText | undefined, locale: string): string {
   const l = (locale === "fr" || locale === "ar" ? locale : "en") as Lang;
-  return field?.[l]?.trim() || field?.en?.trim() || field?.fr?.trim() || field?.ar?.trim() || "";
+  return (
+    field?.[l]?.trim() ||
+    field?.en?.trim() ||
+    field?.fr?.trim() ||
+    field?.ar?.trim() ||
+    ""
+  );
 }
 
 export const LIBRARY_STATUS: Record<LibraryStatus, Variant> = {
@@ -39,7 +45,33 @@ export const LIBRARY_STATUS: Record<LibraryStatus, Variant> = {
   draft: "warning",
   archived: "default",
 };
-export const LIBRARY_STATUS_KEYS: LibraryStatus[] = ["published", "draft", "archived"];
+export const LIBRARY_STATUS_KEYS: LibraryStatus[] = [
+  "published",
+  "draft",
+  "archived",
+];
+
+// Known `library_products.source` values (unknown ones render as their raw value).
+export const LIBRARY_SOURCE_KEYS = [
+  "manual",
+  "seed",
+  "merchant",
+  "topribejaia",
+  "openfoodfacts",
+  "efrilii",
+  "ecomarket",
+  "blink-fresh",
+] as const;
+export const LIBRARY_SOURCE: Record<string, Variant> = {
+  manual: "default",
+  seed: "default",
+  merchant: "info",
+  topribejaia: "primary",
+  openfoodfacts: "primary",
+  efrilii: "primary",
+  ecomarket: "primary",
+  "blink-fresh": "success",
+};
 
 export const CATEGORY_STATUS: Record<CategoryStatus, Variant> = {
   active: "success",
@@ -49,7 +81,11 @@ export const CATEGORY_STATUS_KEYS: CategoryStatus[] = ["active", "inactive"];
 
 // Build a per-language record from the three snake_case language columns,
 // tolerating nulls from rows written before the i18n migration backfilled them.
-function langFromRow(en?: string | null, fr?: string | null, ar?: string | null): LangText {
+function langFromRow(
+  en?: string | null,
+  fr?: string | null,
+  ar?: string | null,
+): LangText {
   return { en: en ?? "", fr: fr ?? "", ar: ar ?? "" };
 }
 
@@ -70,13 +106,18 @@ export function mapProductRow(r: LibraryProductRow): LibraryProduct {
   return {
     id: r.id,
     name: langFromRow(r.name_en, r.name_fr, r.name_ar),
-    description: langFromRow(r.description_en, r.description_fr, r.description_ar),
+    description: langFromRow(
+      r.description_en,
+      r.description_fr,
+      r.description_ar,
+    ),
     barcode: r.barcode,
     brand: r.brand,
     category: r.category,
     unit: r.unit,
     photos: Array.isArray(r.photos) ? r.photos.filter(Boolean) : [],
     status: r.status,
+    source: r.source || "manual",
     storeCount: r.store_count,
     createdAt: r.created_at,
   };
@@ -128,7 +169,10 @@ export interface LibraryStats {
 }
 
 // Count how many catalog items reference a given category (by its English name).
-export function productCountFor(products: LibraryProduct[], categoryName: string) {
+export function productCountFor(
+  products: LibraryProduct[],
+  categoryName: string,
+) {
   return products.filter((p) => p.category === categoryName).length;
 }
 
@@ -136,7 +180,7 @@ export function productCountFor(products: LibraryProduct[], categoryName: string
 // (both list views load products + categories, so no extra query is needed).
 export function deriveLibraryStats(
   products: LibraryProduct[],
-  categories: LibraryCategory[]
+  categories: LibraryCategory[],
 ): LibraryStats {
   return {
     totalProducts: products.length,

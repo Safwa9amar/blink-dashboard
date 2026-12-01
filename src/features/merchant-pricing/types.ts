@@ -75,3 +75,59 @@ export interface CatalogProduct {
 // One literal (not concatenated) so supabase-js can type the select.
 export const CATALOG_PRODUCT_SELECT =
   "id, store_id, title, description, price, blink_price, suggested_price, suggestion_status, review_status, review_note, photos, image, brand, barcode, category, unit, stock, library_product_id, is_available, created_at, updated_at, store:stores!store_products_store_id_fkey(id, name, owner:users!stores_owner_id_fkey(first_name, last_name, phone_number))";
+
+// ─── "Add to Blink Library" (blink-server admin endpoints, hand-typed: no generated client) ───
+export type AdminLibraryStatus = "published" | "draft" | "archived";
+
+/** A library item that looks like the reviewed product (`GET /merchant/admin/products/{id}/library-matches`). */
+export interface AdminLibraryProduct {
+  id: string;
+  name_en: string;
+  name_fr: string;
+  name_ar: string;
+  description_en: string;
+  description_fr: string;
+  description_ar: string;
+  barcode: string;
+  brand: string;
+  category: string;
+  unit: string;
+  photos: string[];
+  status: AdminLibraryStatus;
+  source: string;
+  source_ref: string;
+  store_count: number;
+}
+
+export interface AdminLibraryMatch extends AdminLibraryProduct {
+  match: "barcode" | "name";
+  score: number;
+}
+
+/** Body of `POST /merchant/admin/products/{id}/library` — every field optional. */
+export interface AddToLibraryInput {
+  name_en?: string;
+  name_fr?: string;
+  name_ar?: string;
+  description_en?: string;
+  description_fr?: string;
+  description_ar?: string;
+  /** A `library_categories.name_en`. */
+  category?: string;
+  status?: "published" | "draft";
+  /** Link to this existing library item instead of creating one. */
+  link_library_product_id?: string;
+}
+
+export type AddToLibraryCode =
+  | "not_approved"
+  | "already_in_library"
+  | "library_duplicate"
+  | "category_required";
+
+/** An active library category, as the modal's select needs it. */
+export interface LibraryCategoryOption {
+  nameEn: string;
+  nameFr: string;
+  nameAr: string;
+}

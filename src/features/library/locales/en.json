@@ -2,16 +2,13 @@
   "library": {
     "title": "Products Library",
     "description": "Curate the master catalog merchants pull from when stocking their stores",
-
     "products": "Products",
     "categories": "Categories",
-
     "new_product": "New product",
     "new_category": "New category",
     "search_products": "Search by name, brand or barcode",
     "all": "All",
     "all_categories": "All categories",
-
     "stats": {
       "total_products": "Catalog Items",
       "total_products_chg": "in the master library",
@@ -22,7 +19,6 @@
       "stocked_by_stores": "Stocked by Stores",
       "stocked_by_stores_chg": "merchant listings linked"
     },
-
     "col": {
       "product": "Product",
       "category": "Category",
@@ -31,20 +27,18 @@
       "stores": "Stores",
       "products": "products",
       "status": "Status",
-      "actions": "Actions"
+      "actions": "Actions",
+      "source": "Source"
     },
-
     "status": {
       "published": "Published",
       "draft": "Draft",
       "archived": "Archived"
     },
-
     "category_status": {
       "active": "Active",
       "inactive": "Inactive"
     },
-
     "sec": {
       "media": "Photos",
       "media_desc": "The cover photo is shown first across the app.",
@@ -57,12 +51,10 @@
       "cat_name_desc": "Shown to merchants in their language.",
       "settings": "Settings"
     },
-
     "pv": {
       "name": "Product name",
       "uncategorized": "Uncategorized"
     },
-
     "form": {
       "new_product": "New catalog item",
       "edit_product": "Edit catalog item",
@@ -99,7 +91,6 @@
       "save": "Save",
       "cancel": "Cancel"
     },
-
     "ph": {
       "name": "e.g. Coca-Cola 1L",
       "brand": "e.g. Hamoud Boualem",
@@ -112,19 +103,16 @@
       "icon": "DashIcon name, e.g. package",
       "icon_search": "Search icons…"
     },
-
     "empty": {
       "products": "The catalog is empty. Add your first product.",
       "products_filtered": "No catalog items match your filters.",
       "categories": "No categories yet. Add your first category."
     },
-
     "confirm": {
       "delete_product": "Remove this item from the catalog?",
       "delete_products": "Delete {count} products? This can't be undone.",
       "delete_category": "Delete this category? Products keep their current category label."
     },
-
     "import": {
       "button": "Import",
       "from_file": "Import from file…",
@@ -141,16 +129,25 @@
       "skipped": "{count} skipped (missing name)",
       "run": "Import {count}"
     },
-
     "selected_count": "{count} selected",
     "clear_selection": "Clear",
     "delete_selected": "Delete selected",
     "select_all": "Select all",
     "select_row": "Select row",
-
     "required": "Required",
     "edit": "Edit",
     "delete": "Delete",
-    "back": "Back to catalog"
+    "back": "Back to catalog",
+    "all_sources": "All sources",
+    "source": {
+      "manual": "Manual",
+      "seed": "Seed",
+      "merchant": "Merchant",
+      "topribejaia": "TopriBejaia",
+      "openfoodfacts": "Open Food Facts",
+      "efrilii": "Efrilii",
+      "ecomarket": "Eco Market",
+      "blink-fresh": "Blink fresh list"
+    }
   }
 }

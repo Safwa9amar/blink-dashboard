@@ -3,13 +3,14 @@
 /* eslint-disable @next/next/no-img-element */
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Modal, Badge, DashIcon } from "@/components/ui";
+import { Modal, Badge, Button, DashIcon } from "@/components/ui";
 import { reviewCatalogProduct } from "@/app/d/merchant-pricing/action";
 import { REVIEW_STATUS, type CatalogProduct } from "../types";
 import { formatDa, formatDate } from "../rows";
 import { ReviewDecision } from "./review-decision";
 import { DetailField as Field } from "./detail-field";
 import { PriceHistory } from "./price-history";
+import { AddToLibraryModal } from "./add-to-library-modal";
 
 /** Big cover + clickable thumbnail strip over every photo the merchant uploaded. */
 function PhotoGallery({ photos, alt }: { photos: string[]; alt: string }) {
@@ -56,11 +57,19 @@ function PhotoGallery({ photos, alt }: { photos: string[]; alt: string }) {
 export function ProductReviewModal({ product, onClose }: { product: CatalogProduct | null; onClose: () => void }) {
   const t = useTranslations("merchant_pricing");
   const locale = useLocale();
+  const [approvedNow, setApprovedNow] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [added, setAdded] = useState(false);
   if (!product) return null;
 
-  const pending = product.reviewStatus === "pending";
+  const pending = product.reviewStatus === "pending" && !approvedNow;
+  const approved = product.reviewStatus === "approved" || approvedNow;
+  const inLibrary = product.fromLibrary || added;
+  // Adding to the Blink Library is a staff choice on an approved manual product — never automatic.
+  const canAdd = approved && !inLibrary;
 
   return (
+    <>
     <Modal open onClose={onClose} title={t("product.title")} widthClassName="max-w-2xl">
       <div className="space-y-4 max-h-[75vh] overflow-y-auto pe-1">
         <PhotoGallery photos={product.photos} alt={product.title} />
@@ -69,6 +78,7 @@ export function ProductReviewModal({ product, onClose }: { product: CatalogProdu
           <div className="flex flex-wrap items-center gap-2">
             <p className="text-lg font-bold text-text break-words">{product.title}</p>
             {product.fromLibrary && <Badge variant="info">{t("product.from_library")}</Badge>}
+            {!product.fromLibrary && added && <Badge variant="success">{t("library.in_library")}</Badge>}
           </div>
           <p className="text-xl font-bold text-primary tabular-nums mt-1">{formatDa(product.price)}</p>
         </div>
@@ -111,10 +121,13 @@ export function ProductReviewModal({ product, onClose }: { product: CatalogProdu
               reviewCatalogProduct(product.id, "reject_product", { note, expectedUpdatedAt: product.updatedAt })
             }
             onDone={onClose}
+            onApproved={() => setApprovedNow(true)}
           />
         ) : (
           <div className="text-center py-2">
-            <Badge variant={REVIEW_STATUS[product.reviewStatus]}>{t(`review_status.${product.reviewStatus}`)}</Badge>
+            <Badge variant={REVIEW_STATUS[approvedNow ? "approved" : product.reviewStatus]}>
+              {t(`review_status.${approvedNow ? "approved" : product.reviewStatus}`)}
+            </Badge>
             {product.reviewNote && (
               <p className="text-sm text-text mt-3 rounded-xl bg-muted p-3 text-start whitespace-pre-wrap break-words">
                 {product.reviewNote}
@@ -122,7 +135,27 @@ export function ProductReviewModal({ product, onClose }: { product: CatalogProdu
             )}
           </div>
         )}
+
+        {canAdd && (
+          <div className="rounded-xl border border-border bg-muted p-3 flex flex-wrap items-center gap-3">
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-text">
+                {approvedNow ? t("library.prompt_title") : t("library.add_title")}
+              </p>
+              <p className="text-xs text-subtext">{t("library.prompt_hint")}</p>
+            </div>
+            <Button size="sm" icon="plus" onClick={() => setAdding(true)}>
+              {t("library.add")}
+            </Button>
+          </div>
+        )}
       </div>
     </Modal>
+    <AddToLibraryModal
+      product={adding ? product : null}
+      onClose={() => setAdding(false)}
+      onAdded={() => setAdded(true)}
+    />
+    </>
   );
 }
