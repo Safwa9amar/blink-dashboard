@@ -10,3 +10,4 @@ export { ImportModal } from "./components/import-modal";
 export { ImportMenu } from "./components/import-menu";
 
 export * from "./data";
+export * from "./search";

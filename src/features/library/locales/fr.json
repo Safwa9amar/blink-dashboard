@@ -8,6 +8,11 @@
     "new_category": "Nouvelle catégorie",
     "search_products": "Rechercher par nom, marque ou code-barres",
     "all": "Tous",
+    "results_count": "{count} produits",
+    "all_sold_by": "Toutes les unités",
+    "sold_by_filter": "Vendu par",
+    "load_more": "Charger plus",
+    "load_failed": "Impossible de charger d'autres produits. Réessayez.",
     "all_categories": "Toutes les catégories",
     "stats": {
       "total_products": "Articles du catalogue",
@@ -109,6 +114,7 @@
     "empty": {
       "products": "Le catalogue est vide. Ajoutez votre premier produit.",
       "products_filtered": "Aucun article ne correspond à vos filtres.",
+      "no_match": "Aucun produit ne correspond — essayez une autre orthographe ou un autre filtre",
       "categories": "Aucune catégorie pour l'instant. Ajoutez la première."
     },
     "confirm": {
