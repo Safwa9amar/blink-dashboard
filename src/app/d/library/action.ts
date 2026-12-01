@@ -4,7 +4,14 @@ import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { hasStaffRole } from "@/lib/auth/staff";
 import { toProductPayload, toCategoryPayload } from "@/features/library";
-import type { NewLibraryProductInput, NewLibraryCategoryInput } from "@/features/library";
+import type {
+  NewLibraryProductInput,
+  NewLibraryCategoryInput,
+  LibraryFilters,
+  LibraryProduct,
+} from "@/features/library";
+import { LIBRARY_PAGE_SIZE } from "@/features/library";
+import { queryLibraryProducts } from "./queries";
 
 // Writes use the service-role admin client (createAdminClient) so they bypass the
 // `library_*_select_*` RLS — gated here by staff role instead. Mirrors the news /
@@ -13,6 +20,16 @@ import type { NewLibraryProductInput, NewLibraryCategoryInput } from "@/features
 const REVALIDATE = ["/d/library", "/d/library/categories"] as const;
 function revalidate() {
   REVALIDATE.forEach((p) => revalidatePath(p));
+}
+
+// ─── Search (read) ───────────────────────────────────────────────────────────
+// Ranked, paginated catalog search backed by public.search_library. Staff-only.
+export async function searchLibraryProducts(
+  input: Partial<LibraryFilters> & { offset?: number; limit?: number }
+): Promise<{ items: LibraryProduct[]; total: number; error: string | null }> {
+  if (!(await hasStaffRole("super_admin", "commerce_admin"))) return { items: [], total: 0, error: "Not authorized" };
+  const { offset = 0, limit = LIBRARY_PAGE_SIZE, ...filters } = input;
+  return queryLibraryProducts(filters, offset, limit);
 }
 
 // ─── Products ────────────────────────────────────────────────────────────────

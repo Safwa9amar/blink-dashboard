@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 import {
   Badge,
   Button,
   SearchBox,
+  Skeleton,
   DataTable,
   FilterPills,
   DashIcon,
@@ -28,7 +29,15 @@ import {
 import {
   deleteLibraryProduct,
   deleteLibraryProducts,
+  searchLibraryProducts,
 } from "@/app/d/library/action";
+import {
+  LIBRARY_PAGE_SIZE,
+  hasActiveFilters,
+  libraryFiltersKey,
+  libraryFiltersToQuery,
+  type LibraryFilters,
+} from "../search";
 import { ProductCell } from "./product-cell";
 import { ImportMenu } from "./import-menu";
 
@@ -37,20 +46,122 @@ const checkboxClass =
 
 export function ProductsTable({
   t,
-  products,
   categories,
+  initialFilters,
+  initialItems,
+  initialTotal,
 }: {
   t: TFn;
-  products: LibraryProduct[];
   categories: LibraryCategory[];
+  initialFilters: LibraryFilters;
+  initialItems: LibraryProduct[];
+  initialTotal: number;
 }) {
   const locale = useLocale();
   const [, startTransition] = useTransition();
-  const [q, setQ] = useState("");
-  const [sf, setSf] = useState<LibraryStatus | "all">("all");
-  const [catFilter, setCatFilter] = useState("all");
-  const [sourceFilter, setSourceFilter] = useState("all");
+  const [filters, setFilters] = useState<LibraryFilters>(initialFilters);
+  const [qInput, setQInput] = useState(initialFilters.q);
+  const [items, setItems] = useState<LibraryProduct[]>(initialItems);
+  const [total, setTotal] = useState(initialTotal);
+  const [loading, setLoading] = useState<"first" | "more" | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  // Bumped for every new query so responses for an outdated query are ignored.
+  const reqId = useRef(0);
+  const fetchingMore = useRef(false);
+  const mounted = useRef(false);
+
+  const filtersKey = libraryFiltersKey(filters);
+
+  // Debounce the search box into the q filter (~300ms).
+  useEffect(() => {
+    const next = qInput.trim();
+    if (next === filters.q) return;
+    const h = setTimeout(() => setFilters((f) => ({ ...f, q: next })), 300);
+    return () => clearTimeout(h);
+  }, [qInput, filters.q]);
+
+  // Filters changed: sync the URL (no scroll jump / no server re-render) and
+  // restart from page 1. The first render already has page 1 from the server.
+  useEffect(() => {
+    if (!mounted.current) {
+      mounted.current = true;
+      return;
+    }
+    const qs = libraryFiltersToQuery(filters);
+    window.history.replaceState(
+      null,
+      "",
+      window.location.pathname + (qs ? `?${qs}` : ""),
+    );
+
+    const id = ++reqId.current;
+    fetchingMore.current = false;
+    setLoading("first");
+    setError(null);
+    setItems([]);
+    setSelected(new Set());
+    searchLibraryProducts({
+      ...filters,
+      offset: 0,
+      limit: LIBRARY_PAGE_SIZE,
+    }).then((res) => {
+      if (id !== reqId.current) return; // stale
+      setLoading(null);
+      if (res.error) {
+        setError(res.error);
+        setTotal(0);
+      } else {
+        setItems(res.items);
+        setTotal(res.total);
+      }
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filtersKey]);
+
+  const loadMore = useCallback(() => {
+    if (fetchingMore.current || loading || items.length >= total) return;
+    fetchingMore.current = true;
+    const id = reqId.current;
+    setLoading("more");
+    searchLibraryProducts({
+      ...filters,
+      offset: items.length,
+      limit: LIBRARY_PAGE_SIZE,
+    }).then((res) => {
+      if (id !== reqId.current) return; // stale: filters changed meanwhile
+      fetchingMore.current = false;
+      setLoading(null);
+      if (res.error) {
+        setError(res.error);
+        return;
+      }
+      // De-dupe by id in case a concurrent mutation shifted the window.
+      setItems((prev) => {
+        const seen = new Set(prev.map((p) => p.id));
+        return [...prev, ...res.items.filter((p) => !seen.has(p.id))];
+      });
+      setTotal(res.total);
+    });
+  }, [filters, items.length, total, loading]);
+
+  // Infinite scroll: fetch the next page when the sentinel nears the viewport.
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || error || items.length >= total) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) loadMore();
+      },
+      { rootMargin: "400px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [loadMore, items.length, total, error]);
+
+  const patchFilters = (patch: Partial<LibraryFilters>) =>
+    setFilters((f) => ({ ...f, ...patch }));
 
   // Products reference a category by its English name (name.en); resolve that key
   // to the active locale for display.
@@ -59,9 +170,22 @@ export function ProductsTable({
     return c ? pickLang(c.name, locale) : key;
   };
 
+  // After a delete, drop the rows locally: the server list shrank by the same
+  // amount, so the next offset (items.length) stays aligned.
+  const dropRows = (ids: string[]) => {
+    const gone = new Set(ids);
+    setItems((prev) => prev.filter((p) => !gone.has(p.id)));
+    setTotal((n) => Math.max(0, n - ids.length));
+    setSelected((prev) => new Set([...prev].filter((id) => !gone.has(id))));
+  };
+
   const remove = (id: string) => {
-    if (confirm(t("confirm.delete_product")))
-      startTransition(() => void deleteLibraryProduct(id));
+    if (!confirm(t("confirm.delete_product"))) return;
+    startTransition(() => {
+      void deleteLibraryProduct(id).then((res) => {
+        if (!res.error) dropRows([id]);
+      });
+    });
   };
 
   const toggleOne = (id: string, on: boolean) =>
@@ -81,7 +205,7 @@ export function ProductsTable({
       return;
     startTransition(() => {
       void deleteLibraryProducts(ids).then((res) => {
-        if (!res.error) setSelected(new Set());
+        if (!res.error) dropRows(ids);
       });
     });
   };
@@ -93,19 +217,7 @@ export function ProductsTable({
     ),
   ];
 
-  const ql = q.toLowerCase();
-  const rows = products
-    .filter((p) => (sf === "all" ? true : p.status === sf))
-    .filter((p) => (catFilter === "all" ? true : p.category === catFilter))
-    .filter((p) => (sourceFilter === "all" ? true : p.source === sourceFilter))
-    .filter((p) =>
-      q
-        ? Object.values(p.name).some((v) => v.toLowerCase().includes(ql)) ||
-          p.brand.toLowerCase().includes(ql) ||
-          p.barcode.includes(q)
-        : true,
-    );
-
+  const rows = items;
   const allSelected = rows.length > 0 && rows.every((r) => selected.has(r.id));
   const someSelected = rows.some((r) => selected.has(r.id));
   const toggleAll = (on: boolean) =>
@@ -234,23 +346,42 @@ export function ProductsTable({
     },
   ];
 
-  const filtered =
-    sf !== "all" || catFilter !== "all" || sourceFilter !== "all" || q !== "";
+  const filtered = hasActiveFilters(filters);
+  const hasMore = items.length < total;
+
+  const skeletonRows = (n: number) =>
+    Array.from({ length: n }, (_, i) => (
+      <div
+        key={i}
+        className="flex items-center gap-4 px-4 h-14 border-t border-border first:border-t-0"
+      >
+        <Skeleton className="h-4 w-4" />
+        <Skeleton className="h-9 w-9 rounded-lg" />
+        <div className="flex-1 space-y-1.5">
+          <Skeleton className="h-3.5 w-1/3" />
+          <Skeleton className="h-3 w-1/5" />
+        </div>
+        <Skeleton className="h-5 w-20 hidden sm:block" />
+        <Skeleton className="h-4 w-16 hidden md:block" />
+        <Skeleton className="h-5 w-16" />
+      </div>
+    ));
 
   return (
     <>
-      <div className="flex items-center gap-3 mb-[18px]">
+      <div className="flex flex-wrap items-center gap-3 mb-[18px]">
         <SearchBox
           placeholder={t("search_products")}
-          value={q}
-          onChange={setQ}
+          value={qInput}
+          onChange={setQInput}
         />
         <select
           className={fInput + " max-w-48"}
-          value={catFilter}
-          onChange={(e) => setCatFilter(e.target.value)}
+          value={filters.category}
+          onChange={(e) => patchFilters({ category: e.target.value })}
+          aria-label={t("col.category")}
         >
-          <option value="all">{t("all_categories")}</option>
+          <option value="">{t("all_categories")}</option>
           {categories.map((c) => (
             <option key={c.id} value={c.name.en}>
               {pickLang(c.name, locale)}
@@ -259,16 +390,28 @@ export function ProductsTable({
         </select>
         <select
           className={fInput + " max-w-40"}
-          value={sourceFilter}
-          onChange={(e) => setSourceFilter(e.target.value)}
+          value={filters.source}
+          onChange={(e) => patchFilters({ source: e.target.value })}
           aria-label={t("col.source")}
         >
-          <option value="all">{t("all_sources")}</option>
+          <option value="">{t("all_sources")}</option>
           {LIBRARY_SOURCE_KEYS.map((k) => (
             <option key={k} value={k}>
               {t("source." + k)}
             </option>
           ))}
+        </select>
+        <select
+          className={fInput + " max-w-40"}
+          value={filters.soldBy}
+          onChange={(e) =>
+            patchFilters({ soldBy: e.target.value as LibraryFilters["soldBy"] })
+          }
+          aria-label={t("sold_by_filter")}
+        >
+          <option value="">{t("all_sold_by")}</option>
+          <option value="unit">{t("sold_by.unit")}</option>
+          <option value="weight">{t("sold_by.weight")}</option>
         </select>
         <ImportMenu t={t} kind="products" className="ms-auto" />
         <Link href="/library/products/new" className={btnPrimary}>
@@ -276,11 +419,25 @@ export function ProductsTable({
           {t("new_product")}
         </Link>
       </div>
-      <FilterPills
-        options={filterOptions}
-        value={sf}
-        onChange={(v) => setSf(v as LibraryStatus | "all")}
-      />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <FilterPills
+          options={filterOptions}
+          value={filters.status || "all"}
+          onChange={(v) =>
+            patchFilters({ status: v === "all" ? "" : (v as LibraryStatus) })
+          }
+        />
+        <span
+          className="text-[13px] text-subtext tabular-nums mb-3"
+          aria-live="polite"
+        >
+          {loading === "first" ? (
+            <Skeleton className="h-4 w-24" />
+          ) : (
+            t("results_count", { count: total.toLocaleString() })
+          )}
+        </span>
+      </div>
 
       {selected.size > 0 && (
         <div className="flex items-center gap-3 mb-3 rounded-xl border border-border bg-card px-4 py-2.5">
@@ -307,11 +464,56 @@ export function ProductsTable({
         </div>
       )}
 
-      <DataTable
-        columns={columns}
-        data={rows}
-        empty={t(filtered ? "empty.products_filtered" : "empty.products")}
-      />
+      {loading === "first" ? (
+        <div
+          className="bg-card border border-border rounded-xl overflow-hidden"
+          aria-busy="true"
+        >
+          {skeletonRows(10)}
+        </div>
+      ) : (
+        <DataTable
+          columns={columns}
+          data={rows}
+          error={error && rows.length === 0 ? error : null}
+          enablePagination={false}
+          enableSorting={false}
+          empty={t(filtered ? "empty.no_match" : "empty.products")}
+        />
+      )}
+
+      {loading === "more" && (
+        <div
+          className="mt-2 bg-card border border-border rounded-xl overflow-hidden"
+          aria-busy="true"
+        >
+          {skeletonRows(3)}
+        </div>
+      )}
+
+      {error && rows.length > 0 && (
+        <p className="mt-3 text-center text-[13px] text-danger">
+          {t("load_failed")}
+        </p>
+      )}
+
+      {hasMore && loading !== "first" && (
+        <div ref={sentinelRef} className="flex justify-center py-4">
+          {loading !== "more" && (
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                setError(null);
+                loadMore();
+              }}
+            >
+              {t("load_more")}
+            </Button>
+          )}
+        </div>
+      )}
     </>
   );
 }

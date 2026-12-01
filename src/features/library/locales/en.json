@@ -8,6 +8,11 @@
     "new_category": "New category",
     "search_products": "Search by name, brand or barcode",
     "all": "All",
+    "results_count": "{count} products",
+    "all_sold_by": "All units",
+    "sold_by_filter": "Sold by",
+    "load_more": "Load more",
+    "load_failed": "Couldn't load more products. Try again.",
     "all_categories": "All categories",
     "stats": {
       "total_products": "Catalog Items",
@@ -109,6 +114,7 @@
     "empty": {
       "products": "The catalog is empty. Add your first product.",
       "products_filtered": "No catalog items match your filters.",
+      "no_match": "No products match — try another spelling or filter",
       "categories": "No categories yet. Add your first category."
     },
     "confirm": {

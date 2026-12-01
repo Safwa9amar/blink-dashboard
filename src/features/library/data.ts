@@ -1,7 +1,6 @@
 import type { Lang, Variant } from "@/components/ui";
 import type {
   LangText,
-  SoldBy,
   LibraryStatus,
   CategoryStatus,
   LibraryCategory,
@@ -172,24 +171,22 @@ export interface LibraryStats {
   stockedByStores: number;
 }
 
-// Count how many catalog items reference a given category (by its English name).
-export function productCountFor(
-  products: LibraryProduct[],
-  categoryName: string,
-) {
-  return products.filter((p) => p.category === categoryName).length;
+// Count how many catalog items reference a given category (by its English name),
+// from the server-computed per-category counts.
+export function productCountFor(byCategory: Record<string, number>, categoryName: string) {
+  return byCategory[categoryName] ?? 0;
 }
 
-// Headline stats for the catalog header — derived from the already-fetched rows
-// (both list views load products + categories, so no extra query is needed).
+// Headline stats for the catalog header — product figures come from the server-side
+// aggregates (the list itself is paginated, so it can't be summed client-side).
 export function deriveLibraryStats(
-  products: LibraryProduct[],
+  agg: { total: number; published: number; stockedByStores: number },
   categories: LibraryCategory[],
 ): LibraryStats {
   return {
-    totalProducts: products.length,
-    published: products.filter((p) => p.status === "published").length,
+    totalProducts: agg.total,
+    published: agg.published,
     categories: categories.length,
-    stockedByStores: products.reduce((a, p) => a + (p.storeCount ?? 0), 0),
+    stockedByStores: agg.stockedByStores,
   };
 }

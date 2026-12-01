@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useLocale } from "next-intl";
 import { Card, Button } from "@/components/ui";
-import { productCountFor, type LibraryCategory, type LibraryProduct, type TFn } from "../data";
+import { productCountFor, type LibraryCategory, type TFn } from "../data";
 import { deleteLibraryCategory } from "@/app/d/library/action";
 import { CategoryCard } from "./category-card";
 import { CategoryForm } from "./category-form";
@@ -12,11 +12,11 @@ import { ImportMenu } from "./import-menu";
 export function CategoriesList({
   t,
   categories,
-  products,
+  categoryCounts,
 }: {
   t: TFn;
   categories: LibraryCategory[];
-  products: LibraryProduct[];
+  categoryCounts: Record<string, number>;
 }) {
   const locale = useLocale();
   const [, startTransition] = useTransition();
@@ -53,7 +53,7 @@ export function CategoriesList({
               t={t}
               locale={locale}
               category={cat}
-              productCount={productCountFor(products, cat.name.en)}
+              productCount={productCountFor(categoryCounts, cat.name.en)}
               onEdit={() => editCategory(cat)}
               onDelete={() => {
                 if (confirm(t("confirm.delete_category")))
