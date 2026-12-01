@@ -86,7 +86,8 @@
       "applied_hint": "“Price applied” means the suggested price is live — applied automatically when it was within ±20%, or approved by staff.",
       "suggested": "Suggested {price}",
       "filter_prices": "Prices",
-      "filter_products": "Products"
+      "filter_products": "Products",
+      "product_approved": "Product approved"
     },
     "errors": {
       "network": "Couldn't reach Blink Server. Check your connection and try again.",
@@ -134,6 +135,55 @@
       "prev": "Previous page",
       "next": "Next page",
       "baseline_hint": "“Baseline” is the price on record when history started — nothing earlier is known."
+    },
+    "library": {
+      "in_library": "In Blink Library",
+      "add": "Add to Blink Library",
+      "add_title": "Add this product to the Blink Library?",
+      "prompt_title": "Approved. Add it to the Blink Library?",
+      "prompt_hint": "Optional: other merchants can then pick it from the library. Nothing is added unless you choose to.",
+      "title": "Add to Blink Library",
+      "intro": "Add “{name}” to the shared catalog. The product's photos are copied and this store product is linked to the library item.",
+      "loading": "Looking for similar library items…",
+      "matches_title": "Already in the library?",
+      "matches_hint": "These items look like this product. Link to one instead of creating a duplicate.",
+      "match_barcode": "Same barcode",
+      "match_name": "Similar name {percent}%",
+      "link": "Link to this item",
+      "link_instead": "Link to it instead",
+      "create_title": "Create a new library item",
+      "create_title_or": "Or create a new library item",
+      "name_en": "Name (English)",
+      "name_fr": "Name (French)",
+      "name_ar": "Name (Arabic)",
+      "required": "Required",
+      "category": "Category",
+      "category_placeholder": "Choose a category",
+      "category_required": "Choose a category",
+      "status_label": "Status",
+      "status_hint": "Published items are visible to merchants",
+      "status": {
+        "published": "Published",
+        "draft": "Draft",
+        "archived": "Archived"
+      },
+      "show_descriptions": "Add descriptions (optional)",
+      "hide_descriptions": "Hide descriptions",
+      "desc_en": "Description (English)",
+      "desc_fr": "Description (French)",
+      "desc_ar": "Description (Arabic)",
+      "copy_hint": "Photos, barcode, brand and unit are copied from the product.",
+      "create": "Create and link",
+      "cancel": "Cancel",
+      "close": "Close",
+      "success_created": "Added to the Blink Library and linked to this product.",
+      "success_linked": "Linked to the existing Blink Library item.",
+      "errors": {
+        "not_approved": "Only approved products can be added to the Blink Library.",
+        "already_in_library": "This product is already in the Blink Library.",
+        "library_duplicate": "A library item with the same barcode already exists. Link to it instead.",
+        "category_required": "Choose a category for the library item."
+      }
     }
   }
 }

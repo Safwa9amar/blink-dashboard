@@ -46,6 +46,8 @@ export interface LibraryProduct {
   unit: string; // e.g. "1L Bottle", "125g", "piece"
   photos: string[]; // public URLs in the `library` Storage bucket (or pasted URLs); up to MAX_PRODUCT_PHOTOS
   status: LibraryStatus;
+  /** Where the item came from: manual / seed / merchant / blink-fresh (curated) / a scraper source (read-only). */
+  source: string;
   /** How many merchant stores currently stock this catalog item (read-only metric). */
   storeCount: number;
   createdAt?: string;
@@ -80,11 +82,16 @@ export interface LibraryProductRow {
   unit: string;
   photos: string[]; // Postgres text[] of public URLs
   status: LibraryStatus;
+  source?: string | null;
+  source_ref?: string | null;
   store_count: number;
   created_at: string;
   updated_at: string;
 }
 
 // Form input types — id/createdAt and derived metrics are assigned server-side.
-export type NewLibraryProductInput = Omit<LibraryProduct, "id" | "createdAt" | "storeCount">;
+export type NewLibraryProductInput = Omit<
+  LibraryProduct,
+  "id" | "createdAt" | "storeCount" | "source"
+>;
 export type NewLibraryCategoryInput = Omit<LibraryCategory, "id" | "createdAt">;

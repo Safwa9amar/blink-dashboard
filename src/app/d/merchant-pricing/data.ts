@@ -62,9 +62,12 @@ export async function getCatalogRows(
       : view === "products"
         ? // Manual (non-library) products awaiting approval, oldest first.
           base.eq("review_status", "pending").order("created_at", { ascending: true })
-        : // Latest decided items: price suggestions applied / rejected and rejected products.
+        : // Latest decided items: price suggestions applied / rejected, rejected products, and approved manual
+        // products (so staff can still add them to the Blink Library).
           base
-            .or("suggestion_status.in.(accepted,rejected),review_status.eq.rejected")
+            .or(
+              "suggestion_status.in.(accepted,rejected),review_status.eq.rejected,and(review_status.eq.approved,library_product_id.is.null)"
+            )
             .order("updated_at", { ascending: false });
 
   const { data, error, count } = await query.limit(LIMIT[view]);

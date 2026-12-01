@@ -20,7 +20,10 @@ type HistoryFilter = "all" | "prices" | "products";
 
 const isPriceDecision = (p: CatalogProduct) =>
   p.suggestionStatus === "accepted" || p.suggestionStatus === "rejected";
-const isProductDecision = (p: CatalogProduct) => p.reviewStatus === "rejected";
+const isProductRejected = (p: CatalogProduct) => p.reviewStatus === "rejected";
+/** A manual product staff approved — it can still be added to the Blink Library. */
+const isProductApproved = (p: CatalogProduct) => p.reviewStatus === "approved" && !p.fromLibrary;
+const isProductDecision = (p: CatalogProduct) => isProductRejected(p) || isProductApproved(p);
 
 export default function MerchantPricingClient({
   view,
@@ -167,8 +170,11 @@ export default function MerchantPricingClient({
                       {t(`history.price_${p.suggestionStatus}`)}
                     </Badge>
                   )}
-                  {isProductDecision(p) && (
+                  {isProductRejected(p) && (
                     <Badge variant={REVIEW_STATUS.rejected}>{t("history.product_rejected")}</Badge>
+                  )}
+                  {isProductApproved(p) && !isPriceDecision(p) && (
+                    <Badge variant={REVIEW_STATUS.approved}>{t("history.product_approved")}</Badge>
                   )}
                 </div>
               ),

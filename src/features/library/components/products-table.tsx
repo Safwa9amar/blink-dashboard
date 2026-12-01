@@ -17,6 +17,8 @@ import {
 import {
   LIBRARY_STATUS,
   LIBRARY_STATUS_KEYS,
+  LIBRARY_SOURCE,
+  LIBRARY_SOURCE_KEYS,
   pickLang,
   type LibraryCategory,
   type LibraryProduct,
@@ -43,6 +45,7 @@ export function ProductsTable({
   const [q, setQ] = useState("");
   const [sf, setSf] = useState<LibraryStatus | "all">("all");
   const [catFilter, setCatFilter] = useState("all");
+  const [sourceFilter, setSourceFilter] = useState("all");
   const [selected, setSelected] = useState<Set<string>>(new Set());
 
   // Products reference a category by its English name (name.en); resolve that key
@@ -83,6 +86,7 @@ export function ProductsTable({
   const rows = products
     .filter((p) => (sf === "all" ? true : p.status === sf))
     .filter((p) => (catFilter === "all" ? true : p.category === catFilter))
+    .filter((p) => (sourceFilter === "all" ? true : p.source === sourceFilter))
     .filter((p) =>
       q
         ? Object.values(p.name).some((v) => v.toLowerCase().includes(ql)) ||
@@ -151,6 +155,15 @@ export function ProductsTable({
       tdClass: "tabular-nums",
     },
     {
+      key: "source",
+      label: t("col.source"),
+      render: (r) => (
+        <Badge variant={LIBRARY_SOURCE[r.source] ?? "default"}>
+          {(LIBRARY_SOURCE_KEYS as readonly string[]).includes(r.source) ? t("source." + r.source) : r.source}
+        </Badge>
+      ),
+    },
+    {
       key: "status",
       label: t("col.status"),
       render: (r) => <Badge variant={LIBRARY_STATUS[r.status]}>{t("status." + r.status)}</Badge>,
@@ -181,7 +194,7 @@ export function ProductsTable({
     },
   ];
 
-  const filtered = sf !== "all" || catFilter !== "all" || q !== "";
+  const filtered = sf !== "all" || catFilter !== "all" || sourceFilter !== "all" || q !== "";
 
   return (
     <>
@@ -196,6 +209,19 @@ export function ProductsTable({
           {categories.map((c) => (
             <option key={c.id} value={c.name.en}>
               {pickLang(c.name, locale)}
+            </option>
+          ))}
+        </select>
+        <select
+          className={fInput + " max-w-40"}
+          value={sourceFilter}
+          onChange={(e) => setSourceFilter(e.target.value)}
+          aria-label={t("col.source")}
+        >
+          <option value="all">{t("all_sources")}</option>
+          {LIBRARY_SOURCE_KEYS.map((k) => (
+            <option key={k} value={k}>
+              {t("source." + k)}
             </option>
           ))}
         </select>

@@ -2,16 +2,13 @@
   "library": {
     "title": "Bibliothèque de Produits",
     "description": "Gérez le catalogue maître dans lequel les marchands puisent pour approvisionner leurs boutiques",
-
     "products": "Produits",
     "categories": "Catégories",
-
     "new_product": "Nouveau produit",
     "new_category": "Nouvelle catégorie",
     "search_products": "Rechercher par nom, marque ou code-barres",
     "all": "Tous",
     "all_categories": "Toutes les catégories",
-
     "stats": {
       "total_products": "Articles du catalogue",
       "total_products_chg": "dans la bibliothèque maître",
@@ -22,7 +19,6 @@
       "stocked_by_stores": "En stock en boutique",
       "stocked_by_stores_chg": "fiches marchands liées"
     },
-
     "col": {
       "product": "Produit",
       "category": "Catégorie",
@@ -31,20 +27,18 @@
       "stores": "Boutiques",
       "products": "produits",
       "status": "Statut",
-      "actions": "Actions"
+      "actions": "Actions",
+      "source": "Source"
     },
-
     "status": {
       "published": "Publié",
       "draft": "Brouillon",
       "archived": "Archivé"
     },
-
     "category_status": {
       "active": "Active",
       "inactive": "Inactive"
     },
-
     "sec": {
       "media": "Photos",
       "media_desc": "La photo de couverture est affichée en premier dans l'application.",
@@ -57,12 +51,10 @@
       "cat_name_desc": "Affiché aux marchands dans leur langue.",
       "settings": "Paramètres"
     },
-
     "pv": {
       "name": "Nom du produit",
       "uncategorized": "Sans catégorie"
     },
-
     "form": {
       "new_product": "Nouvel article",
       "edit_product": "Modifier l'article",
@@ -99,7 +91,6 @@
       "save": "Enregistrer",
       "cancel": "Annuler"
     },
-
     "ph": {
       "name": "ex. Coca-Cola 1L",
       "brand": "ex. Hamoud Boualem",
@@ -112,19 +103,16 @@
       "icon": "Nom DashIcon, ex. package",
       "icon_search": "Rechercher une icône…"
     },
-
     "empty": {
       "products": "Le catalogue est vide. Ajoutez votre premier produit.",
       "products_filtered": "Aucun article ne correspond à vos filtres.",
       "categories": "Aucune catégorie pour l'instant. Ajoutez la première."
     },
-
     "confirm": {
       "delete_product": "Retirer cet article du catalogue ?",
       "delete_products": "Supprimer {count} produits ? Action irréversible.",
       "delete_category": "Supprimer cette catégorie ? Les produits conservent leur libellé de catégorie actuel."
     },
-
     "import": {
       "button": "Importer",
       "from_file": "Importer depuis un fichier…",
@@ -141,16 +129,25 @@
       "skipped": "{count} ignoré(s) (nom manquant)",
       "run": "Importer {count}"
     },
-
     "selected_count": "{count} sélectionné(s)",
     "clear_selection": "Effacer",
     "delete_selected": "Supprimer la sélection",
     "select_all": "Tout sélectionner",
     "select_row": "Sélectionner la ligne",
-
     "required": "Requis",
     "edit": "Modifier",
     "delete": "Supprimer",
-    "back": "Retour au catalogue"
+    "back": "Retour au catalogue",
+    "all_sources": "Toutes les sources",
+    "source": {
+      "manual": "Manuel",
+      "seed": "Initial",
+      "merchant": "Commerçant",
+      "topribejaia": "TopriBejaia",
+      "openfoodfacts": "Open Food Facts",
+      "efrilii": "Efrilii",
+      "ecomarket": "Eco Market",
+      "blink-fresh": "Liste frais Blink"
+    }
   }
 }
