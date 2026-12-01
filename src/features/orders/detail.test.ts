@@ -97,7 +97,9 @@ describe("toOrderDetail", () => {
       phone: "0550",
       place: "Hydra, Alger",
     });
-    expect(d.items).toEqual([{ name: "Milk", quantity: 2, unitPrice: 120 }]);
+    expect(d.items).toEqual([
+      { name: "Milk", quantity: 2, unitPrice: 120, soldBy: "unit" },
+    ]);
     expect(d.deliveryFee).toBe(200);
     expect(d.pickup).toMatchObject({
       label: "Blink Mart",

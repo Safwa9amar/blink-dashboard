@@ -18,6 +18,8 @@ export const MAX_PRODUCT_PHOTOS = 5;
 
 // Admin lifecycle for a catalog entry. Only `published` items surface to
 // merchants in the app's "Blink Library" picker.
+export type SoldBy = "unit" | "weight";
+
 export type LibraryStatus = "published" | "draft" | "archived";
 
 // Categories are admin-managed rows (not a fixed union) so the Categories tab can
@@ -44,6 +46,7 @@ export interface LibraryProduct {
   brand: string;
   category: string; // references LibraryCategory.name.en
   unit: string; // e.g. "1L Bottle", "125g", "piece"
+  soldBy: SoldBy; // "weight" = sold loose by the kg
   photos: string[]; // public URLs in the `library` Storage bucket (or pasted URLs); up to MAX_PRODUCT_PHOTOS
   status: LibraryStatus;
   /** Where the item came from: manual / seed / merchant / blink-fresh (curated) / a scraper source (read-only). */
@@ -80,6 +83,7 @@ export interface LibraryProductRow {
   brand: string;
   category: string;
   unit: string;
+  sold_by?: SoldBy | null;
   photos: string[]; // Postgres text[] of public URLs
   status: LibraryStatus;
   source?: string | null;

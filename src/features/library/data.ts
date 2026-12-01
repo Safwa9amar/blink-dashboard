@@ -1,6 +1,7 @@
 import type { Lang, Variant } from "@/components/ui";
 import type {
   LangText,
+  SoldBy,
   LibraryStatus,
   CategoryStatus,
   LibraryCategory,
@@ -14,6 +15,7 @@ import type {
 export type {
   TFn,
   LangText,
+  SoldBy,
   LibraryStatus,
   CategoryStatus,
   LibraryCategory,
@@ -115,6 +117,7 @@ export function mapProductRow(r: LibraryProductRow): LibraryProduct {
     brand: r.brand,
     category: r.category,
     unit: r.unit,
+    soldBy: r.sold_by === "weight" ? "weight" : "unit",
     photos: Array.isArray(r.photos) ? r.photos.filter(Boolean) : [],
     status: r.status,
     source: r.source || "manual",
@@ -142,6 +145,7 @@ export function toProductPayload(input: Partial<NewLibraryProductInput>) {
   if (input.brand !== undefined) p.brand = input.brand;
   if (input.category !== undefined) p.category = input.category;
   if (input.unit !== undefined) p.unit = input.unit;
+  if (input.soldBy !== undefined) p.sold_by = input.soldBy;
   if (input.photos !== undefined) p.photos = input.photos;
   if (input.status !== undefined) p.status = input.status;
   return p;

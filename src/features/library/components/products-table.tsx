@@ -161,7 +161,18 @@ export function ProductsTable({
         <Badge variant="primary">{categoryLabel(r.category) || "—"}</Badge>
       ),
     },
-    { key: "unit", label: t("col.unit") },
+    {
+      key: "unit",
+      label: t("col.unit"),
+      render: (r) => (
+        <span className="inline-flex items-center gap-1.5">
+          {r.unit}
+          {r.soldBy === "weight" && (
+            <Badge variant="info">{t("sold_by.badge")}</Badge>
+          )}
+        </span>
+      ),
+    },
     {
       key: "barcode",
       label: t("col.barcode"),

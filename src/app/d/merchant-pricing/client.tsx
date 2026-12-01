@@ -117,6 +117,8 @@ export default function MerchantPricingClient({
     label,
     render: (p) => {
       const v = p[key] as number | null;
+      if (v === 0 && key === "price")
+        return <span className="text-subtext">{t("no_price_yet")}</span>;
       return v === null || (key === "blinkPrice" && v === 0) ? (
         <span className="text-subtext">—</span>
       ) : (
@@ -241,7 +243,11 @@ export default function MerchantPricingClient({
               label: t("col.price"),
               render: (p) => (
                 <span className="tabular-nums whitespace-nowrap">
-                  {formatDa(p.price)}
+                  {p.price > 0 ? (
+                    formatDa(p.price)
+                  ) : (
+                    <span className="text-subtext">{t("no_price_yet")}</span>
+                  )}
                   {isPriceDecision(p) &&
                     p.suggestedPrice !== null &&
                     p.suggestedPrice !== p.price && (

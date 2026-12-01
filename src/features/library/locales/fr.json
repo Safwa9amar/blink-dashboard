@@ -19,6 +19,7 @@
       "stocked_by_stores": "En stock en boutique",
       "stocked_by_stores_chg": "fiches marchands liées"
     },
+    "sold_by": { "unit": "Pièce", "weight": "Poids (kg)", "badge": "kg" },
     "col": {
       "product": "Produit",
       "category": "Catégorie",
@@ -81,6 +82,8 @@
       "brand": "Marque",
       "category": "Catégorie",
       "unit": "Unité",
+      "sold_by": "Vendu par",
+      "sold_by_hint": "Choisissez Poids pour les articles vendus au kilo.",
       "barcode": "Code-barres",
       "status": "Statut",
       "slug": "Slug",

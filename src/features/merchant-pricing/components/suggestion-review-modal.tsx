@@ -80,7 +80,7 @@ export function SuggestionReviewModal({
               {t("review.current_price")}
             </span>
             <span className="text-sm tabular-nums">
-              {formatDa(product.price)}
+              {product.price > 0 ? formatDa(product.price) : t("no_price_yet")}
             </span>
           </div>
           <div className="border-t border-border pt-3 flex justify-between items-center gap-3">

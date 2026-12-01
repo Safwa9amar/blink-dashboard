@@ -112,7 +112,19 @@ export interface OrderItem {
   name: string;
   quantity: number;
   unitPrice: number;
+  /** "weight" lines carry a decimal quantity in kg. */
+  soldBy: "unit" | "weight";
 }
+
+/** Line total = unit price × quantity, rounded to 2 decimals (quantity may be fractional). */
+export const lineTotal = (
+  item: Pick<OrderItem, "quantity" | "unitPrice">,
+): number =>
+  Math.round((item.unitPrice * item.quantity + Number.EPSILON) * 100) / 100;
+
+/** Quantity without float noise, up to 3 decimals ("1.5", "2"). */
+export const formatQuantity = (q: number): string =>
+  String(Math.round(q * 1000) / 1000);
 
 export type TimelineStep =
   | "placed"
@@ -304,6 +316,7 @@ export function toOrderDetail(row: unknown): OrderDetail | null {
       name: str(i.name),
       quantity: num(i.quantity),
       unitPrice: num(i.unit_price),
+      soldBy: i.sold_by === "weight" ? ("weight" as const) : ("unit" as const),
     })),
     subtotal: num(row.subtotal),
     deliveryFee: num(row.delivery_fee),

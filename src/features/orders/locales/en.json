@@ -26,6 +26,7 @@
       "heading_to_store": "heading to store"
     },
     "detail": {
+      "qty_kg": "{qty} kg",
       "title": "Order details",
       "heading": "Order #{ref}",
       "page_description": "People, payment, route and timeline for this order",

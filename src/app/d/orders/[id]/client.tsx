@@ -20,7 +20,9 @@ import {
   PersonValue,
   RatingStars,
   StopItem,
+  formatQuantity,
   isStoreOrder,
+  lineTotal,
   minutesBetween,
   stopMarkers,
   type OrderDetail,
@@ -274,13 +276,17 @@ export default function OrderDetailClient({
                           {item.name || dash}
                         </td>
                         <td className={`${td} text-end tabular-nums`}>
-                          {item.quantity}
+                          {item.soldBy === "weight"
+                            ? t("detail.qty_kg", {
+                                qty: formatQuantity(item.quantity),
+                              })
+                            : `×${formatQuantity(item.quantity)}`}
                         </td>
                         <td className={`${td} text-end tabular-nums`}>
                           {da(item.unitPrice)}
                         </td>
                         <td className={`${td} text-end tabular-nums`}>
-                          {da(item.unitPrice * item.quantity)}
+                          {da(lineTotal(item))}
                         </td>
                       </tr>
                     ))}

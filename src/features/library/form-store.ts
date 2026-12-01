@@ -16,6 +16,7 @@ export const EMPTY_PRODUCT = (): NewLibraryProductInput => ({
   brand: "",
   category: "",
   unit: "",
+  soldBy: "unit",
   photos: [],
   status: "draft",
 });
@@ -41,6 +42,7 @@ export const productToInput = (
         brand: p.brand,
         category: p.category,
         unit: p.unit,
+        soldBy: p.soldBy,
         photos: p.photos,
         status: p.status,
       }

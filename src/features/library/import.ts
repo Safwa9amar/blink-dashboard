@@ -105,6 +105,10 @@ export async function parseProductsFile(
       brand: pick(o, "brand"),
       category: pick(o, "category", "category_en", "category_name"),
       unit: pick(o, "unit"),
+      soldBy:
+        pick(o, "sold_by", "soldby").toLowerCase() === "weight"
+          ? "weight"
+          : "unit",
       photos,
       status,
     });

@@ -270,6 +270,16 @@ export function ProductForm({
                 />
               </FormRow>
             </div>
+            <FormRow
+              label={t("form.sold_by")}
+              hint={t("form.sold_by_hint")}
+              className="!mb-0 mt-4"
+            >
+              <select className={fInput} {...register("soldBy")}>
+                <option value="unit">{t("sold_by.unit")}</option>
+                <option value="weight">{t("sold_by.weight")}</option>
+              </select>
+            </FormRow>
             <FormRow label={t("form.barcode")} className="!mb-0 mt-4">
               <input
                 className={`${fInput} font-mono`}
