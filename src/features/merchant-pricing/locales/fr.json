@@ -2,6 +2,7 @@
   "merchant_pricing": {
     "title": "Revue du catalogue",
     "description": "Approuvez les suggestions de prix et les nouveaux produits des marchands avant leur mise en ligne",
+    "no_price_yet": "Pas encore de prix",
     "tab_prices": "Suggestions de prix",
     "tab_products": "Nouveaux produits",
     "tab_history": "Historique",

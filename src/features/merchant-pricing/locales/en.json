@@ -2,6 +2,7 @@
   "merchant_pricing": {
     "title": "Catalog Review",
     "description": "Approve merchant price suggestions and new products before customers see them",
+    "no_price_yet": "No price yet",
     "tab_prices": "Price Suggestions",
     "tab_products": "New Products",
     "tab_history": "History",

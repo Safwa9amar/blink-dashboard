@@ -26,6 +26,7 @@
       "heading_to_store": "متجه للمتجر"
     },
     "detail": {
+      "qty_kg": "{qty} كغ",
       "title": "تفاصيل الطلب",
       "heading": "الطلب #{ref}",
       "page_description": "الأشخاص والدفع والمسار والتسلسل الزمني لهذا الطلب",

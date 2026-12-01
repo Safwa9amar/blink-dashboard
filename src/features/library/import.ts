@@ -30,7 +30,9 @@ async function readRows(file: File): Promise<Row[]> {
       const v = (data as Row)?.[k];
       if (Array.isArray(v)) return v as Row[];
     }
-    throw new Error("JSON must be an array of rows (or an object with an items/products/categories array).");
+    throw new Error(
+      "JSON must be an array of rows (or an object with an items/products/categories array).",
+    );
   }
   const XLSX = await import("xlsx");
   const wb =
@@ -68,10 +70,16 @@ function lang(row: Row, base: string, ...enAliases: string[]) {
     };
   }
   const o = flat(row);
-  return { en: pick(o, `${base}_en`, base, ...enAliases), fr: pick(o, `${base}_fr`), ar: pick(o, `${base}_ar`) };
+  return {
+    en: pick(o, `${base}_en`, base, ...enAliases),
+    fr: pick(o, `${base}_fr`),
+    ar: pick(o, `${base}_ar`),
+  };
 }
 
-export async function parseProductsFile(file: File): Promise<ImportResult<NewLibraryProductInput>> {
+export async function parseProductsFile(
+  file: File,
+): Promise<ImportResult<NewLibraryProductInput>> {
   const raw = await readRows(file);
   const rows: NewLibraryProductInput[] = [];
   for (const row of raw) {
@@ -79,12 +87,16 @@ export async function parseProductsFile(file: File): Promise<ImportResult<NewLib
     if (!name.en) continue;
     const o = flat(row);
     const statusRaw = pick(o, "status").toLowerCase();
-    const status = (PRODUCT_STATUSES.includes(statusRaw) ? statusRaw : "draft") as LibraryStatus;
+    const status = (
+      PRODUCT_STATUSES.includes(statusRaw) ? statusRaw : "draft"
+    ) as LibraryStatus;
     const photoSrc = row.photos ?? row.images;
     const photos = (
       Array.isArray(photoSrc)
         ? photoSrc.map((s) => String(s).trim())
-        : pick(o, "photos", "photo", "images", "image").split(/[\n,|;]+/).map((s) => s.trim())
+        : pick(o, "photos", "photo", "images", "image")
+            .split(/[\n,|;]+/)
+            .map((s) => s.trim())
     ).filter(Boolean);
     rows.push({
       name,
@@ -93,6 +105,10 @@ export async function parseProductsFile(file: File): Promise<ImportResult<NewLib
       brand: pick(o, "brand"),
       category: pick(o, "category", "category_en", "category_name"),
       unit: pick(o, "unit"),
+      soldBy:
+        pick(o, "sold_by", "soldby").toLowerCase() === "weight"
+          ? "weight"
+          : "unit",
       photos,
       status,
     });
@@ -101,9 +117,16 @@ export async function parseProductsFile(file: File): Promise<ImportResult<NewLib
 }
 
 const slugify = (s: string) =>
-  s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
-export async function parseCategoriesFile(file: File): Promise<ImportResult<NewLibraryCategoryInput>> {
+export async function parseCategoriesFile(
+  file: File,
+): Promise<ImportResult<NewLibraryCategoryInput>> {
   const raw = await readRows(file);
   const rows: NewLibraryCategoryInput[] = [];
   for (const row of raw) {
@@ -111,7 +134,9 @@ export async function parseCategoriesFile(file: File): Promise<ImportResult<NewL
     if (!name.en) continue;
     const o = flat(row);
     const statusRaw = pick(o, "status").toLowerCase();
-    const status = (CATEGORY_STATUSES.includes(statusRaw) ? statusRaw : "active") as CategoryStatus;
+    const status = (
+      CATEGORY_STATUSES.includes(statusRaw) ? statusRaw : "active"
+    ) as CategoryStatus;
     rows.push({
       name,
       slug: pick(o, "slug") || slugify(name.en),
@@ -128,37 +153,78 @@ export async function parseCategoriesFile(file: File): Promise<ImportResult<NewL
 // to separate URLs (commas collide with CSV). Two filled-in sample rows.
 const PRODUCT_TEMPLATE_ROWS = [
   {
-    name_en: "Coca-Cola 1L", name_fr: "Coca-Cola 1L", name_ar: "كوكا كولا 1 لتر",
-    description_en: "Carbonated soft drink", description_fr: "Boisson gazeuse", description_ar: "مشروب غازي",
-    barcode: "6130001000017", brand: "Coca-Cola", category: "Drinks", unit: "1L Bottle",
-    photos: "https://images.example.com/cola-front.jpg | https://images.example.com/cola-back.jpg",
+    name_en: "Coca-Cola 1L",
+    name_fr: "Coca-Cola 1L",
+    name_ar: "كوكا كولا 1 لتر",
+    description_en: "Carbonated soft drink",
+    description_fr: "Boisson gazeuse",
+    description_ar: "مشروب غازي",
+    barcode: "6130001000017",
+    brand: "Coca-Cola",
+    category: "Drinks",
+    unit: "1L Bottle",
+    photos:
+      "https://images.example.com/cola-front.jpg | https://images.example.com/cola-back.jpg",
     status: "published",
   },
   {
-    name_en: "Pain Tradition", name_fr: "Pain Tradition", name_ar: "خبز تقليدي",
-    description_en: "Traditional Algerian bread", description_fr: "Pain algérien traditionnel", description_ar: "خبز جزائري تقليدي",
-    barcode: "6130002000016", brand: "Boulangerie Locale", category: "Food", unit: "piece",
+    name_en: "Pain Tradition",
+    name_fr: "Pain Tradition",
+    name_ar: "خبز تقليدي",
+    description_en: "Traditional Algerian bread",
+    description_fr: "Pain algérien traditionnel",
+    description_ar: "خبز جزائري تقليدي",
+    barcode: "6130002000016",
+    brand: "Boulangerie Locale",
+    category: "Food",
+    unit: "piece",
     photos: "https://images.example.com/bread.jpg",
     status: "draft",
   },
 ];
 
 const CATEGORY_TEMPLATE_ROWS = [
-  { name_en: "Drinks", name_fr: "Boissons", name_ar: "مشروبات", slug: "drinks", icon: "cup.and.saucer.fill", status: "active", sort_order: 1 },
-  { name_en: "Food", name_fr: "Alimentation", name_ar: "طعام", slug: "food", icon: "fork.knife", status: "active", sort_order: 2 },
+  {
+    name_en: "Drinks",
+    name_fr: "Boissons",
+    name_ar: "مشروبات",
+    slug: "drinks",
+    icon: "cup.and.saucer.fill",
+    status: "active",
+    sort_order: 1,
+  },
+  {
+    name_en: "Food",
+    name_fr: "Alimentation",
+    name_ar: "طعام",
+    slug: "food",
+    icon: "fork.knife",
+    status: "active",
+    sort_order: 2,
+  },
 ];
 
 // JSON templates use the richer nested shape (name/description objects, photos array).
 const PRODUCT_TEMPLATE_JSON = PRODUCT_TEMPLATE_ROWS.map((r) => ({
   name: { en: r.name_en, fr: r.name_fr, ar: r.name_ar },
-  description: { en: r.description_en, fr: r.description_fr, ar: r.description_ar },
-  barcode: r.barcode, brand: r.brand, category: r.category, unit: r.unit,
+  description: {
+    en: r.description_en,
+    fr: r.description_fr,
+    ar: r.description_ar,
+  },
+  barcode: r.barcode,
+  brand: r.brand,
+  category: r.category,
+  unit: r.unit,
   photos: r.photos.split("|").map((s) => s.trim()),
   status: r.status,
 }));
 const CATEGORY_TEMPLATE_JSON = CATEGORY_TEMPLATE_ROWS.map((r) => ({
   name: { en: r.name_en, fr: r.name_fr, ar: r.name_ar },
-  slug: r.slug, icon: r.icon, status: r.status, sortOrder: r.sort_order,
+  slug: r.slug,
+  icon: r.icon,
+  status: r.status,
+  sortOrder: r.sort_order,
 }));
 
 function saveBlob(data: BlobPart, filename: string, type: string) {
@@ -173,23 +239,39 @@ function saveBlob(data: BlobPart, filename: string, type: string) {
 }
 
 // Generate + download a starter template the user can fill in and re-import.
-export async function downloadTemplate(kind: "products" | "categories", format: "csv" | "xlsx" | "json") {
+export async function downloadTemplate(
+  kind: "products" | "categories",
+  format: "csv" | "xlsx" | "json",
+) {
   const base = `blink-${kind}-template`;
   if (format === "json") {
-    const data = kind === "products" ? PRODUCT_TEMPLATE_JSON : CATEGORY_TEMPLATE_JSON;
+    const data =
+      kind === "products" ? PRODUCT_TEMPLATE_JSON : CATEGORY_TEMPLATE_JSON;
     saveBlob(JSON.stringify(data, null, 2), `${base}.json`, "application/json");
     return;
   }
-  const rows = kind === "products" ? PRODUCT_TEMPLATE_ROWS : CATEGORY_TEMPLATE_ROWS;
+  const rows =
+    kind === "products" ? PRODUCT_TEMPLATE_ROWS : CATEGORY_TEMPLATE_ROWS;
   const XLSX = await import("xlsx");
   const ws = XLSX.utils.json_to_sheet(rows);
   if (format === "csv") {
     // Prepend a UTF-8 BOM so Excel reads the Arabic columns correctly.
-    saveBlob("﻿" + XLSX.utils.sheet_to_csv(ws), `${base}.csv`, "text/csv;charset=utf-8");
+    saveBlob(
+      "﻿" + XLSX.utils.sheet_to_csv(ws),
+      `${base}.csv`,
+      "text/csv;charset=utf-8",
+    );
     return;
   }
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, kind === "products" ? "Products" : "Categories");
-  saveBlob(XLSX.write(wb, { type: "array", bookType: "xlsx" }), `${base}.xlsx`,
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  XLSX.utils.book_append_sheet(
+    wb,
+    ws,
+    kind === "products" ? "Products" : "Categories",
+  );
+  saveBlob(
+    XLSX.write(wb, { type: "array", bookType: "xlsx" }),
+    `${base}.xlsx`,
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  );
 }

@@ -1,5 +1,7 @@
 export {
   columnStop,
+  formatQuantity,
+  lineTotal,
   isStoreOrder,
   minutesBetween,
   stopMarkers,

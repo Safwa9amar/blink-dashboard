@@ -64,7 +64,8 @@ export function ProductForm({
   const key = product ? product.id : "new";
   const seed = useMemo(() => {
     const base = productToInput(product);
-    if (!product && !base.category) base.category = categories[0]?.name.en ?? "";
+    if (!product && !base.category)
+      base.category = categories[0]?.name.en ?? "";
     return base;
   }, [product, categories]);
 
@@ -101,7 +102,9 @@ export function ProductForm({
   // Mirror every change into the sessionStorage-backed draft.
   useEffect(() => {
     const sub = watch((values) =>
-      useLibraryFormStore.getState().setProductDraft(values as NewLibraryProductInput)
+      useLibraryFormStore
+        .getState()
+        .setProductDraft(values as NewLibraryProductInput),
     );
     return () => sub.unsubscribe();
   }, [watch]);
@@ -144,8 +147,12 @@ export function ProductForm({
   const cover = photos[0];
   const previewName = name?.[lang]?.trim() || name?.en?.trim() || t("pv.name");
   const previewCat = categories.find((c) => c.name.en === categoryKey);
-  const previewCatLabel = previewCat ? previewCat.name[lang] || previewCat.name.en : "";
-  const statusOptions = LIBRARY_STATUS_KEYS.map((k) => [k, t("status." + k)] as [LibraryStatus, string]);
+  const previewCatLabel = previewCat
+    ? previewCat.name[lang] || previewCat.name.en
+    : "";
+  const statusOptions = LIBRARY_STATUS_KEYS.map(
+    (k) => [k, t("status." + k)] as [LibraryStatus, string],
+  );
 
   return (
     <form onSubmit={onSubmit}>
@@ -161,7 +168,12 @@ export function ProductForm({
         description={t("form.product_subtitle", { max: MAX_PRODUCT_PHOTOS })}
         actions={
           <>
-            <Button type="button" variant="secondary" onClick={() => router.push(LIST)} disabled={saving}>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => router.push(LIST)}
+              disabled={saving}
+            >
               {t("form.cancel")}
             </Button>
             <Button type="submit" loading={saving}>
@@ -179,31 +191,53 @@ export function ProductForm({
               t={t}
               photos={photos}
               max={MAX_PRODUCT_PHOTOS}
-              onChange={(next) => setValue("photos", next, { shouldDirty: true })}
+              onChange={(next) =>
+                setValue("photos", next, { shouldDirty: true })
+              }
               onUpload={uploadPhoto}
             />
           </Card>
 
           <Card title={t("sec.content")} description={t("sec.content_desc")}>
-            <FormRow label={t("form.lang")} hint={t("form.lang_hint")} className="!mb-3">
-              <LangTabs active={lang} onChange={setLang} filled={{ en: !!name?.en, fr: !!name?.fr, ar: !!name?.ar }} />
+            <FormRow
+              label={t("form.lang")}
+              hint={t("form.lang_hint")}
+              className="!mb-3"
+            >
+              <LangTabs
+                active={lang}
+                onChange={setLang}
+                filled={{ en: !!name?.en, fr: !!name?.fr, ar: !!name?.ar }}
+              />
             </FormRow>
             <FormRow label={t("form.name")}>
               <input
                 className={fInput}
                 dir={dirFor(lang)}
                 value={name?.[lang] ?? ""}
-                onChange={(e) => setValue(`name.${lang}`, e.target.value, { shouldDirty: true })}
+                onChange={(e) =>
+                  setValue(`name.${lang}`, e.target.value, {
+                    shouldDirty: true,
+                  })
+                }
                 placeholder={t("ph.name")}
               />
-              {errors.name?.en && <p className="text-danger text-xs mt-1.5">{errors.name.en.message}</p>}
+              {errors.name?.en && (
+                <p className="text-danger text-xs mt-1.5">
+                  {errors.name.en.message}
+                </p>
+              )}
             </FormRow>
             <FormRow label={t("form.description")} className="!mb-0">
               <textarea
                 className={`${fInput} min-h-[110px] resize-y`}
                 dir={dirFor(lang)}
                 value={description?.[lang] ?? ""}
-                onChange={(e) => setValue(`description.${lang}`, e.target.value, { shouldDirty: true })}
+                onChange={(e) =>
+                  setValue(`description.${lang}`, e.target.value, {
+                    shouldDirty: true,
+                  })
+                }
                 placeholder={t("ph.description")}
               />
             </FormRow>
@@ -211,7 +245,11 @@ export function ProductForm({
 
           <Card title={t("sec.classify")}>
             <FormRow label={t("form.brand")}>
-              <input className={fInput} {...register("brand")} placeholder={t("ph.brand")} />
+              <input
+                className={fInput}
+                {...register("brand")}
+                placeholder={t("ph.brand")}
+              />
             </FormRow>
             <div className="grid grid-cols-2 gap-4">
               <FormRow label={t("form.category")} className="!mb-0">
@@ -225,11 +263,29 @@ export function ProductForm({
                 </select>
               </FormRow>
               <FormRow label={t("form.unit")} className="!mb-0">
-                <input className={fInput} {...register("unit")} placeholder={t("ph.unit")} />
+                <input
+                  className={fInput}
+                  {...register("unit")}
+                  placeholder={t("ph.unit")}
+                />
               </FormRow>
             </div>
+            <FormRow
+              label={t("form.sold_by")}
+              hint={t("form.sold_by_hint")}
+              className="!mb-0 mt-4"
+            >
+              <select className={fInput} {...register("soldBy")}>
+                <option value="unit">{t("sold_by.unit")}</option>
+                <option value="weight">{t("sold_by.weight")}</option>
+              </select>
+            </FormRow>
             <FormRow label={t("form.barcode")} className="!mb-0 mt-4">
-              <input className={`${fInput} font-mono`} {...register("barcode")} placeholder={t("ph.barcode")} />
+              <input
+                className={`${fInput} font-mono`}
+                {...register("barcode")}
+                placeholder={t("ph.barcode")}
+              />
             </FormRow>
           </Card>
         </div>
@@ -255,23 +311,33 @@ export function ProductForm({
             <div className="rounded-2xl border border-border overflow-hidden bg-background">
               <div className="relative aspect-[4/3] bg-muted">
                 {cover ? (
-                  <img src={cover} alt="" className="w-full h-full object-cover" />
+                  <img
+                    src={cover}
+                    alt=""
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-subtext">
                     <DashIcon name="image" className="w-8 h-8" />
                   </div>
                 )}
                 <span className="absolute top-2.5 end-2.5">
-                  <Badge variant={LIBRARY_STATUS[status]}>{t("status." + status)}</Badge>
+                  <Badge variant={LIBRARY_STATUS[status]}>
+                    {t("status." + status)}
+                  </Badge>
                 </span>
               </div>
               <div className="p-3.5" dir={dirFor(lang)}>
-                <div className="font-bold text-text leading-tight truncate">{previewName}</div>
+                <div className="font-bold text-text leading-tight truncate">
+                  {previewName}
+                </div>
                 <div className="text-xs text-subtext mt-1 truncate">
                   {[brand, unit].filter(Boolean).join(" · ") || t("form.brand")}
                 </div>
                 <div className="mt-2.5 flex items-center gap-2">
-                  <Badge variant="primary">{previewCatLabel || t("pv.uncategorized")}</Badge>
+                  <Badge variant="primary">
+                    {previewCatLabel || t("pv.uncategorized")}
+                  </Badge>
                   {photos.length > 1 && (
                     <span className="text-[11px] text-subtext inline-flex items-center gap-1">
                       <DashIcon name="image" className="w-3 h-3" />

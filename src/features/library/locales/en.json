@@ -19,6 +19,7 @@
       "stocked_by_stores": "Stocked by Stores",
       "stocked_by_stores_chg": "merchant listings linked"
     },
+    "sold_by": { "unit": "Piece", "weight": "Weight (kg)", "badge": "kg" },
     "col": {
       "product": "Product",
       "category": "Category",
@@ -81,6 +82,8 @@
       "brand": "Brand",
       "category": "Category",
       "unit": "Unit",
+      "sold_by": "Sold by",
+      "sold_by_hint": "Choose Weight for loose items sold by the kg.",
       "barcode": "Barcode",
       "status": "Status",
       "slug": "Slug",

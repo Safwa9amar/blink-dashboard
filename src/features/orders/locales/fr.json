@@ -26,6 +26,7 @@
       "heading_to_store": "en route vers la boutique"
     },
     "detail": {
+      "qty_kg": "{qty} kg",
       "title": "Détails de la commande",
       "heading": "Commande #{ref}",
       "page_description": "Personnes, paiement, trajet et chronologie de cette commande",
