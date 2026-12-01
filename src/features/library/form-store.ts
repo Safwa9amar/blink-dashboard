@@ -30,7 +30,9 @@ export const EMPTY_CATEGORY = (): NewLibraryCategoryInput => ({
 
 // Seed values for the form: a blank draft for "new", or the entity's current
 // values for "edit" (with every language slot present so LangTabs binds cleanly).
-export const productToInput = (p: LibraryProduct | null): NewLibraryProductInput =>
+export const productToInput = (
+  p: LibraryProduct | null,
+): NewLibraryProductInput =>
   p
     ? {
         name: { ...emptyLang(), ...p.name },
@@ -44,7 +46,9 @@ export const productToInput = (p: LibraryProduct | null): NewLibraryProductInput
       }
     : EMPTY_PRODUCT();
 
-export const categoryToInput = (c: LibraryCategory | null): NewLibraryCategoryInput =>
+export const categoryToInput = (
+  c: LibraryCategory | null,
+): NewLibraryCategoryInput =>
   c
     ? {
         name: { ...emptyLang(), ...c.name },
@@ -85,20 +89,24 @@ export const useLibraryFormStore = create<LibraryFormState>()(
       seedProduct: (key, seed) => {
         if (get().product.key !== key) set({ product: { key, data: seed } });
       },
-      setProductDraft: (data) => set((s) => ({ product: { ...s.product, data } })),
-      clearProduct: () => set({ product: { key: null, data: EMPTY_PRODUCT() } }),
+      setProductDraft: (data) =>
+        set((s) => ({ product: { ...s.product, data } })),
+      clearProduct: () =>
+        set({ product: { key: null, data: EMPTY_PRODUCT() } }),
 
       seedCategory: (key, seed) => {
         if (get().category.key !== key) set({ category: { key, data: seed } });
       },
-      setCategoryDraft: (data) => set((s) => ({ category: { ...s.category, data } })),
-      clearCategory: () => set({ category: { key: null, data: EMPTY_CATEGORY() } }),
+      setCategoryDraft: (data) =>
+        set((s) => ({ category: { ...s.category, data } })),
+      clearCategory: () =>
+        set({ category: { key: null, data: EMPTY_CATEGORY() } }),
     }),
     {
       name: "blink-library-form",
       // Drafts live for the browser session only — cleared when the tab closes.
       storage: createJSONStorage(() => sessionStorage),
       skipHydration: true,
-    }
-  )
+    },
+  ),
 );

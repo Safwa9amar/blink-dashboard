@@ -2,7 +2,14 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Badge, Button, DataTable, FilterPills, SearchBox, type Column } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  DataTable,
+  FilterPills,
+  SearchBox,
+  type Column,
+} from "@/components/ui";
 import {
   DeviationBadge,
   ProductCellView,
@@ -22,8 +29,10 @@ const isPriceDecision = (p: CatalogProduct) =>
   p.suggestionStatus === "accepted" || p.suggestionStatus === "rejected";
 const isProductRejected = (p: CatalogProduct) => p.reviewStatus === "rejected";
 /** A manual product staff approved — it can still be added to the Blink Library. */
-const isProductApproved = (p: CatalogProduct) => p.reviewStatus === "approved" && !p.fromLibrary;
-const isProductDecision = (p: CatalogProduct) => isProductRejected(p) || isProductApproved(p);
+const isProductApproved = (p: CatalogProduct) =>
+  p.reviewStatus === "approved" && !p.fromLibrary;
+const isProductDecision = (p: CatalogProduct) =>
+  isProductRejected(p) || isProductApproved(p);
 
 export default function MerchantPricingClient({
   view,
@@ -44,7 +53,10 @@ export default function MerchantPricingClient({
   const formatDate = (iso: string) => formatDateIn(iso, locale);
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<HistoryFilter>("all");
-  const [open, setOpen] = useState<{ kind: "price" | "product"; product: CatalogProduct } | null>(null);
+  const [open, setOpen] = useState<{
+    kind: "price" | "product";
+    product: CatalogProduct;
+  } | null>(null);
 
   const needle = q.trim().toLowerCase();
   const visible = rows
@@ -53,14 +65,19 @@ export default function MerchantPricingClient({
         ? true
         : filter === "prices"
           ? isPriceDecision(p)
-          : isProductDecision(p)
+          : isProductDecision(p),
     )
     .filter((p) =>
       needle
-        ? [p.title, p.storeName, p.merchantName, p.barcode, p.brand, p.category].some((s) =>
-            s?.toLowerCase().includes(needle)
-          )
-        : true
+        ? [
+            p.title,
+            p.storeName,
+            p.merchantName,
+            p.barcode,
+            p.brand,
+            p.category,
+          ].some((s) => s?.toLowerCase().includes(needle))
+        : true,
     );
 
   const productColumn: Column<CatalogProduct> = {
@@ -91,7 +108,11 @@ export default function MerchantPricingClient({
       </div>
     ),
   };
-  const money = (key: keyof CatalogProduct, label: string, strong = false): Column<CatalogProduct> => ({
+  const money = (
+    key: keyof CatalogProduct,
+    label: string,
+    strong = false,
+  ): Column<CatalogProduct> => ({
     key,
     label,
     render: (p) => {
@@ -99,18 +120,28 @@ export default function MerchantPricingClient({
       return v === null || (key === "blinkPrice" && v === 0) ? (
         <span className="text-subtext">—</span>
       ) : (
-        <span className={`tabular-nums whitespace-nowrap ${strong ? "font-semibold text-primary" : ""}`}>
+        <span
+          className={`tabular-nums whitespace-nowrap ${strong ? "font-semibold text-primary" : ""}`}
+        >
           {formatDa(v)}
         </span>
       );
     },
   });
-  const reviewColumn = (kind: "price" | "product", label: string): Column<CatalogProduct> => ({
+  const reviewColumn = (
+    kind: "price" | "product",
+    label: string,
+  ): Column<CatalogProduct> => ({
     key: "actions",
     label: t("col.actions"),
     sortable: false,
     render: (p) => (
-      <Button size="xs" variant="secondary" icon="eye" onClick={() => setOpen({ kind, product: p })}>
+      <Button
+        size="xs"
+        variant="secondary"
+        icon="eye"
+        onClick={() => setOpen({ kind, product: p })}
+      >
         {label}
       </Button>
     ),
@@ -124,11 +155,19 @@ export default function MerchantPricingClient({
           money("blinkPrice", t("col.blink_price")),
           money("price", t("col.current")),
           money("suggestedPrice", t("col.suggested"), true),
-          { key: "deviation", label: t("col.deviation"), render: (p) => <DeviationBadge deviation={p.deviation} /> },
+          {
+            key: "deviation",
+            label: t("col.deviation"),
+            render: (p) => <DeviationBadge deviation={p.deviation} />,
+          },
           {
             key: "updatedAt",
             label: t("col.submitted"),
-            render: (p) => <span className="text-subtext whitespace-nowrap">{formatDate(p.updatedAt)}</span>,
+            render: (p) => (
+              <span className="text-subtext whitespace-nowrap">
+                {formatDate(p.updatedAt)}
+              </span>
+            ),
           },
           reviewColumn("price", t("review_btn")),
         ]
@@ -138,21 +177,35 @@ export default function MerchantPricingClient({
             {
               key: "barcode",
               label: t("col.barcode"),
-              render: (p) => <span className="font-mono text-xs">{p.barcode || "—"}</span>,
+              render: (p) => (
+                <span className="font-mono text-xs">{p.barcode || "—"}</span>
+              ),
             },
-            { key: "unit", label: t("col.unit"), render: (p) => p.unit || <span className="text-subtext">—</span> },
+            {
+              key: "unit",
+              label: t("col.unit"),
+              render: (p) => p.unit || <span className="text-subtext">—</span>,
+            },
             money("price", t("col.price"), true),
             {
               key: "photos",
               label: t("col.photos"),
               sortable: false,
-              render: (p) => <span className="tabular-nums text-subtext">{p.photos.length}</span>,
+              render: (p) => (
+                <span className="tabular-nums text-subtext">
+                  {p.photos.length}
+                </span>
+              ),
             },
             storeColumn,
             {
               key: "createdAt",
               label: t("col.submitted"),
-              render: (p) => <span className="text-subtext whitespace-nowrap">{formatDate(p.createdAt)}</span>,
+              render: (p) => (
+                <span className="text-subtext whitespace-nowrap">
+                  {formatDate(p.createdAt)}
+                </span>
+              ),
             },
             reviewColumn("product", t("review_btn")),
           ]
@@ -171,10 +224,14 @@ export default function MerchantPricingClient({
                     </Badge>
                   )}
                   {isProductRejected(p) && (
-                    <Badge variant={REVIEW_STATUS.rejected}>{t("history.product_rejected")}</Badge>
+                    <Badge variant={REVIEW_STATUS.rejected}>
+                      {t("history.product_rejected")}
+                    </Badge>
                   )}
                   {isProductApproved(p) && !isPriceDecision(p) && (
-                    <Badge variant={REVIEW_STATUS.approved}>{t("history.product_approved")}</Badge>
+                    <Badge variant={REVIEW_STATUS.approved}>
+                      {t("history.product_approved")}
+                    </Badge>
                   )}
                 </div>
               ),
@@ -185,11 +242,15 @@ export default function MerchantPricingClient({
               render: (p) => (
                 <span className="tabular-nums whitespace-nowrap">
                   {formatDa(p.price)}
-                  {isPriceDecision(p) && p.suggestedPrice !== null && p.suggestedPrice !== p.price && (
-                    <span className="block text-xs text-subtext">
-                      {t("history.suggested", { price: formatDa(p.suggestedPrice) })}
-                    </span>
-                  )}
+                  {isPriceDecision(p) &&
+                    p.suggestedPrice !== null &&
+                    p.suggestedPrice !== p.price && (
+                      <span className="block text-xs text-subtext">
+                        {t("history.suggested", {
+                          price: formatDa(p.suggestedPrice),
+                        })}
+                      </span>
+                    )}
                 </span>
               ),
             },
@@ -198,7 +259,10 @@ export default function MerchantPricingClient({
               label: t("col.note"),
               sortable: false,
               render: (p) => (
-                <span className="block max-w-[260px] truncate text-subtext" title={p.reviewNote ?? undefined}>
+                <span
+                  className="block max-w-[260px] truncate text-subtext"
+                  title={p.reviewNote ?? undefined}
+                >
                   {p.reviewNote || "—"}
                 </span>
               ),
@@ -206,7 +270,11 @@ export default function MerchantPricingClient({
             {
               key: "updatedAt",
               label: t("col.updated"),
-              render: (p) => <span className="text-subtext whitespace-nowrap">{formatDate(p.updatedAt)}</span>,
+              render: (p) => (
+                <span className="text-subtext whitespace-nowrap">
+                  {formatDate(p.updatedAt)}
+                </span>
+              ),
             },
             {
               key: "actions",
@@ -218,13 +286,19 @@ export default function MerchantPricingClient({
                   variant="ghost"
                   icon="eye"
                   aria-label={t("view")}
-                  onClick={() => setOpen({ kind: isPriceDecision(p) ? "price" : "product", product: p })}
+                  onClick={() =>
+                    setOpen({
+                      kind: isPriceDecision(p) ? "price" : "product",
+                      product: p,
+                    })
+                  }
                 />
               ),
             },
           ];
 
-  const empty = needle || filter !== "all" ? t("empty.filtered") : t(`empty.${view}`);
+  const empty =
+    needle || filter !== "all" ? t("empty.filtered") : t(`empty.${view}`);
 
   return (
     <>
@@ -234,7 +308,10 @@ export default function MerchantPricingClient({
 
       {rows.length < total && (
         <p className="text-xs text-subtext mb-3">
-          {t(view === "history" ? "showing_latest" : "showing_oldest", { shown: rows.length, total })}
+          {t(view === "history" ? "showing_latest" : "showing_oldest", {
+            shown: rows.length,
+            total,
+          })}
         </p>
       )}
 
@@ -250,14 +327,31 @@ export default function MerchantPricingClient({
             onChange={setFilter}
           />
           {/* `accepted` is also set by blink-server itself for changes within ±20%. */}
-          <p className="text-xs text-subtext mb-3">{t("history.applied_hint")}</p>
+          <p className="text-xs text-subtext mb-3">
+            {t("history.applied_hint")}
+          </p>
         </>
       )}
 
-      <DataTable columns={columns} data={visible} error={error} emptyMessage={empty} />
+      <DataTable
+        columns={columns}
+        data={visible}
+        error={error}
+        emptyMessage={empty}
+      />
 
-      {open?.kind === "price" && <SuggestionReviewModal product={open.product} onClose={() => setOpen(null)} />}
-      {open?.kind === "product" && <ProductReviewModal product={open.product} onClose={() => setOpen(null)} />}
+      {open?.kind === "price" && (
+        <SuggestionReviewModal
+          product={open.product}
+          onClose={() => setOpen(null)}
+        />
+      )}
+      {open?.kind === "product" && (
+        <ProductReviewModal
+          product={open.product}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </>
   );
 }

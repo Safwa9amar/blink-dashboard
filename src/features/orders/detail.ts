@@ -4,17 +4,21 @@
 import type { MapMarker } from "@/components/map/types";
 
 type Rec = Record<string, unknown>;
-const isRec = (v: unknown): v is Rec => typeof v === "object" && v !== null && !Array.isArray(v);
+const isRec = (v: unknown): v is Rec =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
 const str = (v: unknown): string => (typeof v === "string" ? v : "");
-const strOrNull = (v: unknown): string | null => (typeof v === "string" && v ? v : null);
+const strOrNull = (v: unknown): string | null =>
+  typeof v === "string" && v ? v : null;
 /** PostgREST returns `numeric` as a number, but accept a numeric string too. */
 const numOrNull = (v: unknown): number | null => {
   const n = typeof v === "string" && v.trim() ? Number(v) : v;
   return typeof n === "number" && Number.isFinite(n) ? n : null;
 };
 const num = (v: unknown): number => numOrNull(v) ?? 0;
-const one = (v: unknown): Rec | null => (Array.isArray(v) ? (isRec(v[0]) ? v[0] : null) : isRec(v) ? v : null);
-const list = (rows: unknown): Rec[] => (Array.isArray(rows) ? rows.filter(isRec) : []);
+const one = (v: unknown): Rec | null =>
+  Array.isArray(v) ? (isRec(v[0]) ? v[0] : null) : isRec(v) ? v : null;
+const list = (rows: unknown): Rec[] =>
+  Array.isArray(rows) ? rows.filter(isRec) : [];
 
 export interface Person {
   /** users.id */
@@ -32,10 +36,14 @@ export function toPerson(v: unknown): Person | null {
   if (!u || typeof u.id !== "string") return null;
   return {
     id: u.id,
-    name: [u.first_name, u.last_name].filter((p) => typeof p === "string" && p).join(" "),
+    name: [u.first_name, u.last_name]
+      .filter((p) => typeof p === "string" && p)
+      .join(" "),
     phone: strOrNull(u.phone_number),
     email: strOrNull(u.email),
-    ref: strOrNull(one(u.customer_profiles)?.customer_id) ?? strOrNull(one(u.rider_profiles)?.rider_id),
+    ref:
+      strOrNull(one(u.customer_profiles)?.customer_id) ??
+      strOrNull(one(u.rider_profiles)?.rider_id),
   };
 }
 
@@ -69,7 +77,12 @@ export function toStop(v: unknown): Stop | null {
 }
 
 /** Plain columns (address + lat/lng) → Stop, or null when all are empty. */
-export function columnStop(label: unknown, address: unknown, lat: unknown, lng: unknown): Stop | null {
+export function columnStop(
+  label: unknown,
+  address: unknown,
+  lat: unknown,
+  lng: unknown,
+): Stop | null {
   return toStop({ label, address, lat, lng });
 }
 
@@ -82,12 +95,18 @@ export function toPath(v: unknown): LatLng[] {
     if (!Array.isArray(p)) return [];
     const lat = numOrNull(p[0]);
     const lng = numOrNull(p[1]);
-    return lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? [[lat, lng] as LatLng] : [];
+    return lat !== null &&
+      lng !== null &&
+      Math.abs(lat) <= 90 &&
+      Math.abs(lng) <= 180
+      ? [[lat, lng] as LatLng]
+      : [];
   });
 }
 
 /** Merchant / shopper orders: a store, a basket of priced items. Rides and parcels have neither. */
-export const isStoreOrder = (type: unknown): boolean => type === "merchant" || type === "shopper";
+export const isStoreOrder = (type: unknown): boolean =>
+  type === "merchant" || type === "shopper";
 
 export interface OrderItem {
   name: string;
@@ -95,7 +114,15 @@ export interface OrderItem {
   unitPrice: number;
 }
 
-export type TimelineStep = "placed" | "accepted" | "prepared" | "rider_assigned" | "rider_arrived" | "picked_up" | "delivered" | "canceled";
+export type TimelineStep =
+  | "placed"
+  | "accepted"
+  | "prepared"
+  | "rider_assigned"
+  | "rider_arrived"
+  | "picked_up"
+  | "delivered"
+  | "canceled";
 export interface TimelineEntry {
   step: TimelineStep;
   at: string;
@@ -118,8 +145,18 @@ export interface OrderDetail {
   estimatedTime: string | null;
   customer: Person | null;
   rider: Person | null;
-  store: { id: string | null; name: string; phone: string | null; place: string | null } | null;
-  driver: { name: string; phone: string | null; vehicle: string | null; plate: string | null } | null;
+  store: {
+    id: string | null;
+    name: string;
+    phone: string | null;
+    place: string | null;
+  } | null;
+  driver: {
+    name: string;
+    phone: string | null;
+    vehicle: string | null;
+    plate: string | null;
+  } | null;
   items: OrderItem[];
   subtotal: number;
   deliveryFee: number;
@@ -131,10 +168,24 @@ export interface OrderDetail {
   dropoffs: Stop[];
   distanceKm: number | null;
   durationMinutes: number | null;
-  courier: { parcelType: string | null; parcelSize: string | null; parcelNote: string | null; paidBy: string | null } | null;
-  ride: { passengerName: string | null; passengerPhone: string | null; femaleRiderOnly: boolean } | null;
+  courier: {
+    parcelType: string | null;
+    parcelSize: string | null;
+    parcelNote: string | null;
+    paidBy: string | null;
+  } | null;
+  ride: {
+    passengerName: string | null;
+    passengerPhone: string | null;
+    femaleRiderOnly: boolean;
+  } | null;
   timeline: TimelineEntry[];
-  cancel: { by: string | null; reason: string | null; note: string | null; rejectReason: string | null } | null;
+  cancel: {
+    by: string | null;
+    reason: string | null;
+    note: string | null;
+    rejectReason: string | null;
+  } | null;
   merchantStatus: string | null;
   reviews: {
     storeRating: number | null;
@@ -164,18 +215,35 @@ export function toOrderDetail(row: unknown): OrderDetail | null {
   const passenger = isRec(ride?.passenger) ? ride.passenger : null;
   const parcel = isRec(courier?.parcel) ? courier.parcel : null;
   // Rides / parcels carry a placeholder store_name ("Ride", "Courier"); only store orders have a store.
-  const hasStore = !!store || !!strOrNull(row.store_id) || (isStoreOrder(row.type) && !!strOrNull(row.store_name));
+  const hasStore =
+    !!store ||
+    !!strOrNull(row.store_id) ||
+    (isStoreOrder(row.type) && !!strOrNull(row.store_name));
 
   // Rides and parcels keep their stops in JSON; store orders use the address columns.
   const pickup =
-    toStop(ride?.pickup) ?? toStop(courier?.pickup) ?? columnStop(row.store_name, row.pickup_address, row.pickup_lat, row.pickup_lng);
+    toStop(ride?.pickup) ??
+    toStop(courier?.pickup) ??
+    columnStop(
+      row.store_name,
+      row.pickup_address,
+      row.pickup_lat,
+      row.pickup_lng,
+    );
   const dropoffs = ride
     ? [toStop(ride.destination)].filter((s): s is Stop => s !== null)
     : courier
-      ? list(courier.drop_offs).map(toStop).filter((s): s is Stop => s !== null)
+      ? list(courier.drop_offs)
+          .map(toStop)
+          .filter((s): s is Stop => s !== null)
       : [];
   if (dropoffs.length === 0) {
-    const dest = columnStop("", row.destination_address, row.destination_lat, row.destination_lng);
+    const dest = columnStop(
+      "",
+      row.destination_address,
+      row.destination_lat,
+      row.destination_lng,
+    );
     if (dest) dropoffs.push(dest);
   }
 
@@ -190,7 +258,11 @@ export function toOrderDetail(row: unknown): OrderDetail | null {
     ["canceled", row.canceled_at],
   ];
   const timeline = steps
-    .flatMap(([step, at]) => (typeof at === "string" && !Number.isNaN(Date.parse(at)) ? [{ step, at }] : []))
+    .flatMap(([step, at]) =>
+      typeof at === "string" && !Number.isNaN(Date.parse(at))
+        ? [{ step, at }]
+        : [],
+    )
     .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
 
   const cancel = {
@@ -211,10 +283,13 @@ export function toOrderDetail(row: unknown): OrderDetail | null {
     rider: toPerson(row.rider),
     store: hasStore
       ? {
-            id: strOrNull(store?.id) ?? strOrNull(row.store_id),
-            name: str(store?.name) || str(row.store_name),
-            phone: strOrNull(store?.phone),
-            place: [store?.city, store?.wilaya].filter((p) => typeof p === "string" && p).join(", ") || null,
+          id: strOrNull(store?.id) ?? strOrNull(row.store_id),
+          name: str(store?.name) || str(row.store_name),
+          phone: strOrNull(store?.phone),
+          place:
+            [store?.city, store?.wilaya]
+              .filter((p) => typeof p === "string" && p)
+              .join(", ") || null,
         }
       : null,
     driver: driver
@@ -225,13 +300,20 @@ export function toOrderDetail(row: unknown): OrderDetail | null {
           plate: strOrNull(driver.plate_number),
         }
       : null,
-    items: list(row.items).map((i) => ({ name: str(i.name), quantity: num(i.quantity), unitPrice: num(i.unit_price) })),
+    items: list(row.items).map((i) => ({
+      name: str(i.name),
+      quantity: num(i.quantity),
+      unitPrice: num(i.unit_price),
+    })),
     subtotal: num(row.subtotal),
     deliveryFee: num(row.delivery_fee),
     serviceFee: num(row.service_fee),
     discount: num(row.discount),
     total: num(row.total),
-    coupon: coupon && strOrNull(coupon.code) ? { code: str(coupon.code), title: strOrNull(coupon.title) } : null,
+    coupon:
+      coupon && strOrNull(coupon.code)
+        ? { code: str(coupon.code), title: strOrNull(coupon.title) }
+        : null,
     pickup,
     dropoffs,
     distanceKm: numOrNull(ride?.distance_km) ?? numOrNull(courier?.distance_km),
@@ -260,7 +342,9 @@ export function toOrderDetail(row: unknown): OrderDetail | null {
       storeReply: strOrNull(row.store_review_reply),
       riderRating: numOrNull(row.rider_rating),
       riderReview: strOrNull(row.rider_review),
-      riderTags: Array.isArray(row.rider_tags) ? row.rider_tags.filter((t): t is string => typeof t === "string") : [],
+      riderTags: Array.isArray(row.rider_tags)
+        ? row.rider_tags.filter((t): t is string => typeof t === "string")
+        : [],
     },
     vehicleType: strOrNull(row.vehicle_type),
     deliveryMode: strOrNull(row.delivery_mode),
@@ -282,15 +366,30 @@ export const toOrderTrips = (rows: unknown): OrderTrip[] =>
   }));
 
 /** Minutes between two ISO times, or null when either is missing / out of order. */
-export function minutesBetween(from: string | null, to: string | null): number | null {
+export function minutesBetween(
+  from: string | null,
+  to: string | null,
+): number | null {
   if (!from || !to) return null;
   const ms = Date.parse(to) - Date.parse(from);
   return Number.isFinite(ms) && ms >= 0 ? Math.round(ms / 60000) : null;
 }
 
 /** Pickup + drop-off markers for the route map; stops without coordinates are skipped. */
-export function stopMarkers(pickup: Stop | null, dropoffs: Stop[]): MapMarker[] {
-  const marker = (s: Stop, kind: "pickup" | "dropoff", id: string): MapMarker[] =>
-    s.lat !== null && s.lng !== null ? [{ id, lat: s.lat, lng: s.lng, kind, label: s.label || s.address }] : [];
-  return [...(pickup ? marker(pickup, "pickup", "pickup") : []), ...dropoffs.flatMap((d, i) => marker(d, "dropoff", `dropoff-${i}`))];
+export function stopMarkers(
+  pickup: Stop | null,
+  dropoffs: Stop[],
+): MapMarker[] {
+  const marker = (
+    s: Stop,
+    kind: "pickup" | "dropoff",
+    id: string,
+  ): MapMarker[] =>
+    s.lat !== null && s.lng !== null
+      ? [{ id, lat: s.lat, lng: s.lng, kind, label: s.label || s.address }]
+      : [];
+  return [
+    ...(pickup ? marker(pickup, "pickup", "pickup") : []),
+    ...dropoffs.flatMap((d, i) => marker(d, "dropoff", `dropoff-${i}`)),
+  ];
 }

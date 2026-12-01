@@ -25,11 +25,15 @@ import {
   type LibraryStatus,
   type TFn,
 } from "../data";
-import { deleteLibraryProduct, deleteLibraryProducts } from "@/app/d/library/action";
+import {
+  deleteLibraryProduct,
+  deleteLibraryProducts,
+} from "@/app/d/library/action";
 import { ProductCell } from "./product-cell";
 import { ImportMenu } from "./import-menu";
 
-const checkboxClass = "w-4 h-4 rounded border-border accent-primary cursor-pointer align-middle";
+const checkboxClass =
+  "w-4 h-4 rounded border-border accent-primary cursor-pointer align-middle";
 
 export function ProductsTable({
   t,
@@ -56,7 +60,8 @@ export function ProductsTable({
   };
 
   const remove = (id: string) => {
-    if (confirm(t("confirm.delete_product"))) startTransition(() => void deleteLibraryProduct(id));
+    if (confirm(t("confirm.delete_product")))
+      startTransition(() => void deleteLibraryProduct(id));
   };
 
   const toggleOne = (id: string, on: boolean) =>
@@ -69,7 +74,11 @@ export function ProductsTable({
 
   const bulkDelete = () => {
     const ids = [...selected];
-    if (!ids.length || !confirm(t("confirm.delete_products", { count: ids.length }))) return;
+    if (
+      !ids.length ||
+      !confirm(t("confirm.delete_products", { count: ids.length }))
+    )
+      return;
     startTransition(() => {
       void deleteLibraryProducts(ids).then((res) => {
         if (!res.error) setSelected(new Set());
@@ -79,7 +88,9 @@ export function ProductsTable({
 
   const filterOptions: [string, string][] = [
     ["all", t("all")],
-    ...LIBRARY_STATUS_KEYS.map((k) => [k, t("status." + k)] as [string, string]),
+    ...LIBRARY_STATUS_KEYS.map(
+      (k) => [k, t("status." + k)] as [string, string],
+    ),
   ];
 
   const ql = q.toLowerCase();
@@ -92,7 +103,7 @@ export function ProductsTable({
         ? Object.values(p.name).some((v) => v.toLowerCase().includes(ql)) ||
           p.brand.toLowerCase().includes(ql) ||
           p.barcode.includes(q)
-        : true
+        : true,
     );
 
   const allSelected = rows.length > 0 && rows.every((r) => selected.has(r.id));
@@ -135,18 +146,30 @@ export function ProductsTable({
     {
       key: "name",
       label: t("col.product"),
-      render: (r) => <ProductCell name={pickLang(r.name, locale)} sub={r.brand} image={r.photos[0]} />,
+      render: (r) => (
+        <ProductCell
+          name={pickLang(r.name, locale)}
+          sub={r.brand}
+          image={r.photos[0]}
+        />
+      ),
     },
     {
       key: "category",
       label: t("col.category"),
-      render: (r) => <Badge variant="primary">{categoryLabel(r.category) || "—"}</Badge>,
+      render: (r) => (
+        <Badge variant="primary">{categoryLabel(r.category) || "—"}</Badge>
+      ),
     },
     { key: "unit", label: t("col.unit") },
     {
       key: "barcode",
       label: t("col.barcode"),
-      render: (r) => <span className="font-mono text-xs text-subtext">{r.barcode || "—"}</span>,
+      render: (r) => (
+        <span className="font-mono text-xs text-subtext">
+          {r.barcode || "—"}
+        </span>
+      ),
     },
     {
       key: "storeCount",
@@ -159,14 +182,20 @@ export function ProductsTable({
       label: t("col.source"),
       render: (r) => (
         <Badge variant={LIBRARY_SOURCE[r.source] ?? "default"}>
-          {(LIBRARY_SOURCE_KEYS as readonly string[]).includes(r.source) ? t("source." + r.source) : r.source}
+          {(LIBRARY_SOURCE_KEYS as readonly string[]).includes(r.source)
+            ? t("source." + r.source)
+            : r.source}
         </Badge>
       ),
     },
     {
       key: "status",
       label: t("col.status"),
-      render: (r) => <Badge variant={LIBRARY_STATUS[r.status]}>{t("status." + r.status)}</Badge>,
+      render: (r) => (
+        <Badge variant={LIBRARY_STATUS[r.status]}>
+          {t("status." + r.status)}
+        </Badge>
+      ),
     },
     {
       key: "actions",
@@ -194,12 +223,17 @@ export function ProductsTable({
     },
   ];
 
-  const filtered = sf !== "all" || catFilter !== "all" || sourceFilter !== "all" || q !== "";
+  const filtered =
+    sf !== "all" || catFilter !== "all" || sourceFilter !== "all" || q !== "";
 
   return (
     <>
       <div className="flex items-center gap-3 mb-[18px]">
-        <SearchBox placeholder={t("search_products")} value={q} onChange={setQ} />
+        <SearchBox
+          placeholder={t("search_products")}
+          value={q}
+          onChange={setQ}
+        />
         <select
           className={fInput + " max-w-48"}
           value={catFilter}
@@ -231,7 +265,11 @@ export function ProductsTable({
           {t("new_product")}
         </Link>
       </div>
-      <FilterPills options={filterOptions} value={sf} onChange={(v) => setSf(v as LibraryStatus | "all")} />
+      <FilterPills
+        options={filterOptions}
+        value={sf}
+        onChange={(v) => setSf(v as LibraryStatus | "all")}
+      />
 
       {selected.size > 0 && (
         <div className="flex items-center gap-3 mb-3 rounded-xl border border-border bg-card px-4 py-2.5">
@@ -245,7 +283,14 @@ export function ProductsTable({
           >
             {t("clear_selection")}
           </button>
-          <Button type="button" variant="danger" size="sm" icon="trash" className="ms-auto" onClick={bulkDelete}>
+          <Button
+            type="button"
+            variant="danger"
+            size="sm"
+            icon="trash"
+            className="ms-auto"
+            onClick={bulkDelete}
+          >
             {t("delete_selected")}
           </Button>
         </div>

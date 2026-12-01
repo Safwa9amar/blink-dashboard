@@ -12,7 +12,13 @@ import { DetailField as Field } from "./detail-field";
 import { PriceHistory } from "./price-history";
 
 /** Price suggestion review: reference vs current vs suggested price, deviation, decision. */
-export function SuggestionReviewModal({ product, onClose }: { product: CatalogProduct | null; onClose: () => void }) {
+export function SuggestionReviewModal({
+  product,
+  onClose,
+}: {
+  product: CatalogProduct | null;
+  onClose: () => void;
+}) {
   const t = useTranslations("merchant_pricing");
   if (!product) return null;
 
@@ -20,13 +26,22 @@ export function SuggestionReviewModal({ product, onClose }: { product: CatalogPr
   const pending = product.suggestionStatus === "pending";
 
   return (
-    <Modal open onClose={onClose} title={t("review.title")} widthClassName="max-w-lg">
+    <Modal
+      open
+      onClose={onClose}
+      title={t("review.title")}
+      widthClassName="max-w-lg"
+    >
       <div className="space-y-4 max-h-[75vh] overflow-y-auto pe-1">
         <div className="flex items-center gap-3">
           <ProductThumb src={product.photos[0]} className="w-14 h-14" />
           <div className="min-w-0">
-            <p className="text-base font-bold text-text break-words">{product.title}</p>
-            <p className="text-xs text-subtext">{[product.brand, product.unit].filter(Boolean).join(" · ") || "—"}</p>
+            <p className="text-base font-bold text-text break-words">
+              {product.title}
+            </p>
+            <p className="text-xs text-subtext">
+              {[product.brand, product.unit].filter(Boolean).join(" · ") || "—"}
+            </p>
           </div>
         </div>
 
@@ -35,7 +50,10 @@ export function SuggestionReviewModal({ product, onClose }: { product: CatalogPr
           <Field label={t("col.merchant")}>
             {product.merchantName || "—"}
             {product.merchantPhone && (
-              <span className="block text-xs font-normal text-subtext" dir="ltr">
+              <span
+                className="block text-xs font-normal text-subtext"
+                dir="ltr"
+              >
                 {product.merchantPhone}
               </span>
             )}
@@ -48,34 +66,53 @@ export function SuggestionReviewModal({ product, onClose }: { product: CatalogPr
 
         <div className="border border-border rounded-xl p-4 space-y-3">
           <div className="flex justify-between items-center gap-3">
-            <span className="text-sm text-subtext">{t("review.blink_price")}</span>
-            <span className="text-sm font-bold tabular-nums">
-              {product.blinkPrice > 0 ? formatDa(product.blinkPrice) : t("review.no_reference")}
+            <span className="text-sm text-subtext">
+              {t("review.blink_price")}
             </span>
-          </div>
-          <div className="flex justify-between items-center gap-3">
-            <span className="text-sm text-subtext">{t("review.current_price")}</span>
-            <span className="text-sm tabular-nums">{formatDa(product.price)}</span>
-          </div>
-          <div className="border-t border-border pt-3 flex justify-between items-center gap-3">
-            <span className="text-sm font-medium text-text">{t("review.suggested_price")}</span>
-            <span className="text-base font-bold text-primary tabular-nums">
-              {product.suggestedPrice !== null ? formatDa(product.suggestedPrice) : "—"}
+            <span className="text-sm font-bold tabular-nums">
+              {product.blinkPrice > 0
+                ? formatDa(product.blinkPrice)
+                : t("review.no_reference")}
             </span>
           </div>
           <div className="flex justify-between items-center gap-3">
             <span className="text-sm text-subtext">
-              {product.blinkPrice > 0 ? t("review.deviation") : t("review.deviation_current")}
+              {t("review.current_price")}
+            </span>
+            <span className="text-sm tabular-nums">
+              {formatDa(product.price)}
+            </span>
+          </div>
+          <div className="border-t border-border pt-3 flex justify-between items-center gap-3">
+            <span className="text-sm font-medium text-text">
+              {t("review.suggested_price")}
+            </span>
+            <span className="text-base font-bold text-primary tabular-nums">
+              {product.suggestedPrice !== null
+                ? formatDa(product.suggestedPrice)
+                : "—"}
+            </span>
+          </div>
+          <div className="flex justify-between items-center gap-3">
+            <span className="text-sm text-subtext">
+              {product.blinkPrice > 0
+                ? t("review.deviation")
+                : t("review.deviation_current")}
             </span>
             <DeviationBadge deviation={product.deviation} />
           </div>
-          {over && <p className="text-xs text-danger">{t("review.over_tolerance")}</p>}
+          {over && (
+            <p className="text-xs text-danger">{t("review.over_tolerance")}</p>
+          )}
         </div>
 
         <PriceHistory productId={product.id} />
 
         {product.reviewStatus === "pending" && (
-          <p role="note" className="text-xs text-warning bg-warning-light rounded-xl p-3">
+          <p
+            role="note"
+            className="text-xs text-warning bg-warning-light rounded-xl p-3"
+          >
             {t("review.product_pending")}
           </p>
         )}
