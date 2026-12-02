@@ -5,7 +5,8 @@ import { getTranslations } from "next-intl/server";
 import { requirePathAccess } from "@/lib/auth/staff";
 import { blinkApi, type BlinkApiResult } from "@/lib/blink-api";
 import { blinkApiErrorMessage } from "@/lib/blink-api-errors";
-import { APP_LANGS, type ActionResult, type AppLang, type Problem, type ProblemEntry, type Release, type TranslationRow } from "@/features/app-preferences";
+import { APP_LANGS, type ActionResult, type AppLang, type Problem, type ProblemEntry, type Release, type TranslationQuery, type TranslationRow, type TranslationsPayload } from "@/features/app-preferences";
+import { getTranslationRows } from "./data";
 import { APP_PREFERENCES_ROLES } from "./roles";
 
 // App text goes through blink-server (`/app-preferences/admin/*`), which validates placeholders, keeps the
@@ -42,6 +43,11 @@ async function badInput(): Promise<Extract<ActionResult, { ok: false }>> {
 }
 
 const done = () => revalidatePath("/d/app-preferences", "layout");
+
+/** One page of the Translations list (the loader gates on the section). */
+export async function loadTranslations(q: TranslationQuery): Promise<{ data: TranslationsPayload; error?: string }> {
+  return getTranslationRows(q);
+}
 
 export async function saveText(key: string, lang: AppLang, value: string, expectedUpdatedAt: string | null): Promise<ActionResult<TranslationRow>> {
   await requirePathAccess(SECTION); // redirects when signed out or not super_admin

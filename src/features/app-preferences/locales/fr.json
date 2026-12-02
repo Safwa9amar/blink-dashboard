@@ -66,7 +66,20 @@
       "empty_body": "Les textes de l'app apparaissent ici une fois le catalogue synchronisé depuis l'app.",
       "empty_filtered_title": "Aucun texte ne correspond",
       "empty_filtered_body": "Essayez une autre recherche ou retirez les filtres.",
-      "clear_filters": "Retirer les filtres"
+      "clear_filters": "Retirer les filtres",
+      "per_page": "Textes par page",
+      "per_page_option": "{count} par page",
+      "pages_label": "Aller à la page",
+      "pages_go": "Aller",
+      "pages_invalid": "Indiquez une page (12) ou une plage (10-15).",
+      "pages_too_high": "Il n'y a {pages, plural, one {qu'une page} other {que # pages}}.",
+      "pages_shown": "Pages {from} à {to} sur {pages}",
+      "show_all_pages": "Revenir au début",
+      "load_before": "Charger la page {page}",
+      "loading": "Chargement des textes…",
+      "fuzzy": "Aucun résultat exact pour « {query} ». Voici les textes les plus proches.",
+      "retry": "Réessayer",
+      "end": "Vous avez tout vu."
     },
     "editor": {
       "title": "Modifier le texte",

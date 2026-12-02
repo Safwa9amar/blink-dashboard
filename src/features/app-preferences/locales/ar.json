@@ -66,7 +66,20 @@
       "empty_body": "تظهر نصوص التطبيق هنا بعد مزامنة الفهرس من التطبيق.",
       "empty_filtered_title": "لا نصوص مطابقة",
       "empty_filtered_body": "جرّب بحثًا آخر أو أزل التصفية.",
-      "clear_filters": "إزالة التصفية"
+      "clear_filters": "إزالة التصفية",
+      "per_page": "عدد النصوص في الصفحة",
+      "per_page_option": "{count} في الصفحة",
+      "pages_label": "الانتقال إلى الصفحة",
+      "pages_go": "انتقال",
+      "pages_invalid": "اكتب رقم صفحة (12) أو نطاقًا (10-15).",
+      "pages_too_high": "عدد الصفحات المتاحة: {pages}.",
+      "pages_shown": "الصفحات من {from} إلى {to} من أصل {pages}",
+      "show_all_pages": "العودة إلى البداية",
+      "load_before": "تحميل الصفحة {page}",
+      "loading": "جارٍ تحميل النصوص…",
+      "fuzzy": "لا توجد نتيجة مطابقة لـ «{query}». هذه أقرب النصوص.",
+      "retry": "إعادة المحاولة",
+      "end": "هذا كل شيء."
     },
     "editor": {
       "title": "تعديل النص",
