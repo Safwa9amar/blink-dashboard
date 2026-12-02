@@ -61,6 +61,22 @@
       "under_review": "Under review",
       "pending": "Dispute pending",
       "decision_issued": "Decision issued"
+    },
+    "list": {
+      "tabs": {
+        "all": "All"
+      },
+      "search_label": "Search trips",
+      "search_placeholder": "Trip ID, pickup, drop-off, rider",
+      "export": "Export CSV",
+      "csv_distance": "Distance (km)",
+      "export_failed": "Couldn't export: {error}",
+      "export_truncated": "Export stopped at {n} rows. Narrow the filters to get the rest.",
+      "loading": "Loading trips…",
+      "loading_more": "Loading more…",
+      "showing": "Showing {shown} of {total}. More load as you scroll.",
+      "load_error": "Couldn't load trips: {error}",
+      "migration": "The trip search is still being set up on the server. Showing the simple list for now: search and period are not applied yet."
     }
   }
 }

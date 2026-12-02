@@ -1,11 +1,25 @@
 "use server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import { hasStaffRole } from "@/lib/auth/staff";
+import { getStaffActor, hasStaffRole } from "@/lib/auth/staff";
 import { revalidatePath } from "next/cache";
+import { profilePatch, type PeopleFilters } from "@/features/users";
+import { exportPeople, queryPeople, sanitizeFilters, type PeoplePage } from "../users/people-queries";
 
 // Mutations run through the service-role client (past RLS) and are gated by
 // hasStaffRole. Every write is constrained to `role='merchant'`.
+
+const PATH = "/merchants";
+
+export async function searchMerchants(input: Partial<PeopleFilters> & { offset?: number }): Promise<PeoplePage> {
+  if (!(await getStaffActor(PATH))) return { rows: [], total: 0, migrationPending: false, error: "forbidden" };
+  return queryPeople("merchant", sanitizeFilters(input), input.offset ?? 0);
+}
+
+export async function exportMerchants(input: Partial<PeopleFilters>) {
+  if (!(await getStaffActor(PATH))) return { error: "forbidden" };
+  return exportPeople("merchant", sanitizeFilters(input));
+}
 
 export async function updateMerchant(
   merchantId: string,
@@ -20,17 +34,24 @@ export async function updateMerchant(
     return { error: "Not authorized" };
   }
 
+  const patch = profilePatch(data);
+  if (!patch) return { error: "Invalid data" };
+
   const supabase = await createAdminClient();
 
-  const { error } = await supabase
+  // Staff accounts are managed on /access only.
+  const { data: rows, error } = await supabase
     .from("users")
-    .update(data)
+    .update(patch)
     .eq("id", merchantId)
-    .eq("role", "merchant");
+    .eq("role", "merchant")
+    .is("staff_role", null)
+    .select("id");
 
   if (error) {
     return { error: error.message };
   }
+  if (!rows?.length) return { error: "Not found, or a staff account (managed on the Access page)" };
 
   revalidatePath("/d/merchants");
   return { error: null };
@@ -44,15 +65,18 @@ export async function deleteMerchant(merchantId: string) {
 
   const supabase = await createAdminClient();
 
-  const { error } = await supabase
+  const { data: rows, error } = await supabase
     .from("users")
     .delete()
     .eq("id", merchantId)
-    .eq("role", "merchant");
+    .eq("role", "merchant")
+    .is("staff_role", null)
+    .select("id");
 
   if (error) {
     return { error: error.message };
   }
+  if (!rows?.length) return { error: "Not found, or a staff account (managed on the Access page)" };
 
   revalidatePath("/d/merchants");
   return { error: null };

@@ -1,0 +1,97 @@
+{
+  "referrals": {
+    "title": "Referrals",
+    "description": "Who invited whom, what it costs, and what looks suspicious",
+    "pending": "This feature is not available yet: the server update that adds it has not been deployed or its database migration has not been applied. Nothing is wrong with your account.",
+    "stats": {
+      "total": "Referrals",
+      "this_week": "This week",
+      "completed": "Completed",
+      "reward_total": "Rewards paid",
+      "flagged_open": "Flagged, still open"
+    },
+    "alert": {
+      "title": "{n, plural, one {# referral looks} other {# referrals look}} suspicious",
+      "desc": "Same delivery address, same name, or a burst of referrals from one person. Review before the reward is paid.",
+      "review": "Review by flag:"
+    },
+    "status": {
+      "pending": "Pending",
+      "held": "On hold",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "filters": {
+      "all": "All",
+      "flag": "Flags",
+      "any_flag_state": "Any flag state"
+    },
+    "flags": {
+      "same_address": {
+        "label": "Same address",
+        "desc": "The friend's delivery address matches the referrer's. They may be the same household or the same person."
+      },
+      "same_name": {
+        "label": "Same name",
+        "desc": "The friend has the same name as the referrer. They may be the same person with a second account."
+      },
+      "burst": {
+        "label": "Burst",
+        "desc": "This person referred many friends in a short time. It can be genuine sharing or abuse."
+      }
+    },
+    "search": "Search name, phone or code",
+    "count": "{n, plural, one {# referral} other {# referrals}}",
+    "empty": "No referrals match these filters.",
+    "load_error": "Could not load referrals",
+    "load_error_desc": "Try again in a moment. If it keeps failing, contact the tech team.",
+    "referrer": "Referrer",
+    "friend": "Friend",
+    "reward_line": "Referrer reward {reward} · Friend coupon {discount}",
+    "completed_on": "completed {date}",
+    "pagination": "Pages",
+    "prev": "Previous",
+    "next": "Next",
+    "page_of": "Page {page} of {pages}",
+    "actions": {
+      "hold": "Hold",
+      "release": "Release",
+      "cancel": "Cancel referral",
+      "close": "Close",
+      "reason": "Reason (required, staff only)",
+      "hold_title": "Hold this referral",
+      "hold_desc": "{referrer} invited {friend}. While on hold, no reward is paid, even if the friend orders.",
+      "release_title": "Release this referral",
+      "release_desc": "{referrer} invited {friend}. It goes back to pending. If the friend already has a delivered order, the reward is paid now.",
+      "cancel_title": "Cancel this referral",
+      "cancel_desc": "{referrer} invited {friend}. No reward will ever be paid and the friend's unused welcome coupon is revoked. This cannot be undone."
+    },
+    "settings": {
+      "title": "Rewards",
+      "description": "What a successful referral costs",
+      "enabled": "Referrals are on",
+      "enabled_hint": "Turn off to stop new referral codes being applied.",
+      "reward_amount": "Referrer reward",
+      "discount_amount": "Friend welcome coupon",
+      "min_order": "Friend minimum order",
+      "new_only": "A new amount only applies to referrals made after you save. Existing referrals keep the amounts they were created with.",
+      "save": "Save",
+      "saved": "Settings saved.",
+      "load_error": "Could not load the reward settings."
+    },
+    "errors": {
+      "reason_short": "Write a reason of at least {n} characters.",
+      "amount_required": "Enter an amount.",
+      "amount_range": "Enter a whole amount between 0 and {max}.",
+      "pending": "This feature is not available yet on the server.",
+      "forbidden": "You do not have permission to do this.",
+      "conflict": "This was changed by someone else. Reload and try again.",
+      "invalid": "The server rejected these values. Check the form.",
+      "network": "Could not reach the server. Try again.",
+      "generic": "Something went wrong. Try again.",
+      "validation": "Check the highlighted fields.",
+      "final": "This referral is already finished (completed or cancelled) and cannot be changed.",
+      "not_found": "This referral no longer exists."
+    }
+  }
+}

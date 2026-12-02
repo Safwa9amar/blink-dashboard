@@ -1,0 +1,54 @@
+{
+  "pos": {
+    "title": "Blink POS",
+    "description": "Les boutiques qui utilisent la caisse, et celles qui ont besoin d'aide.",
+    "heading": "Blink POS",
+    "unit": "Da",
+    "migration": "Les chiffres Blink POS ne sont pas encore activés : la mise à jour de la base pour cette section n'a pas été appliquée. Rien n'est perdu ; la page se remplira dès sa mise en ligne.",
+    "load_error": "Impossible de charger les chiffres POS. Réessayez dans un instant.",
+    "empty": "Aucune boutique n'a encore ouvert de caisse ni fait de vente.",
+    "health_help": "En forme : a vendu ces 3 derniers jours et rien n'échoue. À surveiller : a vendu cette semaine, mais pas ces 3 derniers jours, ou des recharges téléphone ont échoué (seules ces boutiques comptent comme à aider). Inactive : aucune vente depuis 7 jours.",
+    "kpi": {
+      "stores": "Boutiques sur POS",
+      "new_month": "{n} nouvelles ce mois-ci",
+      "sales": "Ventes aujourd'hui",
+      "receipts": "{n} tickets aujourd'hui",
+      "tills": "Caisses ouvertes",
+      "stores_open": "dans {n} boutiques",
+      "help": "Boutiques à aider"
+    },
+    "cols": {
+      "store": "Boutique",
+      "tills": "Caisses ouvertes",
+      "today": "Ventes du jour",
+      "week": "Ventes sur 7 jours",
+      "features": "Fonctions utilisées",
+      "last_sale": "Dernière vente",
+      "health": "État"
+    },
+    "last": {
+      "never": "Jamais",
+      "today": "Aujourd'hui",
+      "days_ago": "il y a {n} jours"
+    },
+    "health": {
+      "good": "En forme",
+      "warning": "À surveiller",
+      "inactive": "Inactive"
+    },
+    "reason": {
+      "good": "Vend normalement.",
+      "flexy": "{n} recharges téléphone échouées.",
+      "quiet": "Dernière vente il y a plus de 3 jours.",
+      "no_sale_days": "Aucune vente depuis {n} jours.",
+      "never_sold": "N'a pas encore fait de vente."
+    },
+    "features": {
+      "credit": "Ventes à crédit",
+      "expenses": "Dépenses",
+      "flexy": "Recharges téléphone",
+      "repairs": "Réparations",
+      "suppliers": "Fournisseurs"
+    }
+  }
+}

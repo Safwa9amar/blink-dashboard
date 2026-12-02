@@ -1,37 +1,40 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { PageHeader, StatGrid, StatCard, DataTable, type Column } from "@/components/ui";
+import { PageHeader, StatGrid, StatCard, type Column } from "@/components/ui";
 import {
   EditCustomerButton,
   DeleteCustomerButton,
   CustomerDetailButton,
   type Customer,
 } from "@/features/customers";
+import { PeopleList, personName, type PeopleFilters, type PersonRow } from "@/features/users";
+import type { PagedResult } from "@/features/marketplace";
+import { exportCustomers, searchCustomers } from "./action";
 
-// customer_profiles is embedded as a to-one (unique user_id) but PostgREST can
-// surface it as a single-element array — normalise both to the display ID.
-function displayId(row: Record<string, unknown>): string | null {
-  const profile = row.customer_profiles as
-    | { customer_id?: string | null }
-    | { customer_id?: string | null }[]
-    | null
-    | undefined;
-  if (!profile) return null;
-  const one = Array.isArray(profile) ? profile[0] : profile;
-  return one?.customer_id ?? null;
-}
+// The action buttons take the snake_case view model they always used.
+const toCustomer = (p: PersonRow): Customer => ({
+  id: p.id,
+  customer_id: p.displayId,
+  first_name: p.firstName,
+  last_name: p.lastName,
+  email: p.email,
+  phone_number: p.phoneNumber,
+  gender: p.gender,
+  wilaya: p.wilaya,
+  created_at: p.createdAt,
+});
 
 export default function CustomersClient({
-  customers,
-  error,
+  initial,
+  initialFilters,
   total,
   newCount,
   male,
   female,
 }: {
-  customers: Record<string, unknown>[] | null;
-  error?: string;
+  initial: PagedResult<PersonRow>;
+  initialFilters: PeopleFilters;
   total: number;
   newCount: number;
   male: number;
@@ -39,25 +42,13 @@ export default function CustomersClient({
 }) {
   const t = useTranslations("customers");
 
-  const rows: Customer[] = (customers ?? []).map((row) => ({
-    id: row.id as string,
-    customer_id: displayId(row),
-    first_name: row.first_name as string | null,
-    last_name: row.last_name as string | null,
-    email: row.email as string | null,
-    phone_number: row.phone_number as string | null,
-    gender: row.gender as string | null,
-    wilaya: row.wilaya as string | null,
-    created_at: row.created_at as string,
-  }));
-
-  const columns: Column<Customer>[] = [
+  const columns: Column<PersonRow>[] = [
     {
-      key: "customer_id",
+      key: "displayId",
       label: t("customer_id"),
-      render: (c) =>
-        c.customer_id ? (
-          <span className="font-mono text-primary font-medium">{c.customer_id}</span>
+      render: (p) =>
+        p.displayId ? (
+          <span className="font-mono text-primary font-medium">{p.displayId}</span>
         ) : (
           <span className="text-subtext">—</span>
         ),
@@ -65,42 +56,38 @@ export default function CustomersClient({
     {
       key: "name",
       label: t("name"),
-      render: (c) => (
-        <span className="font-medium text-text">
-          {[c.first_name, c.last_name].filter(Boolean).join(" ") || "—"}
-        </span>
-      ),
+      render: (p) => <span className="font-medium text-text">{personName(p)}</span>,
     },
-    { key: "phone_number", label: t("phone"), render: (c) => c.phone_number || "—" },
+    { key: "phoneNumber", label: t("phone"), render: (p) => <span dir="ltr">{p.phoneNumber || "—"}</span> },
     {
       key: "email",
       label: t("email"),
-      render: (c) => <span className="text-subtext">{c.email || "—"}</span>,
+      render: (p) => <span className="text-subtext">{p.email || "—"}</span>,
     },
-    { key: "wilaya", label: t("wilaya"), render: (c) => c.wilaya || "—" },
+    { key: "wilaya", label: t("wilaya"), render: (p) => p.wilaya || "—" },
     {
       key: "gender",
       label: t("gender"),
-      render: (c) => <span className="capitalize">{c.gender || "—"}</span>,
+      render: (p) => <span className="capitalize">{p.gender || "—"}</span>,
     },
     {
-      key: "created_at",
+      key: "createdAt",
       label: t("joined"),
-      render: (c) => (
-        <span className="text-subtext">{new Date(c.created_at).toLocaleDateString()}</span>
-      ),
+      render: (p) => <span className="text-subtext">{new Date(p.createdAt).toLocaleDateString()}</span>,
     },
     {
       key: "actions",
       label: t("actions"),
-      sortable: false,
-      render: (c) => (
-        <div className="flex items-center gap-1">
-          <CustomerDetailButton customer={c} />
-          <EditCustomerButton customer={c} />
-          <DeleteCustomerButton customerId={c.id} />
-        </div>
-      ),
+      render: (p) => {
+        const row = toCustomer(p);
+        return (
+          <div className="flex items-center gap-1">
+            <CustomerDetailButton customer={row} />
+            <EditCustomerButton customer={row} />
+            <DeleteCustomerButton customerId={p.id} />
+          </div>
+        );
+      },
     },
   ];
 
@@ -115,7 +102,14 @@ export default function CustomersClient({
         <StatCard label={t("female")} value={female} icon="activity" variant="warning" />
       </StatGrid>
 
-      <DataTable columns={columns} data={rows} error={error} emptyMessage={t("empty")} />
+      <PeopleList
+        initial={initial}
+        initialFilters={initialFilters}
+        search={searchCustomers}
+        exportCsv={exportCustomers}
+        columns={columns}
+        emptyMessage={t("empty")}
+      />
     </div>
   );
 }

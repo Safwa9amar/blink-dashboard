@@ -1,0 +1,123 @@
+{
+  "analytics": {
+    "title": "Activité",
+    "description": "Revenus, croissance et performance de Blink.",
+    "meta_customers": "Clients",
+    "meta_stores": "Boutiques",
+    "meta_riders": "Livreurs",
+    "unit": "Da",
+    "range": {
+      "7d": "7 jours",
+      "8w": "8 semaines",
+      "12m": "12 mois"
+    },
+    "all_wilayas": "Toutes les wilayas",
+    "wilaya_label": "Filtrer par wilaya",
+    "export": "Exporter",
+    "show_table": "Voir le tableau",
+    "hide_table": "Masquer le tableau",
+    "migration": "Les statistiques ne sont pas encore activées : la mise à jour de la base pour cette section n'a pas été appliquée. Rien n'est perdu ; la page se remplira dès sa mise en ligne.",
+    "load_error": "Impossible de charger les chiffres. Réessayez dans un instant.",
+    "total": "Total",
+    "min": "{n} min",
+    "change": {
+      "pct": "{value} % vs période précédente",
+      "points": "{value} pts vs période précédente",
+      "none": "Rien à comparer pour l'instant"
+    },
+    "kpi": {
+      "revenue": "Revenus Blink",
+      "orders": "Commandes",
+      "customers": "Clients actifs",
+      "no_rider": "Commandes sans livreur"
+    },
+    "svc": {
+      "merchant": "Boutique",
+      "shopper": "Shopper",
+      "courier": "Coursier",
+      "ride": "Course"
+    },
+    "chart": {
+      "revenue": "Revenus Blink par service",
+      "revenue_day": "Da par jour",
+      "revenue_week": "Da par semaine",
+      "revenue_month": "Da par mois",
+      "wilaya": "Commandes par wilaya",
+      "wilaya_desc": "Sur la période choisie"
+    },
+    "heat": {
+      "title": "Clients qui reviennent",
+      "description": "Part des clients qui recommandent, par mois de première commande. M0 est le premier mois.",
+      "cohort": "1re commande",
+      "size": "Clients",
+      "month": "M{n}",
+      "unavailable": "Pas encore disponible."
+    },
+    "top_stores": "Meilleures boutiques",
+    "cols": {
+      "store": "Boutique",
+      "orders": "Commandes",
+      "sales": "Ventes",
+      "rating": "Note",
+      "period": "Période",
+      "customer": "Client",
+      "spent": "Dépensé",
+      "city": "Ville",
+      "reject": "Refusées",
+      "prep": "Préparation",
+      "oos": "En rupture",
+      "rider": "Livreur",
+      "trips": "Courses",
+      "earnings": "Gains",
+      "cancel": "Annulées",
+      "declines": "Offres refusées",
+      "to_store": "Temps vers la boutique"
+    },
+    "empty": {
+      "revenue": "Aucun revenu sur cette période pour l'instant.",
+      "wilaya": "Aucune commande sur cette période pour l'instant.",
+      "heat": "Aucun client avec une première commande pour l'instant.",
+      "stores": "Aucune activité de boutique sur cette période.",
+      "customers": "Aucune activité client sur cette période.",
+      "riders": "Aucune activité de livreur sur cette période."
+    },
+    "ov": {
+      "title": "Vue d'ensemble de l'activité",
+      "description": "Revenus, croissance et performance de Blink."
+    },
+    "cu": {
+      "title": "Clients",
+      "description": "Qui commande, qui revient, et vos meilleurs clients.",
+      "new": "Nouveaux clients",
+      "returning": "Clients fidèles",
+      "returning_share": "{value} % des clients actifs",
+      "orders_per": "Commandes par client",
+      "basket": "Panier moyen",
+      "chart": "Nouveaux clients et clients fidèles",
+      "chart_desc": "Clients qui commandent chaque jour",
+      "unit": "clients",
+      "top": "Meilleurs clients"
+    },
+    "st": {
+      "title": "Boutiques",
+      "description": "Comment chaque boutique vend, et où elle peine.",
+      "active": "Boutiques avec commandes",
+      "sales": "Ventes",
+      "rating": "Note moyenne",
+      "oos": "Produits en rupture",
+      "chart": "Meilleures boutiques par ventes",
+      "chart_desc": "Les huit premières sur la période choisie"
+    },
+    "ri": {
+      "title": "Livreurs",
+      "description": "Courses, gains et fiabilité de vos livreurs.",
+      "active": "Livreurs avec courses",
+      "trips": "Courses",
+      "earnings": "Gains",
+      "declines": "Offres refusées",
+      "chart": "Meilleurs livreurs par courses",
+      "chart_desc": "Les huit plus actifs sur la période choisie"
+    },
+    "unknown_wilaya": "Inconnue"
+  }
+}

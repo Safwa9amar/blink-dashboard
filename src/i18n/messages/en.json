@@ -271,7 +271,14 @@
     "deletion_requests": "Deletion Requests",
     "merchant_verification": "Store verification",
     "rider_verification": "Rider verification",
-    "agent_verification": "Agent verification"
+    "agent_verification": "Agent verification",
+    "pos": "Blink POS",
+    "challenges": "Challenges & benefits",
+    "referrals": "Referrals",
+    "analytics_overview": "Business",
+    "analytics_customers": "Customers",
+    "analytics_stores": "Stores",
+    "analytics_riders": "Riders"
   },
   "dash": {
     "search": "Search",
@@ -302,10 +309,15 @@
       "conversations": "Conversations",
       "tools": "Tools",
       "performance": "Performance",
-      "requests": "Requests",
       "riders": "Riders",
       "agents": "Agents",
-      "merchants": "Merchants"
+      "merchants": "Merchants",
+      "motivation": "Motivation",
+      "campaigns": "Campaigns",
+      "content": "Content",
+      "team": "Team",
+      "platform": "Platform",
+      "configuration": "Configuration"
     },
     "modules": {
       "home": {
@@ -339,10 +351,6 @@
       "finance": {
         "name": "Finance",
         "description": "Money moving through Blink."
-      },
-      "people": {
-        "name": "People",
-        "description": "Blink staff and their permissions."
       },
       "analytics": {
         "name": "Analytics",

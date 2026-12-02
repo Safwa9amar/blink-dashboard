@@ -143,6 +143,228 @@
       "reliable": "Reliable",
       "urban": "Urban",
       "rural": "Rural"
+    },
+    "list": {
+      "tabs_label": "Order views",
+      "tabs": {
+        "active": "Active",
+        "attention": "Needs attention",
+        "delivered": "Delivered",
+        "canceled": "Canceled",
+        "all": "All"
+      },
+      "stats": {
+        "active": "Active now",
+        "on_the_way": "{n} on the way",
+        "attention": "Needs attention",
+        "no_rider": "{n} with no rider",
+        "median": "Median time to rider",
+        "faster": "{n} min faster than yesterday",
+        "slower": "{n} min slower than yesterday",
+        "same": "Same as yesterday",
+        "today": "Orders today",
+        "canceled": "{n} canceled"
+      },
+      "search_label": "Search orders",
+      "search_placeholder": "Order, phone, customer, store",
+      "range_label": "Period",
+      "range": {
+        "all": "All time",
+        "today": "Today",
+        "7d": "Last 7 days",
+        "30d": "Last 30 days"
+      },
+      "type_label": "Service",
+      "all_services": "All services",
+      "wilaya_label": "Wilaya",
+      "columns": {
+        "order": "Order",
+        "customer": "Customer",
+        "rider": "Rider",
+        "waiting": "Waiting"
+      },
+      "csv": {
+        "ref": "Order",
+        "phone": "Phone",
+        "wilaya": "Wilaya"
+      },
+      "no_rider": "No rider yet",
+      "actions": {
+        "offer": "Offer to rider",
+        "call_store": "Call store",
+        "open": "Open"
+      },
+      "no_store_phone": "This store has no phone number on file.",
+      "select_all": "Select all loaded orders",
+      "select_row": "Select order {ref}",
+      "bulk_label": "Selected orders",
+      "selected": "{n} selected",
+      "clear": "Clear",
+      "export": "Export CSV",
+      "export_selected": "Export selected",
+      "cancel_selected": "Cancel selected",
+      "export_failed": "Couldn't export: {error}",
+      "export_truncated": "Export stopped at {n} rows. Narrow the filters to get the rest.",
+      "loading": "Loading orders…",
+      "loading_more": "Loading more…",
+      "showing": "Showing {shown} of {total}. More load as you scroll.",
+      "load_error": "Couldn't load orders: {error}",
+      "empty_filtered": "Try other filters or a different search.",
+      "migration": "The order search is still being set up on the server. Showing the simple list for now: search, period, wilaya and needs-attention are not applied yet.",
+      "all_wilayas": "All wilayas"
+    },
+    "staff": {
+      "actions": "Order actions",
+      "close": "Close",
+      "keep": "Keep order",
+      "reason_min": "Write at least {n} characters.",
+      "errors": {
+        "stale": "This order changed while you were working. Reload it and try again.",
+        "final": "This order is already finished and can't be canceled.",
+        "not_final": "Compensation is only possible once the order is delivered, canceled or rejected.",
+        "checkout": "This order belongs to a multi-store checkout and can't be offered to a rider from here.",
+        "needs_super_admin": "Amounts above 5,000 Da need a super admin.",
+        "forbidden": "You don't have permission for this action.",
+        "invalid": "Some of the information is not valid. Check the form and try again.",
+        "unavailable": "The server could not be reached or doesn't support this yet. Try again later.",
+        "generic": "Something went wrong. Try again.",
+        "transition_not_allowed": "The order can't move to that status from here. Reload and pick one of the offered steps.",
+        "has_rider": "A rider already holds this order.",
+        "not_offerable": "This order can't be offered to a rider yet. A store order needs the store to accept it first.",
+        "vehicle_class": "This rider's vehicle doesn't fit this order.",
+        "offline": "This rider is offline in the Blink app.",
+        "busy": "This rider is busy right now.",
+        "own_driver": "The store asked its own driver. Withdraw that request first.",
+        "rider_not_found": "That rider was not found.",
+        "already_requested": "This rider was already asked and has not answered yet.",
+        "cap_exceeded": "That is more than the total still allowed for this order.",
+        "idempotency_conflict": "This form was already used for another order. Close it and open it again.",
+        "nothing_to_compensate": "There is nothing to compensate on this order.",
+        "migration_pending": "This isn't available yet: the server update hasn't been applied.",
+        "invalid_items": "Pick items that are on this order.",
+        "invalid_amount": "That amount isn't valid for this order."
+      },
+      "contact": {
+        "button": "Contact",
+        "title": "Contact",
+        "none": "No phone numbers on file for this order.",
+        "call": "Call",
+        "call_aria": "Call {name}"
+      },
+      "offer": {
+        "button": "Offer to a rider",
+        "withdraw": "Withdraw offer",
+        "title": "Offer to a rider",
+        "body": "Send the order to one rider. They get a push notification, have 2 minutes to accept, and the order stays open to others if they don't.",
+        "loading": "Loading riders…",
+        "none": "No riders to show right now.",
+        "send": "Send request",
+        "send_aria": "Send request to {name}",
+        "requested": "Asked",
+        "declined": "Declined",
+        "availability": {
+          "available": "Available",
+          "busy": "Busy",
+          "offline": "Offline"
+        },
+        "status": {
+          "pending": "Waiting",
+          "declined": "Declined",
+          "expired": "Expired"
+        },
+        "line_pending": "Request sent to {name}. {time} left to answer.",
+        "line_declined": "{name} declined the request.",
+        "line_expired": "{name} did not answer in time. The order is open to all riders again."
+      },
+      "status": {
+        "button": "Change status",
+        "title": "Change status",
+        "body": "The order is now {status}. Pick the step it is really at; the customer, store and rider apps follow.",
+        "new_status": "New status",
+        "reason": "Reason (kept in the order history)",
+        "submit": "Change status"
+      },
+      "cancel": {
+        "button": "Cancel order",
+        "title": "Cancel this order",
+        "body": "The customer is told, the rider's trip is closed and any coupon is released. This can't be undone.",
+        "checkout_note": "This order is one store of a multi-store checkout. Only this store's order is canceled.",
+        "reason": "Reason",
+        "note": "Note (optional)",
+        "notify": "Tell the customer",
+        "submit": "Cancel order",
+        "reasons": {
+          "no_rider": "No rider found",
+          "store_unavailable": "Store unavailable",
+          "customer_request": "Customer asked",
+          "fraud": "Suspected fraud",
+          "other": "Other"
+        }
+      },
+      "compensate": {
+        "button": "Compensation",
+        "title": "Compensation",
+        "body": "Orders are paid in cash, so compensation is a coupon the customer can use on a later order. No money moves.",
+        "kind": "What to cover",
+        "kinds": {
+          "full": "Whole order",
+          "items": "Some items",
+          "delivery_fee": "Delivery fee",
+          "custom": "Custom amount"
+        },
+        "pick_items": "Items to cover",
+        "amount": "Amount (Da)",
+        "reason": "Reason (kept in the order history)",
+        "preview": "Coupon value",
+        "coupon_note": "A fixed coupon, valid for 60 days, with no minimum order. The customer is notified.",
+        "remaining": "Up to {amount} can still be issued for this order.",
+        "super_admin": "Amounts above {limit} need a super admin.",
+        "problems": {
+          "not_final": "Only finished orders can be compensated.",
+          "no_selection": "Pick at least one item.",
+          "invalid_amount": "Enter an amount above 0.",
+          "over_cap": "That is more than the {max} still allowed for this order.",
+          "nothing_left": "This order has already been fully compensated."
+        },
+        "submit": "Issue coupon",
+        "issued_title": "Coupon issued",
+        "issued_body": "The customer has a coupon worth {amount}. Code:"
+      },
+      "note": {
+        "button": "Add note",
+        "title": "Add a note",
+        "label": "Note",
+        "hint": "Visible to staff only, in the order timeline.",
+        "required": "Write a note first.",
+        "submit": "Save note"
+      },
+      "bulk": {
+        "title": "Cancel {n} orders",
+        "body": "Each order is canceled on its own, so one that already changed won't block the others. You'll see the result for every row.",
+        "skipped_final": "{n} finished orders were left out.",
+        "over_limit": "Only the first 20 can be canceled at once. {n} more were left out.",
+        "submit": "Cancel {n} orders",
+        "result_title": "Cancel results",
+        "result_summary": "{ok} canceled, {failed} not canceled.",
+        "done": "Canceled"
+      },
+      "banner": {
+        "searching": "No rider for {n} minutes",
+        "store_pending": "The store hasn't answered for {n} minutes",
+        "not_picked_up": "Rider assigned {n} minutes ago, not picked up yet",
+        "on_the_way": "On the way for {n} minutes",
+        "declined": "The rider we asked declined."
+      },
+      "timeline": {
+        "someone": "Staff",
+        "offer": "{who} asked {rider} to take the order",
+        "offer_withdraw": "{who} withdrew the request to the rider",
+        "status": "{who} changed the status to {status}",
+        "cancel": "{who} canceled the order",
+        "compensate": "{who} issued a compensation coupon of {amount}",
+        "note": "{who} added a note",
+        "pending": "Staff actions will show here once the server update is applied."
+      }
     }
   }
 }

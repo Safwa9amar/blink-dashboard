@@ -7,5 +7,4 @@ export interface User {
   phone_number: string;
   role: string;
   gender: string | null;
-  is_active: boolean;
 }

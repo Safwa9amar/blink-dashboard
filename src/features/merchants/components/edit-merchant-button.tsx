@@ -55,7 +55,7 @@ function EditMerchantModal({ merchant, onClose }: { merchant: Merchant; onClose:
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 w-full max-w-md shadow-xl">
+      <div className="relative bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 w-[calc(100%-2rem)] max-w-md shadow-xl">
         <h2 className="text-lg font-bold text-[var(--text)] mb-5">{t("edit_merchant")}</h2>
 
         <div className="space-y-4">

@@ -14,10 +14,10 @@ describe("MODULES", () => {
   it("every create action has a route", () => {
     for (const a of CREATE_ACTIONS) expect(existsSync(routeFile(a.href)), a.href).toBe(true);
   });
-  it("has 41 pages, no duplicates", () => {
+  it("has 48 pages, no duplicates", () => {
     const hrefs = MODULES.flatMap((m) => m.pages.map((p) => p.href));
-    expect(hrefs).toHaveLength(41);
-    expect(new Set(hrefs).size).toBe(41);
+    expect(hrefs).toHaveLength(48);
+    expect(new Set(hrefs).size).toBe(48);
   });
   it.each(["en", "fr", "ar"])("labels exist in %s", (l) => {
     const msg = locale(l);
@@ -52,15 +52,15 @@ describe("sections", () => {
   it("partners page order", () => {
     const partners = MODULES.find((m) => m.key === "partners")!;
     expect(partners.pages.map((p) => p.href)).toEqual([
-      "/merchants", "/merchants/verification", "/riders", "/riders/verification", "/agents", "/agents/verification",
+      "/merchants", "/merchants/verification", "/pos", "/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges",
     ]);
-    expect(partners.pages.map((p) => p.section)).toEqual(["merchants", "merchants", "riders", "riders", "agents", "agents"]);
+    expect(partners.pages.map((p) => p.section)).toEqual(["merchants", "merchants", "merchants", "riders", "riders", "agents", "agents", "motivation"]);
   });
   it("support page order", () => {
     const support = MODULES.find((m) => m.key === "support")!;
     expect(support.pages.map((p) => p.href)).toEqual([
       "/support", "/support/inbox", "/email", "/support/tickets", "/support/kb", "/support/macros",
-      "/support/ai", "/support/csat", "/support/sla", "/support/agents", "/deletion-requests",
+      "/support/ai", "/support/csat", "/support/sla", "/support/agents",
     ]);
   });
 });
@@ -71,12 +71,14 @@ describe("resolvePath", () => {
     ["/blink-cash", "finance", "/blink-cash"],
     ["/blink-cash/dues", "finance", "/blink-cash"],
     ["/news/compose", "marketing", "/news"],
-    ["/access/roles", "people", "/access"],
+    ["/access/roles", "system", "/access"],
     ["/library/products/abc", "catalog", "/library"],
     ["/support/inbox", "support", "/support/inbox"],
     ["/support/articles/new", "support", "/support"],
     ["/support", "support", "/support"],
-    ["/deletion-requests/history", "support", "/deletion-requests"],
+    ["/deletion-requests/history", "customers", "/deletion-requests"],
+    ["/analytics/stores", "analytics", "/analytics/stores"],
+    ["/blink-server/mcp", "system", "/blink-server/mcp"],
     ["/email", "support", "/email"],
     ["/riders", "partners", "/riders"],
     ["/riders/verification", "partners", "/riders/verification"],
@@ -96,19 +98,20 @@ describe("resolvePath", () => {
 describe("visibleModules", () => {
   const keys = (r: (typeof STAFF_ROLES)[number]) => visibleModules(r).map((m) => m.key);
   it("super_admin sees all modules with pages", () => {
-    expect(keys("super_admin")).toEqual(["home", "operations", "customers", "support", "partners", "catalog", "marketing", "finance", "people", "system"]);
+    expect(keys("super_admin")).toEqual(["home", "operations", "customers", "support", "partners", "catalog", "marketing", "finance", "analytics", "system"]);
   });
-  it("finance_admin sees Home and Finance", () => expect(keys("finance_admin")).toEqual(["home", "finance", "system"]));
-  it("support_admin", () => expect(keys("support_admin")).toEqual(["home", "support", "marketing", "system"]));
-  it("never shows analytics while it has no pages", () => {
-    for (const r of STAFF_ROLES) expect(keys(r)).not.toContain("analytics");
+  it("finance_admin sees Home, Finance and Analytics", () => expect(keys("finance_admin")).toEqual(["home", "finance", "analytics", "system"]));
+  it("support_admin", () => expect(keys("support_admin")).toEqual(["home", "customers", "support", "marketing", "system"]));
+  it("analytics is for ops, finance, commerce and super admins", () => {
+    for (const r of STAFF_ROLES)
+      expect(keys(r).includes("analytics"), r).toBe(["super_admin", "ops_admin", "finance_admin", "commerce_admin"].includes(r));
   });
   it("partner pages follow each role's access", () => {
     const partners = (r: (typeof STAFF_ROLES)[number]) =>
       visibleModules(r).find((m) => m.key === "partners")?.pages.map((p) => p.href) ?? [];
-    expect(partners("ops_admin")).toEqual(["/riders", "/riders/verification", "/agents", "/agents/verification"]);
+    expect(partners("ops_admin")).toEqual(["/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges"]);
     expect(partners("hr_admin")).toEqual(["/merchants", "/merchants/verification", "/riders", "/riders/verification", "/agents", "/agents/verification"]);
-    expect(partners("commerce_admin")).toEqual(["/merchants", "/merchants/verification"]);
+    expect(partners("commerce_admin")).toEqual(["/merchants", "/merchants/verification", "/pos"]);
     expect(partners("finance_admin")).toEqual([]);
     expect(partners("support_admin")).toEqual([]);
   });
@@ -121,8 +124,8 @@ describe("visibleModules", () => {
     expect(finance("support_admin")).toEqual([]);
   });
   it("filters pages inside a module", () => {
-    const support = visibleModules("ops_admin").find((m) => m.key === "support")!;
-    expect(support.pages.map((p) => p.href)).toEqual(["/deletion-requests"]);
+    const customers = visibleModules("support_admin").find((m) => m.key === "customers")!;
+    expect(customers.pages.map((p) => p.href)).toEqual(["/deletion-requests"]);
   });
 });
 

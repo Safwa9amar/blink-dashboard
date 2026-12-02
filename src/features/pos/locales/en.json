@@ -1,0 +1,54 @@
+{
+  "pos": {
+    "title": "Blink POS",
+    "description": "Shops using the till, and where they need help.",
+    "heading": "Blink POS",
+    "unit": "Da",
+    "migration": "Blink POS numbers aren't switched on yet: the database update for this section hasn't been applied. Nothing is lost; this page will fill in once it ships.",
+    "load_error": "Couldn't load the POS numbers. Try again in a moment.",
+    "empty": "No shop has opened a till or made a sale yet.",
+    "health_help": "Healthy: sold in the last 3 days and nothing failing. Needs a look: sold this week, but not in the last 3 days, or phone top-ups failed (only these count as needing help). Inactive: no sale in the last 7 days.",
+    "kpi": {
+      "stores": "Shops on POS",
+      "new_month": "{n} new this month",
+      "sales": "Sales today",
+      "receipts": "{n} receipts today",
+      "tills": "Tills open now",
+      "stores_open": "in {n} shops",
+      "help": "Shops needing help"
+    },
+    "cols": {
+      "store": "Shop",
+      "tills": "Tills open",
+      "today": "Sales today",
+      "week": "7-day sales",
+      "features": "Features used",
+      "last_sale": "Last sale",
+      "health": "Health"
+    },
+    "last": {
+      "never": "Never",
+      "today": "Today",
+      "days_ago": "{n} days ago"
+    },
+    "health": {
+      "good": "Healthy",
+      "warning": "Needs a look",
+      "inactive": "Inactive"
+    },
+    "reason": {
+      "good": "Selling normally.",
+      "flexy": "{n} phone top-ups failed.",
+      "quiet": "Last sale was more than 3 days ago.",
+      "no_sale_days": "No sale for {n} days.",
+      "never_sold": "Has not made a sale yet."
+    },
+    "features": {
+      "credit": "Credit sales",
+      "expenses": "Expenses",
+      "flexy": "Phone top-ups",
+      "repairs": "Repairs",
+      "suppliers": "Suppliers"
+    }
+  }
+}

@@ -271,7 +271,14 @@
     "deletion_requests": "Demandes de suppression",
     "merchant_verification": "Vérification des magasins",
     "rider_verification": "Vérification des livreurs",
-    "agent_verification": "Vérification des agents"
+    "agent_verification": "Vérification des agents",
+    "pos": "Blink POS",
+    "challenges": "Défis et avantages",
+    "referrals": "Parrainages",
+    "analytics_overview": "Activité",
+    "analytics_customers": "Clients",
+    "analytics_stores": "Magasins",
+    "analytics_riders": "Livreurs"
   },
   "dash": {
     "search": "Rechercher",
@@ -302,10 +309,15 @@
       "conversations": "Conversations",
       "tools": "Outils",
       "performance": "Performance",
-      "requests": "Demandes",
       "riders": "Livreurs",
       "agents": "Agents",
-      "merchants": "Marchands"
+      "merchants": "Marchands",
+      "motivation": "Motivation",
+      "campaigns": "Campagnes",
+      "content": "Contenu",
+      "team": "Équipe",
+      "platform": "Plateforme",
+      "configuration": "Configuration"
     },
     "modules": {
       "home": {
@@ -339,10 +351,6 @@
       "finance": {
         "name": "Finance",
         "description": "Les flux d'argent qui transitent par Blink."
-      },
-      "people": {
-        "name": "Équipe",
-        "description": "Le personnel de Blink et ses autorisations."
       },
       "analytics": {
         "name": "Analytique",

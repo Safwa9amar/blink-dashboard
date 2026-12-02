@@ -6,9 +6,6 @@
     "phone": "Téléphone",
     "role": "Rôle",
     "gender": "Genre",
-    "status": "Statut",
-    "active": "Actif",
-    "inactive": "Inactif",
     "actions": "Actions",
     "empty": "Aucun utilisateur trouvé.",
     "edit_user": "Modifier l'utilisateur",
@@ -22,12 +19,20 @@
     "delete_user": "Supprimer l'utilisateur",
     "delete_confirm": "Êtes-vous sûr de vouloir supprimer cet utilisateur ? Cette action est irréversible.",
     "deleting": "Suppression...",
-    "activate": "Activer",
-    "deactivate": "Désactiver",
     "add_user": "Ajouter un utilisateur",
     "add_user_desc": "Créer un nouvel utilisateur sur la plateforme",
     "phone_number": "Numéro de téléphone",
     "creating": "Création...",
-    "create": "Créer l'utilisateur"
+    "create": "Créer l'utilisateur",
+    "list": {
+      "search": "Nom, téléphone, e-mail, ID",
+      "wilaya": "Wilaya",
+      "all_wilayas": "Toutes les wilayas",
+      "results_count": "{count} résultats",
+      "export_csv": "Exporter en CSV",
+      "export_failed": "L'export a échoué. Réessayez.",
+      "loading_more": "Chargement…",
+      "error_load": "Impossible de charger la liste : {detail}"
+    }
   }
 }

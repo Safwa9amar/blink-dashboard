@@ -5,27 +5,6 @@
     "saved": "Settings saved successfully",
     "save": "Save Changes",
     "saving": "Saving...",
-    "general": {
-      "title": "General",
-      "description": "Platform name, contact, and basic configuration",
-      "platform_name": "Platform Name",
-      "support_email": "Support Email",
-      "support_phone": "Support Phone",
-      "timezone": "Timezone",
-      "currency": "Currency",
-      "currency_symbol": "Currency Symbol",
-      "default_language": "Default Language"
-    },
-    "notifications_settings": {
-      "title": "Notifications",
-      "description": "Configure email and push notification preferences",
-      "email_new_order": "Email on new order",
-      "email_new_rider": "Email on new rider signup",
-      "email_dispute": "Email on dispute filed",
-      "push_order_updates": "Push order status updates",
-      "push_trip_updates": "Push trip status updates",
-      "push_promotions": "Push promotional notifications"
-    },
     "security": {
       "title": "Security",
       "description": "Password, sessions, and access control",
@@ -48,15 +27,6 @@
       "language": "Language",
       "date_format": "Date Format",
       "rows_per_page": "Rows Per Page"
-    },
-    "danger_zone": {
-      "title": "Danger Zone",
-      "description": "Irreversible actions",
-      "reset_data": "Reset Platform Data",
-      "reset_confirm": "Are you sure? This will permanently delete all platform data. This action cannot be undone.",
-      "reset": "Reset All Data",
-      "export_data": "Export All Data",
-      "export": "Export"
     },
     "news": {
       "title": "News",

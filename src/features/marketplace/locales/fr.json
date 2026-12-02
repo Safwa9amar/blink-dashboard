@@ -1,140 +1,143 @@
 {
   "marketplace": {
     "title": "Marketplace",
-    "description": "Gérez les boutiques, produits et catégories sur la marketplace Blink",
-
-    "stores": "Boutiques",
+    "description": "Les vrais magasins et produits que les clients voient dans l'app",
+    "stores": "Magasins",
     "products": "Produits",
     "categories": "Catégories",
-
-    "new_store": "Nouvelle boutique",
-    "new_product": "Nouveau produit",
     "new_category": "Nouvelle catégorie",
-
-    "search_stores": "Rechercher des boutiques",
-    "search_products": "Rechercher des produits",
-    "all": "Tous",
-    "free": "Gratuit",
-    "filter_by_store": "Filtrer par boutique",
-    "all_stores": "Toutes les boutiques",
-    "uncategorized": "Sans catégorie",
-
-    "stats": {
-      "total_stores": "Total boutiques",
-      "total_stores_chg": "dans toutes les wilayas",
-      "open_stores": "Ouvertes",
-      "open_stores_chg": "acceptant des commandes",
-      "total_products": "Total produits",
-      "total_products_chg": "dans tout le catalogue",
-      "out_of_stock": "En rupture",
-      "out_of_stock_chg": "à réapprovisionner",
-      "avg_rating": "Note moyenne",
-      "avg_rating_chg": "sur toutes les boutiques"
+    "search_stores": "Magasin, propriétaire, téléphone, ville",
+    "search_products": "Produit, marque, code-barres",
+    "export_csv": "Exporter en CSV",
+    "results_count": "{count} résultats",
+    "loading_more": "Chargement…",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "migration_pending": "Les statistiques de la marketplace ne sont pas encore disponibles (mise à jour de la base en attente). Vous voyez une liste simplifiée ; les filtres Stock bas et Sans commande, ainsi que les ventes, arrivent avec la mise à jour.",
+    "status": {
+      "hidden": "Masqué",
+      "under_review": "En revue",
+      "open": "Ouvert",
+      "closed": "Fermé",
+      "private": "Privé"
     },
-
     "col": {
-      "store": "Boutique",
-      "product": "Produit",
+      "store": "Magasin",
       "category": "Catégorie",
-      "wilaya": "Wilaya",
-      "location": "Localisation",
-      "rating": "Note",
       "products": "Produits",
-      "section": "Section",
-      "price": "Prix",
-      "delivery_fee": "Frais de livraison",
+      "orders_30d": "Commandes 30 j",
+      "rating": "Note",
       "status": "Statut",
-      "slug": "Slug",
-      "order": "Ordre",
-      "actions": "Actions"
+      "owner": "Propriétaire",
+      "phone": "Téléphone",
+      "product": "Produit",
+      "price": "Prix",
+      "blink_price": "Prix Blink",
+      "stock": "Stock",
+      "review": "Revue"
     },
-
-    "store_status": {
-      "open": "Ouverte",
-      "closed": "Fermée",
-      "suspended": "Suspendue"
+    "store_filter": {
+      "all": "Tous",
+      "open": "Ouverts",
+      "low_stock": "Stock bas",
+      "no_orders": "Sans commande en 30 jours",
+      "private": "Privés"
     },
-    "product_status": {
-      "in_stock": "En stock",
+    "product_filter": {
+      "all": "Tous",
       "out_of_stock": "En rupture",
-      "hidden": "Masqué"
+      "pending": "En attente de revue"
     },
+    "review": {
+      "approved": "Approuvé",
+      "pending": "En attente",
+      "rejected": "Refusé"
+    },
+    "kg": "kg",
+    "one_store": "Un magasin",
+    "catalog_review": "Revue du catalogue",
+    "panel": {
+      "visible": "Visible dans l'app",
+      "out_of_stock": "En rupture",
+      "sales_30d": "Ventes, 30 jours",
+      "commission_owed": "Commission due",
+      "median_prep": "Temps de préparation médian",
+      "minutes": "{n} min",
+      "open_store": "Ouvrir le magasin",
+      "hide": "Masquer dans l'app",
+      "hidden_reason": "Masqué par l'équipe :",
+      "offline_other": "Ce magasin est hors ligne pour une autre raison (par exemple le propriétaire quitte Blink). Il ne peut pas être affiché d'ici.",
+      "visibility_roles": "Seuls les administrateurs opérations, RH et super admin peuvent masquer ou afficher un magasin.",
+      "review_show": "Examiner et réafficher"
+    },
+    "hide_dialog": {
+      "title": "Masquer ce magasin dans l'app ?",
+      "body": "Les clients ne verront plus le magasin et le commerçant est prévenu du motif. Pour le réafficher, examinez-le dans la vérification des magasins.",
+      "note": "Motif, montré au commerçant"
+    },
+    "empty": {
+      "stores": "Aucun magasin pour le moment.",
+      "stores_filtered": "Aucun magasin ne correspond à votre recherche.",
+      "products": "Aucun produit pour le moment.",
+      "products_filtered": "Aucun produit ne correspond à votre recherche.",
+      "categories": "Aucune catégorie pour le moment."
+    },
+    "errors": {
+      "load": "Impossible de charger la liste : {detail}",
+      "export": "L'export a échoué. Réessayez.",
+      "forbidden": "Vous n'avez pas le droit de faire cela.",
+      "invalid": "Cette demande n'est pas valide.",
+      "not_found": "Ce magasin n'existe plus.",
+      "conflict": "Le magasin a changé entre-temps. Rechargez et réessayez.",
+      "stale": "Le magasin a changé depuis votre ouverture. Rechargez et réessayez.",
+      "invalid_state": "Le magasin ne peut pas prendre cette décision dans son état actuel.",
+      "owner_leaving": "Le propriétaire a demandé la suppression de son compte Blink : le magasin ne peut pas être affiché.",
+      "note_required": "Écrivez d'abord un motif.",
+      "session": "Votre session a expiré. Reconnectez-vous.",
+      "network": "Serveur injoignable. Réessayez.",
+      "throttled": "Trop de demandes. Patientez un instant.",
+      "generic": "Une erreur est survenue. Réessayez."
+    },
+    "categories_hint": "Les catégories que les clients parcourent dans l'app. Une catégorie utilisée par des magasins ne peut pas être supprimée ; désactivez-la plutôt.",
+    "categories_roles": "Seuls les administrateurs commerce et super admin peuvent modifier les catégories.",
     "category_status": {
       "active": "Active",
       "inactive": "Inactive"
     },
-
+    "category_stores": "{count, plural, one {# magasin} other {# magasins}}",
+    "category_errors": {
+      "forbidden": "Vous n'avez pas le droit de faire cela.",
+      "exists": "Une catégorie avec cette clé existe déjà.",
+      "in_use": "Des magasins utilisent encore cette catégorie. Désactivez-la au lieu de la supprimer.",
+      "not_found": "Cette catégorie n'existe plus.",
+      "failed": "Enregistrement impossible. Réessayez.",
+      "slug": "La clé doit contenir 2 à 40 minuscules, chiffres, - ou _.",
+      "icon": "Saisissez un nom d'icône.",
+      "color": "Les couleurs doivent ressembler à #FFE4E1.",
+      "order": "L'ordre doit être un entier de 0 à 999."
+    },
+    "confirm": {
+      "delete_category": "Supprimer la catégorie {name} ?"
+    },
     "form": {
-      "new_store": "Nouvelle boutique",
-      "edit_store": "Modifier la boutique",
-      "new_product": "Nouveau produit",
-      "edit_product": "Modifier le produit",
       "new_category": "Nouvelle catégorie",
       "edit_category": "Modifier la catégorie",
-
-      "name": "Nom",
-      "title": "Titre",
-      "store": "Boutique",
-      "category": "Catégorie",
-      "status": "Statut",
-      "wilaya": "Wilaya",
-      "location": "Localisation",
-      "phone": "Téléphone",
-      "rating": "Note",
-      "review_count": "Avis",
-      "delivery_fee": "Frais de livraison (Da)",
-      "min_order": "Commande min. (Da)",
-      "delivery_time": "Délai de livraison",
-      "opening_hours": "Heures d'ouverture",
-      "image": "URL de l'image",
-      "featured": "Mis en avant",
-      "featured_hint": "Afficher dans le carrousel mis en avant de l'application.",
-      "price": "Prix (Da)",
-      "section": "Section du menu",
-      "unit": "Unité",
-      "description": "Description",
-      "slug": "Slug",
+      "slug": "Clé",
+      "name_key": "Clé du texte du nom",
+      "name_hint": "Le nom en anglais, français et arabe est un texte de l'app ; modifiez-le dans",
+      "name_link": "Préférences de l'app",
       "icon": "Icône",
-      "color": "Couleur d'accent",
-      "sort_order": "Ordre de tri",
-
+      "bg_color": "Couleur de fond",
+      "icon_color": "Couleur de l'icône",
+      "sort_order": "Ordre",
+      "active": "Affichée dans l'app",
       "save": "Enregistrer",
-      "create": "Créer",
-      "cancel": "Annuler"
+      "create": "Créer"
     },
-
     "ph": {
-      "store_name": "ex. Blink Burger",
-      "product_title": "ex. Cheeseburger",
-      "category_name": "ex. Alimentation",
-      "location": "ex. Hydra - Alger",
-      "phone": "+213 …",
-      "delivery_time": "ex. 15-25 min",
-      "opening_hours": "ex. 09:00 - 23:00",
-      "section": "ex. burgers",
-      "unit": "ex. 1L, 500g",
-      "image": "https://…",
-      "description": "Courte description…",
-      "slug": "ex. restaurant",
-      "icon": "Nom DashIcon, ex. store"
-    },
-
-    "empty": {
-      "stores": "Aucune boutique pour le moment. Ajoutez votre première boutique.",
-      "stores_filtered": "Aucune boutique ne correspond à vos filtres.",
-      "products": "Aucun produit pour le moment. Ajoutez votre premier produit.",
-      "products_filtered": "Aucun produit ne correspond à vos filtres.",
-      "categories": "Aucune catégorie pour le moment. Ajoutez votre première catégorie."
-    },
-
-    "confirm": {
-      "delete_store": "Supprimer cette boutique ? Ses produits seront également supprimés.",
-      "delete_product": "Supprimer ce produit ?",
-      "delete_category": "Supprimer cette catégorie ?"
-    },
-
-    "required": "Requis",
-    "edit": "Modifier",
-    "delete": "Supprimer"
+      "slug": "ex. pharmacie"
+    }
   }
 }

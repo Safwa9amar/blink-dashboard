@@ -1,0 +1,97 @@
+{
+  "referrals": {
+    "title": "Parrainages",
+    "description": "Qui a invité qui, combien cela coûte, et ce qui semble suspect",
+    "pending": "Cette fonctionnalité n'est pas encore disponible : la mise à jour du serveur qui l'ajoute n'est pas déployée ou sa migration de base de données n'est pas appliquée. Votre compte n'est pas en cause.",
+    "stats": {
+      "total": "Parrainages",
+      "this_week": "Cette semaine",
+      "completed": "Terminés",
+      "reward_total": "Récompenses versées",
+      "flagged_open": "Signalés, en cours"
+    },
+    "alert": {
+      "title": "{n, plural, one {# parrainage semble suspect} other {# parrainages semblent suspects}}",
+      "desc": "Même adresse de livraison, même nom, ou rafale de parrainages d'une même personne. Vérifiez avant le versement de la récompense.",
+      "review": "Examiner par signal :"
+    },
+    "status": {
+      "pending": "En attente",
+      "held": "Suspendu",
+      "completed": "Terminé",
+      "cancelled": "Annulé"
+    },
+    "filters": {
+      "all": "Tous",
+      "flag": "Signaux",
+      "any_flag_state": "Tous les états"
+    },
+    "flags": {
+      "same_address": {
+        "label": "Même adresse",
+        "desc": "L'adresse de livraison de l'ami correspond à celle du parrain. Il peut s'agir du même foyer ou de la même personne."
+      },
+      "same_name": {
+        "label": "Même nom",
+        "desc": "L'ami porte le même nom que le parrain. Il peut s'agir de la même personne avec un second compte."
+      },
+      "burst": {
+        "label": "Rafale",
+        "desc": "Cette personne a parrainé beaucoup d'amis en peu de temps. Cela peut être du partage sincère ou un abus."
+      }
+    },
+    "search": "Rechercher nom, téléphone ou code",
+    "count": "{n, plural, one {# parrainage} other {# parrainages}}",
+    "empty": "Aucun parrainage ne correspond à ces filtres.",
+    "load_error": "Impossible de charger les parrainages",
+    "load_error_desc": "Réessayez dans un instant. Si cela persiste, contactez l'équipe technique.",
+    "referrer": "Parrain",
+    "friend": "Ami",
+    "reward_line": "Récompense du parrain {reward} · Coupon de l'ami {discount}",
+    "completed_on": "terminé le {date}",
+    "pagination": "Pages",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "page_of": "Page {page} sur {pages}",
+    "actions": {
+      "hold": "Suspendre",
+      "release": "Libérer",
+      "cancel": "Annuler le parrainage",
+      "close": "Fermer",
+      "reason": "Motif (obligatoire, visible du personnel uniquement)",
+      "hold_title": "Suspendre ce parrainage",
+      "hold_desc": "{referrer} a invité {friend}. Tant qu'il est suspendu, aucune récompense n'est versée, même si l'ami commande.",
+      "release_title": "Libérer ce parrainage",
+      "release_desc": "{referrer} a invité {friend}. Il repasse en attente. Si l'ami a déjà une commande livrée, la récompense est versée maintenant.",
+      "cancel_title": "Annuler ce parrainage",
+      "cancel_desc": "{referrer} a invité {friend}. Aucune récompense ne sera jamais versée et le coupon de bienvenue inutilisé de l'ami est révoqué. Irréversible."
+    },
+    "settings": {
+      "title": "Récompenses",
+      "description": "Ce que coûte un parrainage réussi",
+      "enabled": "Le parrainage est activé",
+      "enabled_hint": "Désactivez pour que les nouveaux codes de parrainage ne soient plus appliqués.",
+      "reward_amount": "Récompense du parrain",
+      "discount_amount": "Coupon de bienvenue de l'ami",
+      "min_order": "Commande minimum de l'ami",
+      "new_only": "Un nouveau montant ne s'applique qu'aux parrainages faits après l'enregistrement. Les parrainages existants gardent les montants de leur création.",
+      "save": "Enregistrer",
+      "saved": "Réglages enregistrés.",
+      "load_error": "Impossible de charger les réglages des récompenses."
+    },
+    "errors": {
+      "reason_short": "Écrivez un motif d'au moins {n} caractères.",
+      "amount_required": "Saisissez un montant.",
+      "amount_range": "Saisissez un montant entier entre 0 et {max}.",
+      "pending": "Cette fonctionnalité n'est pas encore disponible sur le serveur.",
+      "forbidden": "Vous n'avez pas la permission de faire cela.",
+      "conflict": "Modifié entre-temps par quelqu'un d'autre. Rechargez et réessayez.",
+      "invalid": "Le serveur a refusé ces valeurs. Vérifiez le formulaire.",
+      "network": "Serveur injoignable. Réessayez.",
+      "generic": "Une erreur est survenue. Réessayez.",
+      "validation": "Vérifiez les champs signalés.",
+      "final": "Ce parrainage est déjà clos (terminé ou annulé) et ne peut plus être modifié.",
+      "not_found": "Ce parrainage n'existe plus."
+    }
+  }
+}

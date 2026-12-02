@@ -1,140 +1,143 @@
 {
   "marketplace": {
     "title": "Marketplace",
-    "description": "Manage stores, products & categories across the Blink marketplace",
-
+    "description": "The real stores and products customers see in the app",
     "stores": "Stores",
     "products": "Products",
     "categories": "Categories",
-
-    "new_store": "New store",
-    "new_product": "New product",
     "new_category": "New category",
-
-    "search_stores": "Search stores",
-    "search_products": "Search products",
-    "all": "All",
-    "free": "Free",
-    "filter_by_store": "Filter by store",
-    "all_stores": "All stores",
-    "uncategorized": "Uncategorized",
-
-    "stats": {
-      "total_stores": "Total Stores",
-      "total_stores_chg": "across all wilayas",
-      "open_stores": "Open Now",
-      "open_stores_chg": "accepting orders",
-      "total_products": "Total Products",
-      "total_products_chg": "listed catalog-wide",
-      "out_of_stock": "Out of Stock",
-      "out_of_stock_chg": "needs restocking",
-      "avg_rating": "Avg Store Rating",
-      "avg_rating_chg": "across all stores"
-    },
-
-    "col": {
-      "store": "Store",
-      "product": "Product",
-      "category": "Category",
-      "wilaya": "Wilaya",
-      "location": "Location",
-      "rating": "Rating",
-      "products": "Products",
-      "section": "Section",
-      "price": "Price",
-      "delivery_fee": "Delivery fee",
-      "status": "Status",
-      "slug": "Slug",
-      "order": "Order",
-      "actions": "Actions"
-    },
-
-    "store_status": {
+    "search_stores": "Store, owner, phone, city",
+    "search_products": "Product, brand, barcode",
+    "export_csv": "Export CSV",
+    "results_count": "{count} results",
+    "loading_more": "Loading more…",
+    "close": "Close",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "migration_pending": "The marketplace statistics are not available yet (database update pending). You see a simpler list; the filters Low stock and No orders, and the sales figures, come with the update.",
+    "status": {
+      "hidden": "Hidden",
+      "under_review": "In review",
       "open": "Open",
       "closed": "Closed",
-      "suspended": "Suspended"
+      "private": "Private"
     },
-    "product_status": {
-      "in_stock": "In stock",
+    "col": {
+      "store": "Store",
+      "category": "Category",
+      "products": "Products",
+      "orders_30d": "Orders 30 d",
+      "rating": "Rating",
+      "status": "Status",
+      "owner": "Owner",
+      "phone": "Phone",
+      "product": "Product",
+      "price": "Price",
+      "blink_price": "Blink price",
+      "stock": "Stock",
+      "review": "Review"
+    },
+    "store_filter": {
+      "all": "All",
+      "open": "Open now",
+      "low_stock": "Low stock",
+      "no_orders": "No orders in 30 days",
+      "private": "Private"
+    },
+    "product_filter": {
+      "all": "All",
       "out_of_stock": "Out of stock",
-      "hidden": "Hidden"
+      "pending": "Pending review"
     },
+    "review": {
+      "approved": "Approved",
+      "pending": "Pending",
+      "rejected": "Rejected"
+    },
+    "kg": "kg",
+    "one_store": "One store",
+    "catalog_review": "Catalog review",
+    "panel": {
+      "visible": "Visible in the app",
+      "out_of_stock": "Out of stock",
+      "sales_30d": "Sales, 30 days",
+      "commission_owed": "Commission owed",
+      "median_prep": "Median prep time",
+      "minutes": "{n} min",
+      "open_store": "Open store",
+      "hide": "Hide from app",
+      "hidden_reason": "Hidden by staff:",
+      "offline_other": "This store is offline for another reason (for example the owner is leaving Blink). It cannot be shown from here.",
+      "visibility_roles": "Only operations, HR and super admins can hide or show a store.",
+      "review_show": "Review and show again"
+    },
+    "hide_dialog": {
+      "title": "Hide this store from the app?",
+      "body": "Customers will stop seeing the store and the merchant is told why. To show it again, review it in Store verification.",
+      "note": "Reason, shown to the merchant"
+    },
+    "empty": {
+      "stores": "No stores yet.",
+      "stores_filtered": "No stores match your search.",
+      "products": "No products yet.",
+      "products_filtered": "No products match your search.",
+      "categories": "No categories yet."
+    },
+    "errors": {
+      "load": "Could not load the list: {detail}",
+      "export": "The export failed. Try again.",
+      "forbidden": "You are not allowed to do this.",
+      "invalid": "This request is not valid.",
+      "not_found": "This store no longer exists.",
+      "conflict": "The store changed meanwhile. Reload and try again.",
+      "stale": "The store changed since you opened it. Reload and try again.",
+      "invalid_state": "The store cannot take this decision in its current state.",
+      "owner_leaving": "The owner asked to delete their Blink account, so the store cannot be shown.",
+      "note_required": "Write a reason first.",
+      "session": "Your session expired. Sign in again.",
+      "network": "Could not reach the server. Try again.",
+      "throttled": "Too many requests. Wait a moment.",
+      "generic": "Something went wrong. Try again."
+    },
+    "categories_hint": "The categories customers browse in the app. A category with stores cannot be deleted; turn it off instead.",
+    "categories_roles": "Only commerce and super admins can change categories.",
     "category_status": {
       "active": "Active",
       "inactive": "Inactive"
     },
-
+    "category_stores": "{count, plural, one {# store} other {# stores}}",
+    "category_errors": {
+      "forbidden": "You are not allowed to do this.",
+      "exists": "A category with this key already exists.",
+      "in_use": "Stores still use this category. Turn it off instead of deleting it.",
+      "not_found": "This category no longer exists.",
+      "failed": "Could not save. Try again.",
+      "slug": "The key must be 2 to 40 lowercase letters, digits, - or _.",
+      "icon": "Enter an icon name.",
+      "color": "Colors must look like #FFE4E1.",
+      "order": "Order must be a whole number from 0 to 999."
+    },
+    "confirm": {
+      "delete_category": "Delete the category {name}?"
+    },
     "form": {
-      "new_store": "New store",
-      "edit_store": "Edit store",
-      "new_product": "New product",
-      "edit_product": "Edit product",
       "new_category": "New category",
       "edit_category": "Edit category",
-
-      "name": "Name",
-      "title": "Title",
-      "store": "Store",
-      "category": "Category",
-      "status": "Status",
-      "wilaya": "Wilaya",
-      "location": "Location",
-      "phone": "Phone",
-      "rating": "Rating",
-      "review_count": "Reviews",
-      "delivery_fee": "Delivery fee (Da)",
-      "min_order": "Min order (Da)",
-      "delivery_time": "Delivery time",
-      "opening_hours": "Opening hours",
-      "image": "Image URL",
-      "featured": "Featured",
-      "featured_hint": "Show in the app's featured rail.",
-      "price": "Price (Da)",
-      "section": "Menu section",
-      "unit": "Unit",
-      "description": "Description",
-      "slug": "Slug",
+      "slug": "Key",
+      "name_key": "Name text key",
+      "name_hint": "The name in English, French and Arabic is app text; edit it in",
+      "name_link": "App preferences",
       "icon": "Icon",
-      "color": "Accent color",
-      "sort_order": "Sort order",
-
+      "bg_color": "Background color",
+      "icon_color": "Icon color",
+      "sort_order": "Order",
+      "active": "Shown in the app",
       "save": "Save",
-      "create": "Create",
-      "cancel": "Cancel"
+      "create": "Create"
     },
-
     "ph": {
-      "store_name": "e.g. Blink Burger",
-      "product_title": "e.g. Cheeseburger",
-      "category_name": "e.g. Food",
-      "location": "e.g. Hydra - Alger",
-      "phone": "+213 …",
-      "delivery_time": "e.g. 15-25 min",
-      "opening_hours": "e.g. 09:00 - 23:00",
-      "section": "e.g. burgers",
-      "unit": "e.g. 1L, 500g",
-      "image": "https://…",
-      "description": "Short description…",
-      "slug": "e.g. restaurant",
-      "icon": "DashIcon name, e.g. store"
-    },
-
-    "empty": {
-      "stores": "No stores yet. Add your first store.",
-      "stores_filtered": "No stores match your filters.",
-      "products": "No products yet. Add your first product.",
-      "products_filtered": "No products match your filters.",
-      "categories": "No categories yet. Add your first category."
-    },
-
-    "confirm": {
-      "delete_store": "Delete this store? Its products will be removed too.",
-      "delete_product": "Delete this product?",
-      "delete_category": "Delete this category?"
-    },
-
-    "required": "Required",
-    "edit": "Edit",
-    "delete": "Delete"
+      "slug": "e.g. pharmacy"
+    }
   }
 }

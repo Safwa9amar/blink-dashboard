@@ -143,6 +143,228 @@
       "reliable": "Fiable",
       "urban": "Urbain",
       "rural": "Rural"
+    },
+    "list": {
+      "tabs_label": "Vues des commandes",
+      "tabs": {
+        "active": "En cours",
+        "attention": "À surveiller",
+        "delivered": "Livrées",
+        "canceled": "Annulées",
+        "all": "Toutes"
+      },
+      "stats": {
+        "active": "En cours",
+        "on_the_way": "{n} en route",
+        "attention": "À surveiller",
+        "no_rider": "{n} sans livreur",
+        "median": "Délai médian avant livreur",
+        "faster": "{n} min plus rapide qu'hier",
+        "slower": "{n} min plus lent qu'hier",
+        "same": "Comme hier",
+        "today": "Commandes aujourd'hui",
+        "canceled": "{n} annulées"
+      },
+      "search_label": "Rechercher des commandes",
+      "search_placeholder": "Commande, téléphone, client, magasin",
+      "range_label": "Période",
+      "range": {
+        "all": "Tout",
+        "today": "Aujourd'hui",
+        "7d": "7 derniers jours",
+        "30d": "30 derniers jours"
+      },
+      "type_label": "Service",
+      "all_services": "Tous les services",
+      "wilaya_label": "Wilaya",
+      "columns": {
+        "order": "Commande",
+        "customer": "Client",
+        "rider": "Livreur",
+        "waiting": "Attente"
+      },
+      "csv": {
+        "ref": "Commande",
+        "phone": "Téléphone",
+        "wilaya": "Wilaya"
+      },
+      "no_rider": "Pas encore de livreur",
+      "actions": {
+        "offer": "Proposer à un livreur",
+        "call_store": "Appeler le magasin",
+        "open": "Ouvrir"
+      },
+      "no_store_phone": "Ce magasin n'a pas de numéro enregistré.",
+      "select_all": "Sélectionner toutes les commandes chargées",
+      "select_row": "Sélectionner la commande {ref}",
+      "bulk_label": "Commandes sélectionnées",
+      "selected": "{n} sélectionnées",
+      "clear": "Effacer",
+      "export": "Exporter en CSV",
+      "export_selected": "Exporter la sélection",
+      "cancel_selected": "Annuler la sélection",
+      "export_failed": "Export impossible : {error}",
+      "export_truncated": "Export arrêté à {n} lignes. Affinez les filtres pour obtenir le reste.",
+      "loading": "Chargement des commandes…",
+      "loading_more": "Chargement…",
+      "showing": "{shown} sur {total} affichées. La suite se charge en faisant défiler.",
+      "load_error": "Impossible de charger les commandes : {error}",
+      "empty_filtered": "Essayez d'autres filtres ou une autre recherche.",
+      "migration": "La recherche de commandes est en cours de mise en place sur le serveur. Liste simple affichée pour l'instant : recherche, période, wilaya et « à surveiller » ne sont pas encore appliqués.",
+      "all_wilayas": "Toutes les wilayas"
+    },
+    "staff": {
+      "actions": "Actions sur la commande",
+      "close": "Fermer",
+      "keep": "Garder la commande",
+      "reason_min": "Écrivez au moins {n} caractères.",
+      "errors": {
+        "stale": "Cette commande a changé pendant que vous travailliez. Rechargez-la et réessayez.",
+        "final": "Cette commande est déjà terminée et ne peut pas être annulée.",
+        "not_final": "Une compensation n'est possible qu'une fois la commande livrée, annulée ou refusée.",
+        "checkout": "Cette commande fait partie d'un paiement multi-magasins et ne peut pas être proposée à un livreur d'ici.",
+        "needs_super_admin": "Les montants supérieurs à 5 000 Da nécessitent un super admin.",
+        "forbidden": "Vous n'avez pas le droit d'effectuer cette action.",
+        "invalid": "Certaines informations ne sont pas valides. Vérifiez le formulaire et réessayez.",
+        "unavailable": "Le serveur est injoignable ou ne gère pas encore cette action. Réessayez plus tard.",
+        "generic": "Une erreur est survenue. Réessayez.",
+        "transition_not_allowed": "La commande ne peut pas passer à ce statut depuis ici. Rechargez et choisissez une des étapes proposées.",
+        "has_rider": "Un livreur a déjà cette commande.",
+        "not_offerable": "Cette commande ne peut pas encore être proposée à un livreur. Pour une commande magasin, le magasin doit d'abord l'accepter.",
+        "vehicle_class": "Le véhicule de ce livreur ne convient pas à cette commande.",
+        "offline": "Ce livreur est hors ligne dans l'appli Blink.",
+        "busy": "Ce livreur est occupé en ce moment.",
+        "own_driver": "Le magasin a demandé à son propre livreur. Retirez d'abord cette demande.",
+        "rider_not_found": "Ce livreur est introuvable.",
+        "already_requested": "Ce livreur a déjà été sollicité et n'a pas encore répondu.",
+        "cap_exceeded": "C'est plus que le total encore autorisé pour cette commande.",
+        "idempotency_conflict": "Ce formulaire a déjà servi pour une autre commande. Fermez-le et rouvrez-le.",
+        "nothing_to_compensate": "Il n'y a rien à compenser sur cette commande.",
+        "migration_pending": "Pas encore disponible : la mise à jour du serveur n'a pas été appliquée.",
+        "invalid_items": "Choisissez des articles présents dans cette commande.",
+        "invalid_amount": "Ce montant n'est pas valide pour cette commande."
+      },
+      "contact": {
+        "button": "Contacter",
+        "title": "Contacter",
+        "none": "Aucun numéro enregistré pour cette commande.",
+        "call": "Appeler",
+        "call_aria": "Appeler {name}"
+      },
+      "offer": {
+        "button": "Proposer à un livreur",
+        "withdraw": "Retirer la demande",
+        "title": "Proposer à un livreur",
+        "body": "Envoyez la commande à un seul livreur. Il reçoit une notification, a 2 minutes pour accepter, et la commande redevient ouverte aux autres sinon.",
+        "loading": "Chargement des livreurs…",
+        "none": "Aucun livreur à afficher pour le moment.",
+        "send": "Envoyer la demande",
+        "send_aria": "Envoyer la demande à {name}",
+        "requested": "Sollicité",
+        "declined": "A refusé",
+        "availability": {
+          "available": "Disponible",
+          "busy": "Occupé",
+          "offline": "Hors ligne"
+        },
+        "status": {
+          "pending": "En attente",
+          "declined": "Refusée",
+          "expired": "Expirée"
+        },
+        "line_pending": "Demande envoyée à {name}. Il reste {time} pour répondre.",
+        "line_declined": "{name} a refusé la demande.",
+        "line_expired": "{name} n'a pas répondu à temps. La commande est de nouveau ouverte à tous les livreurs."
+      },
+      "status": {
+        "button": "Changer le statut",
+        "title": "Changer le statut",
+        "body": "La commande est actuellement : {status}. Choisissez l'étape réelle ; les applis client, magasin et livreur suivent.",
+        "new_status": "Nouveau statut",
+        "reason": "Motif (conservé dans l'historique)",
+        "submit": "Changer le statut"
+      },
+      "cancel": {
+        "button": "Annuler la commande",
+        "title": "Annuler cette commande",
+        "body": "Le client est prévenu, la course du livreur est fermée et tout coupon est libéré. Action irréversible.",
+        "checkout_note": "Cette commande est un magasin d'un paiement multi-magasins. Seule la commande de ce magasin est annulée.",
+        "reason": "Motif",
+        "note": "Note (facultatif)",
+        "notify": "Prévenir le client",
+        "submit": "Annuler la commande",
+        "reasons": {
+          "no_rider": "Aucun livreur trouvé",
+          "store_unavailable": "Magasin indisponible",
+          "customer_request": "Demande du client",
+          "fraud": "Fraude suspectée",
+          "other": "Autre"
+        }
+      },
+      "compensate": {
+        "button": "Compensation",
+        "title": "Compensation",
+        "body": "Les commandes se paient en espèces : la compensation est un coupon utilisable sur une prochaine commande. Aucun argent n'est versé.",
+        "kind": "Ce qu'il faut couvrir",
+        "kinds": {
+          "full": "Toute la commande",
+          "items": "Certains articles",
+          "delivery_fee": "Frais de livraison",
+          "custom": "Montant libre"
+        },
+        "pick_items": "Articles à couvrir",
+        "amount": "Montant (Da)",
+        "reason": "Motif (conservé dans l'historique)",
+        "preview": "Valeur du coupon",
+        "coupon_note": "Coupon à montant fixe, valable 60 jours, sans minimum de commande. Le client est prévenu.",
+        "remaining": "Il reste jusqu'à {amount} à émettre pour cette commande.",
+        "super_admin": "Les montants supérieurs à {limit} nécessitent un super admin.",
+        "problems": {
+          "not_final": "Seules les commandes terminées peuvent être compensées.",
+          "no_selection": "Choisissez au moins un article.",
+          "invalid_amount": "Saisissez un montant supérieur à 0.",
+          "over_cap": "C'est plus que les {max} encore autorisés pour cette commande.",
+          "nothing_left": "Cette commande a déjà été entièrement compensée."
+        },
+        "submit": "Émettre le coupon",
+        "issued_title": "Coupon émis",
+        "issued_body": "Le client a un coupon de {amount}. Code :"
+      },
+      "note": {
+        "button": "Ajouter une note",
+        "title": "Ajouter une note",
+        "label": "Note",
+        "hint": "Visible uniquement par l'équipe, dans la chronologie de la commande.",
+        "required": "Écrivez d'abord une note.",
+        "submit": "Enregistrer la note"
+      },
+      "bulk": {
+        "title": "Annuler {n} commandes",
+        "body": "Chaque commande est annulée séparément : une commande déjà modifiée ne bloque pas les autres. Vous verrez le résultat de chaque ligne.",
+        "skipped_final": "{n} commandes terminées ont été écartées.",
+        "over_limit": "Seules les 20 premières peuvent être annulées d'un coup. {n} de plus ont été écartées.",
+        "submit": "Annuler {n} commandes",
+        "result_title": "Résultat des annulations",
+        "result_summary": "{ok} annulées, {failed} non annulées.",
+        "done": "Annulée"
+      },
+      "banner": {
+        "searching": "Pas de livreur depuis {n} minutes",
+        "store_pending": "Le magasin n'a pas répondu depuis {n} minutes",
+        "not_picked_up": "Livreur assigné il y a {n} minutes, commande non récupérée",
+        "on_the_way": "En route depuis {n} minutes",
+        "declined": "Le livreur sollicité a refusé."
+      },
+      "timeline": {
+        "someone": "L'équipe",
+        "offer": "{who} a demandé à {rider} de prendre la commande",
+        "offer_withdraw": "{who} a retiré la demande au livreur",
+        "status": "{who} a passé le statut à {status}",
+        "cancel": "{who} a annulé la commande",
+        "compensate": "{who} a émis un coupon de compensation de {amount}",
+        "note": "{who} a ajouté une note",
+        "pending": "Les actions de l'équipe apparaîtront ici une fois la mise à jour du serveur appliquée."
+      }
     }
   }
 }

@@ -6,7 +6,7 @@ import { canAccessPath, type StaffRole } from "@/lib/auth/access";
 
 export type ModuleKey =
   | "home" | "operations" | "customers" | "support" | "partners" | "catalog"
-  | "marketing" | "finance" | "people" | "analytics" | "system";
+  | "marketing" | "finance" | "analytics" | "system";
 
 export type AttentionKey =
   | "storesPending" | "productsPending" | "packsPending" | "duesOutstanding"
@@ -15,7 +15,8 @@ export type AttentionKey =
 export type AttentionCounts = Partial<Record<AttentionKey, number>>;
 
 export type SectionKey =
-  | "conversations" | "tools" | "performance" | "requests" | "merchants" | "riders" | "agents";
+  | "conversations" | "tools" | "performance" | "merchants" | "riders" | "agents" | "motivation"
+  | "campaigns" | "content" | "team" | "platform" | "configuration";
 
 export interface NavPage { key: string; href: string; icon: string; attention?: AttentionKey[]; section?: SectionKey }
 export interface NavModule { key: ModuleKey; icon: string; pages: NavPage[] }
@@ -40,6 +41,7 @@ export const MODULES: readonly NavModule[] = [
     key: "customers", icon: "users", pages: [
       { key: "customers", href: "/customers", icon: "users" },
       { key: "users", href: "/users", icon: "users" },
+      { key: "deletion_requests", href: "/deletion-requests", icon: "trash", attention: ["deletionPending"] },
     ],
   },
   {
@@ -54,17 +56,18 @@ export const MODULES: readonly NavModule[] = [
       { key: "support_csat", href: "/support/csat", icon: "star", section: "performance" },
       { key: "support_sla", href: "/support/sla", icon: "shield", section: "performance" },
       { key: "support_agents", href: "/support/agents", icon: "users", section: "performance" },
-      { key: "deletion_requests", href: "/deletion-requests", icon: "trash", attention: ["deletionPending"], section: "requests" },
     ],
   },
   {
     key: "partners", icon: "store", pages: [
       { key: "merchants", href: "/merchants", icon: "store", section: "merchants" },
       { key: "merchant_verification", href: "/merchants/verification", icon: "shield", attention: ["storesPending"], section: "merchants" },
+      { key: "pos", href: "/pos", icon: "card", section: "merchants" },
       { key: "riders", href: "/riders", icon: "bike", section: "riders" },
       { key: "rider_verification", href: "/riders/verification", icon: "shield", attention: ["ridersPending"], section: "riders" },
       { key: "agents", href: "/agents", icon: "users", section: "agents" },
       { key: "agent_verification", href: "/agents/verification", icon: "shield", attention: ["agentsPending"], section: "agents" },
+      { key: "challenges", href: "/challenges", icon: "gift", section: "motivation" },
     ],
   },
   {
@@ -77,11 +80,12 @@ export const MODULES: readonly NavModule[] = [
   },
   {
     key: "marketing", icon: "megaphone", pages: [
-      { key: "promotions", href: "/promotions", icon: "gift" },
-      { key: "coupons", href: "/coupons", icon: "ticket" },
-      { key: "news", href: "/news", icon: "newspaper" },
-      { key: "notifications", href: "/notifications", icon: "bell" },
-      { key: "deep_links", href: "/deep-links", icon: "link" },
+      { key: "promotions", href: "/promotions", icon: "gift", section: "campaigns" },
+      { key: "coupons", href: "/coupons", icon: "ticket", section: "campaigns" },
+      { key: "referrals", href: "/referrals", icon: "users", section: "campaigns" },
+      { key: "news", href: "/news", icon: "newspaper", section: "content" },
+      { key: "notifications", href: "/notifications", icon: "bell", section: "content" },
+      { key: "deep_links", href: "/deep-links", icon: "link", section: "content" },
     ],
   },
   {
@@ -90,14 +94,21 @@ export const MODULES: readonly NavModule[] = [
       { key: "pricing_config", href: "/pricing", icon: "tag" },
     ],
   },
-  { key: "people", icon: "shield", pages: [{ key: "access", href: "/access", icon: "lock" }] },
-  { key: "analytics", icon: "trending", pages: [] },
+  {
+    key: "analytics", icon: "trending", pages: [
+      { key: "analytics_overview", href: "/analytics", icon: "trending" },
+      { key: "analytics_customers", href: "/analytics/customers", icon: "users" },
+      { key: "analytics_stores", href: "/analytics/stores", icon: "store" },
+      { key: "analytics_riders", href: "/analytics/riders", icon: "bike" },
+    ],
+  },
   {
     key: "system", icon: "server", pages: [
-      { key: "blink_server", href: "/blink-server", icon: "server", attention: ["alertsOpen"] },
-      { key: "mcp_access", href: "/blink-server/mcp", icon: "lock" },
-      { key: "app_preferences", href: "/app-preferences", icon: "phone" },
-      { key: "settings", href: "/settings", icon: "settings2" },
+      { key: "access", href: "/access", icon: "lock", section: "team" },
+      { key: "mcp_access", href: "/blink-server/mcp", icon: "lock", section: "team" },
+      { key: "blink_server", href: "/blink-server", icon: "server", attention: ["alertsOpen"], section: "platform" },
+      { key: "app_preferences", href: "/app-preferences", icon: "phone", section: "configuration" },
+      { key: "settings", href: "/settings", icon: "settings2", section: "configuration" },
     ],
   },
 ];

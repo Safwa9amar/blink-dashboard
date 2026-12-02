@@ -61,6 +61,22 @@
       "under_review": "En révision",
       "pending": "Litige en attente",
       "decision_issued": "Décision rendue"
+    },
+    "list": {
+      "tabs": {
+        "all": "Toutes"
+      },
+      "search_label": "Rechercher des courses",
+      "search_placeholder": "ID de course, départ, arrivée, livreur",
+      "export": "Exporter en CSV",
+      "csv_distance": "Distance (km)",
+      "export_failed": "Export impossible : {error}",
+      "export_truncated": "Export arrêté à {n} lignes. Affinez les filtres pour obtenir le reste.",
+      "loading": "Chargement des courses…",
+      "loading_more": "Chargement…",
+      "showing": "{shown} sur {total} affichées. La suite se charge en faisant défiler.",
+      "load_error": "Impossible de charger les courses : {error}",
+      "migration": "La recherche de courses est en cours de mise en place sur le serveur. Liste simple affichée pour l'instant : recherche et période ne sont pas encore appliquées."
     }
   }
 }

@@ -1,0 +1,123 @@
+{
+  "analytics": {
+    "title": "Business",
+    "description": "Revenue, growth and performance across Blink.",
+    "meta_customers": "Customers",
+    "meta_stores": "Stores",
+    "meta_riders": "Riders",
+    "unit": "Da",
+    "range": {
+      "7d": "7 days",
+      "8w": "8 weeks",
+      "12m": "12 months"
+    },
+    "all_wilayas": "All wilayas",
+    "wilaya_label": "Filter by wilaya",
+    "export": "Export",
+    "show_table": "Show table",
+    "hide_table": "Hide table",
+    "migration": "Analytics isn't switched on yet: the database update for this section hasn't been applied. Nothing is lost; this page will fill in once it ships.",
+    "load_error": "Couldn't load the numbers. Try again in a moment.",
+    "total": "Total",
+    "min": "{n} min",
+    "change": {
+      "pct": "{value}% vs previous period",
+      "points": "{value} pts vs previous period",
+      "none": "Nothing to compare with yet"
+    },
+    "kpi": {
+      "revenue": "Blink revenue",
+      "orders": "Orders",
+      "customers": "Active customers",
+      "no_rider": "Orders with no rider"
+    },
+    "svc": {
+      "merchant": "Store",
+      "shopper": "Shopper",
+      "courier": "Courier",
+      "ride": "Ride"
+    },
+    "chart": {
+      "revenue": "Blink revenue by service",
+      "revenue_day": "Da per day",
+      "revenue_week": "Da per week",
+      "revenue_month": "Da per month",
+      "wilaya": "Orders by wilaya",
+      "wilaya_desc": "In the selected period"
+    },
+    "heat": {
+      "title": "Customers who come back",
+      "description": "Share ordering again, by month of first order. M0 is the first month.",
+      "cohort": "First order",
+      "size": "Customers",
+      "month": "M{n}",
+      "unavailable": "Not available yet."
+    },
+    "top_stores": "Top stores",
+    "cols": {
+      "store": "Store",
+      "orders": "Orders",
+      "sales": "Sales",
+      "rating": "Rating",
+      "period": "Period",
+      "customer": "Customer",
+      "spent": "Spent",
+      "city": "City",
+      "reject": "Rejected",
+      "prep": "Prep time",
+      "oos": "Out of stock",
+      "rider": "Rider",
+      "trips": "Trips",
+      "earnings": "Earnings",
+      "cancel": "Canceled",
+      "declines": "Declined offers",
+      "to_store": "Time to store"
+    },
+    "empty": {
+      "revenue": "No revenue in this period yet.",
+      "wilaya": "No orders in this period yet.",
+      "heat": "No customers with a first order yet.",
+      "stores": "No store activity in this period.",
+      "customers": "No customer activity in this period.",
+      "riders": "No rider activity in this period."
+    },
+    "ov": {
+      "title": "Business overview",
+      "description": "Revenue, growth and performance across Blink."
+    },
+    "cu": {
+      "title": "Customers",
+      "description": "Who orders, who comes back, and your best customers.",
+      "new": "New customers",
+      "returning": "Returning customers",
+      "returning_share": "{value}% of active customers",
+      "orders_per": "Orders per customer",
+      "basket": "Average basket",
+      "chart": "New and returning customers",
+      "chart_desc": "Customers ordering each day",
+      "unit": "customers",
+      "top": "Top customers"
+    },
+    "st": {
+      "title": "Stores",
+      "description": "How each store sells, and where it struggles.",
+      "active": "Stores with orders",
+      "sales": "Sales",
+      "rating": "Average rating",
+      "oos": "Products out of stock",
+      "chart": "Top stores by sales",
+      "chart_desc": "Eight biggest in the selected period"
+    },
+    "ri": {
+      "title": "Riders",
+      "description": "Trips, earnings and reliability of your riders.",
+      "active": "Riders with trips",
+      "trips": "Trips",
+      "earnings": "Earnings",
+      "declines": "Declined offers",
+      "chart": "Top riders by trips",
+      "chart_desc": "Eight busiest in the selected period"
+    },
+    "unknown_wilaya": "Unknown"
+  }
+}

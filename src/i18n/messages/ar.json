@@ -271,7 +271,14 @@
     "deletion_requests": "طلبات الحذف",
     "merchant_verification": "التحقق من المتاجر",
     "rider_verification": "التحقق من السائقين",
-    "agent_verification": "التحقق من الوكلاء"
+    "agent_verification": "التحقق من الوكلاء",
+    "pos": "Blink POS",
+    "challenges": "التحديات والمزايا",
+    "referrals": "الإحالات",
+    "analytics_overview": "النشاط التجاري",
+    "analytics_customers": "الزبائن",
+    "analytics_stores": "المتاجر",
+    "analytics_riders": "السائقون"
   },
   "dash": {
     "search": "بحث",
@@ -302,10 +309,15 @@
       "conversations": "المحادثات",
       "tools": "الأدوات",
       "performance": "الأداء",
-      "requests": "طلبات الحسابات",
       "riders": "السائقون",
       "agents": "الوكلاء",
-      "merchants": "التجار"
+      "merchants": "التجار",
+      "motivation": "التحفيز",
+      "campaigns": "الحملات",
+      "content": "المحتوى",
+      "team": "الفريق",
+      "platform": "المنصة",
+      "configuration": "الإعدادات"
     },
     "modules": {
       "home": {
@@ -339,10 +351,6 @@
       "finance": {
         "name": "المالية",
         "description": "الأموال المتدفقة عبر بلينك."
-      },
-      "people": {
-        "name": "الفريق",
-        "description": "موظفو بلينك وصلاحياتهم."
       },
       "analytics": {
         "name": "التحليلات",

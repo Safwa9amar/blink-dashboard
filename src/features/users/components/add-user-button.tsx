@@ -58,7 +58,7 @@ function AddUserModal({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="relative bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 w-full max-w-md shadow-xl">
+      <div className="relative bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 w-[calc(100%-2rem)] max-w-md shadow-xl">
         <h2 className="text-lg font-bold text-[var(--text)] mb-1">{t("add_user")}</h2>
         <p className="text-sm text-[var(--subtext)] mb-5">{t("add_user_desc")}</p>
 

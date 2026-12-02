@@ -6,9 +6,6 @@
     "phone": "Phone",
     "role": "Role",
     "gender": "Gender",
-    "status": "Status",
-    "active": "Active",
-    "inactive": "Inactive",
     "actions": "Actions",
     "empty": "No users found.",
     "edit_user": "Edit User",
@@ -22,12 +19,20 @@
     "delete_user": "Delete User",
     "delete_confirm": "Are you sure you want to delete this user? This action cannot be undone.",
     "deleting": "Deleting...",
-    "activate": "Activate",
-    "deactivate": "Deactivate",
     "add_user": "Add User",
     "add_user_desc": "Create a new platform user",
     "phone_number": "Phone Number",
     "creating": "Creating...",
-    "create": "Create User"
+    "create": "Create User",
+    "list": {
+      "search": "Name, phone, email, ID",
+      "wilaya": "Wilaya",
+      "all_wilayas": "All wilayas",
+      "results_count": "{count} results",
+      "export_csv": "Export CSV",
+      "export_failed": "The export failed. Try again.",
+      "loading_more": "Loading more…",
+      "error_load": "Could not load the list: {detail}"
+    }
   }
 }

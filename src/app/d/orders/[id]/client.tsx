@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import {
   Badge,
@@ -16,6 +17,15 @@ import { relativeTime } from "@/features/overview/components/format";
 import { shortRef, statusVariant, type Block } from "@/features/riders";
 import { formatDateTime } from "@/features/verification";
 import {
+  AttentionBanner,
+  OrderActionBar,
+  StaffTimeline,
+  compensatedTotal,
+  type CompensationItem,
+  type ContactEntry,
+  type OrderContext,
+  type OrderDialog,
+  type StaffAction,
   DetailField,
   PersonValue,
   RatingStars,
@@ -34,6 +44,12 @@ interface Props {
   trips: Block<OrderTrip[]>;
   canOpenRiders: boolean;
   canOpenTrips: boolean;
+  role: string;
+  ctx: OrderContext;
+  staff: StaffAction[];
+  /** order_staff_actions is not in the database yet. */
+  staffPending: boolean;
+  offeredRiderName: string;
 }
 
 export default function OrderDetailClient({
@@ -41,7 +57,13 @@ export default function OrderDetailClient({
   trips,
   canOpenRiders,
   canOpenTrips,
+  role,
+  ctx,
+  staff,
+  staffPending,
+  offeredRiderName,
 }: Props) {
+  const [dialog, setDialog] = useState<OrderDialog | null>(null);
   const t = useTranslations("orders");
   const tt = useTranslations("trips");
   const tc = useTranslations("common");
@@ -90,6 +112,26 @@ export default function OrderDetailClient({
     "px-3 h-9 text-start text-[11px] font-semibold text-subtext uppercase tracking-wider whitespace-nowrap";
   const td = "px-3 py-2 text-[13px] whitespace-nowrap";
 
+  const contacts: ContactEntry[] = [
+    o.customer?.phone && { key: "customer", label: t("detail.customer"), name: o.customer.name, phone: o.customer.phone },
+    o.ride?.passengerPhone && { key: "passenger", label: t("detail.passenger"), name: o.ride.passengerName ?? "", phone: o.ride.passengerPhone },
+    o.store?.phone && { key: "store", label: t("store"), name: o.store.name, phone: o.store.phone },
+    o.rider?.phone && { key: "rider", label: t("detail.rider"), name: o.rider.name, phone: o.rider.phone },
+    o.driver?.phone && { key: "driver", label: t("detail.store_driver"), name: o.driver.name, phone: o.driver.phone },
+  ].filter((c): c is ContactEntry => !!c);
+  const compItems: CompensationItem[] = o.items.map((i) => ({
+    name: i.name,
+    quantity: formatQuantity(i.quantity),
+    total: lineTotal(i),
+  }));
+  const compensation = {
+    status: o.status,
+    total: o.total,
+    deliveryFee: o.deliveryFee,
+    lineTotals: o.items.map(lineTotal),
+    alreadyCompensated: compensatedTotal(staff),
+  };
+
   return (
     <div>
       <PageHeader
@@ -132,6 +174,19 @@ export default function OrderDetailClient({
           </div>
         </div>
       </Card>
+
+      <AttentionBanner ctx={ctx} timeline={o.timeline} role={role} onOffer={() => setDialog("offer")} />
+      <OrderActionBar
+        orderId={o.id}
+        ctx={ctx}
+        role={role}
+        riderName={offeredRiderName}
+        contacts={contacts}
+        compensation={compensation}
+        items={compItems}
+        dialog={dialog}
+        onDialog={setDialog}
+      />
 
       <StatGrid cols={4}>
         <StatCard
@@ -432,30 +487,12 @@ export default function OrderDetailClient({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
         <Card title={t("detail.timeline")}>
-          <ol className="space-y-3">
-            {o.timeline.map((e) => {
-              const after = minutesBetween(o.createdAt, e.at);
-              return (
-                <li key={e.step} className="flex items-start gap-3 text-[13px]">
-                  <span
-                    aria-hidden
-                    className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${e.step === "canceled" ? "bg-danger" : e.step === "delivered" ? "bg-success" : "bg-primary"}`}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-medium text-text">
-                      {t(`detail.steps.${e.step}`)}
-                    </p>
-                    <p className="text-xs text-subtext">{date(e.at)}</p>
-                  </div>
-                  {e.step !== "placed" && after !== null && (
-                    <span className="text-xs text-subtext tabular-nums whitespace-nowrap">
-                      +{duration(after)}
-                    </span>
-                  )}
-                </li>
-              );
-            })}
-          </ol>
+          <StaffTimeline createdAt={o.createdAt} timeline={o.timeline} staff={staff} />
+          {staffPending && (
+            <p role="status" className="mt-3 text-xs text-warning">
+              {t("staff.timeline.pending")}
+            </p>
+          )}
           {o.cancel && (
             <dl className="mt-4 divide-y divide-border rounded-xl border border-danger/30 bg-danger-light px-3">
               {o.cancel.by && (

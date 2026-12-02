@@ -34,15 +34,14 @@ Navigation is a module workspace: an icon rail of modules, a module menu of page
 |---|---|
 | Home | Overview `/` · Inbox `/inbox` |
 | Operations | Live ops · Orders · Trips · Demand |
-| Customers | Customers · All accounts (`/users`) |
-| Support | Overview · *Conversations:* Live chat · Email · Tickets · *Tools:* Knowledge base · Macros · AI bot · *Performance:* CSAT · SLA & rules · Agents · *Requests:* Deletion requests |
-| Partners | *Merchants:* Merchants · Store verification · *Riders:* Riders · Rider verification · *Agents:* Agents · Agent verification |
+| Customers | Customers · All accounts (`/users`) · Deletion requests |
+| Support | Overview · *Conversations:* Live chat · Email · Tickets · *Tools:* Knowledge base · Macros · AI bot · *Performance:* CSAT · SLA & rules · Agents |
+| Partners | *Merchants:* Merchants · Store verification · Blink POS · *Riders:* Riders · Rider verification · *Agents:* Agents · Agent verification · *Motivation:* Challenges & benefits |
 | Catalog | Marketplace · Product library · Packs · Catalog review (`/merchant-pricing`) |
-| Marketing | Promotions · Coupons · News · Notifications · Deep links |
+| Marketing | *Campaigns:* Promotions · Coupons · Referrals · *Content:* News · Notifications · Deep links |
 | Finance | Blink Cash (the single finance hub; `/transactions` redirects here) |
-| People | Access |
-| Analytics | (no pages yet, hidden) |
-| System | Server · App preferences · Settings |
+| Analytics | Business · Customers · Stores · Riders |
+| System | *Team:* Access · MCP access · *Platform:* Server · *Configuration:* App preferences · Settings (opens on Security) |
 
 **Add a page = the route triad + one entry in `src/lib/nav/modules.ts`** (plus its `sidebar.<key>` label in all three locales and an `access.ts` rule). Sub-routes are not menu entries; they resolve to their parent page. Shell components live in [src/components/shell/](src/components/shell/). Run `npm test` for the nav config tests (Vitest).
 
@@ -53,9 +52,14 @@ Navigation is a module workspace: an icon rail of modules, a module menu of page
 | `/` (overview)  | counts of users, rider_profiles, orders, trips, transactions | —                                                                                              |
 | `/inbox` + top-bar bell | `staff_notifications` via the blink-server RPCs `staff_inbox` / `staff_inbox_unread` (service role, filtered to the kinds the role may see) | **yes** — read marks (`staff_inbox_mark_read`, `staff_inbox_mark_all_read`) through [src/lib/shell/actions.ts](src/lib/shell/actions.ts) |
 | `/users`        | `users` table                                                | **yes** — [src/app/d/users/action.ts](src/app/d/users/action.ts) (toggle active, edit, delete) |
-| `/orders` (+ `/[id]`) | `orders` (limit 50, service role); detail ⨝ customer / rider (`users`) + `stores` + `store_drivers` + `customer_coupons` + `pricing_zones`, plus the order's `trips` (mappers in `@/features/orders`); route map = `OpsMap` with the `route_path` GPS trail | — |
+| `/orders` (+ `/[id]`) | `rpc('admin_search_orders')` / `rpc('admin_order_counts')` (service role; falls back to a plain list before migration `20261202180000`); detail ⨝ customer / rider / store / driver / coupon / zone / trips + `order_staff_actions`; route map = `OpsMap` | **yes** — offer to a rider (never assigns one), withdraw, status, cancel (bulk ≤ 20), compensation coupon, note, all via blink-server `/orders/admin/*` ([action.ts](src/app/d/orders/action.ts), ops_admin) |
 | `/riders`       | `rider_profiles` ⨝ `users` (name, phone, `users.wilaya`) ⨝ `vehicles` by `user_id`, newest first, limit 1000 (service role); client-side search + pagination; detail panel shows vehicle specs and gray card / insurance (motorcycles only) | — |
-| `/trips` (+ `/[id]`) | `trips` (limit 50, service role); detail ⨝ rider / customer (`users`) + the linked `orders` row (mappers in `@/features/trips`) | — |
+| `/trips` (+ `/[id]`) | `rpc('admin_search_trips')`; detail ⨝ rider / customer (`users`) + the linked `orders` row (mappers in `@/features/trips`) | — |
+| `/customers`, `/merchants`, `/users` | `rpc('admin_search_people')` ([people-queries.ts](src/app/d/users/people-queries.ts)) | **yes** — edits are rebuilt by `profilePatch()` (never pass client data to a service-role write) and refuse staff accounts |
+| `/marketplace` (stores · products · categories) | `rpc('admin_search_stores' / 'admin_store_summary' / 'admin_search_products')`, `marketplace_categories` | **yes** — hide a store via blink-server (showing it again goes through store verification, because approval verifies its documents); category CRUD |
+| `/challenges` (rider / agent challenges and benefits) | blink-server `/perks/admin/*` | **yes** — CRUD; reward and target freeze once someone joined |
+| `/referrals` | blink-server `/referrals/admin*` | **yes** — hold / release / cancel, reward settings |
+| `/analytics` (+ customers, stores, riders), `/pos` | `rpc('analytics_*')`, `rpc('pos_overview')` (migration `20261202182000`) | — |
 | `/blink-cash`   | `transactions` (limit 50) — feeds the **Ledger** tab & Overview "latest activity" | —                                                                         |
 | `/agents`       | `users` (role agent) ⨝ `agent_profiles` ⨝ `agent_shops` (service role, limit 1000); list shows the shop + its review status, detail panel shows profile, shop and weekly hours | **yes** — edit / delete ([action.ts](src/app/d/agents/action.ts)) |
 | `/promotions` (+ `/new`, `/[id]`, `/analytics`) | `promotions` + `rpc('promotion_stats')` / `rpc('promotion_daily')` (service role; loaders in [data.ts](src/app/d/promotions/data.ts)) | **yes** — create / edit / pause / duplicate / archive / delete, cover upload to the `news` bucket ([action.ts](src/app/d/promotions/action.ts), gated by `getStaffActor`) |
@@ -75,7 +79,7 @@ Navigation is a module workspace: an icon rail of modules, a module menu of page
 
 Staff writes that blink-server owns (it notifies the merchant, applies side effects) go through [src/lib/blink-api.ts](src/lib/blink-api.ts) (`blinkApi(path, { method, body, roles })`, signed with the operator's Supabase token) — server actions and server components only.
 
-Everything else (`deep-links`, `demand`, `live-ops`, `marketplace`, `news`, `notifications` + `notifications/[id]`, `settings`, `support`) is presentational over mock data — safe to iterate on without a database.
+Everything else (`deep-links`, `demand`, `live-ops`, `news`, `notifications` + `notifications/[id]`, `settings`, `support`) is presentational over mock data — safe to iterate on without a database.
 
 ## Feature-first layout (`src/features/`)
 
