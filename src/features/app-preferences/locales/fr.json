@@ -1,0 +1,142 @@
+{
+  "appPreferences": {
+    "title": "Préférences de l'app",
+    "description": "Modifiez les textes de l'application mobile sans publier de nouvelle version.",
+    "tabs": {
+      "translations": "Traductions",
+      "publish": "Publication",
+      "history": "Historique"
+    },
+    "common": {
+      "cancel": "Annuler",
+      "page_of": "Page {page} sur {pages}",
+      "previous": "Précédent",
+      "next": "Suivant"
+    },
+    "errors": {
+      "network": "Impossible de joindre le serveur",
+      "session": "Votre session a expiré, reconnectez-vous",
+      "forbidden": "Vous n'avez pas le droit de faire cela",
+      "not_found": "Introuvable",
+      "invalid": "Valeur invalide : {detail}",
+      "conflict": "Ceci a changé pendant que vous modifiiez",
+      "throttled": "Trop de requêtes, réessayez dans un instant",
+      "generic": "Une erreur est survenue : {detail}",
+      "stale": "Quelqu'un d'autre a modifié ce texte pendant que vous le modifiiez.",
+      "stale_publish": "Quelqu'un a publié entre-temps. La liste a été actualisée, relisez-la puis réessayez.",
+      "rejected": "Le serveur a refusé cette modification.",
+      "nothing_to_publish": "Il n'y a rien à publier."
+    },
+    "badges": {
+      "unpublished": "Non publié",
+      "built_in_changed": "Texte d'origine modifié",
+      "removed": "Plus dans l'app"
+    },
+    "lang": {
+      "en": "English",
+      "ar": "العربية",
+      "fr": "Français",
+      "ch": "中文"
+    },
+    "problems": {
+      "unknown_key": "Ce texte n'existe pas dans l'app.",
+      "removed_key": "Ce texte n'est plus dans l'app.",
+      "no_built_in": "Cette langue n'a pas de texte d'origine pour cette clé.",
+      "blank": "Écrivez d'abord quelque chose.",
+      "too_long": "Restez sous 2 000 caractères.",
+      "nesting": "Les traductions imbriquées (la syntaxe $t() ) ne sont pas prises en charge.",
+      "placeholders": "Les variables doivent être les mêmes que dans le texte d'origine.",
+      "placeholders_missing": "Manquantes : {names}.",
+      "placeholders_extra": "Absentes du texte d'origine : {names}."
+    },
+    "status": {
+      "all": "Tous les textes",
+      "changed": "Modifiés",
+      "unpublished": "Non publiés",
+      "built_in_changed": "Texte d'origine modifié",
+      "missing": "Langue manquante"
+    },
+    "translations": {
+      "search_placeholder": "Rechercher par clé ou par texte",
+      "section": "Section",
+      "all_sections": "Toutes les sections",
+      "count": "{count, plural, one {# texte} other {# textes}}",
+      "no_text": "Pas de texte dans cette langue",
+      "empty_title": "Aucun texte pour l'instant",
+      "empty_body": "Les textes de l'app apparaissent ici une fois le catalogue synchronisé depuis l'app.",
+      "empty_filtered_title": "Aucun texte ne correspond",
+      "empty_filtered_body": "Essayez une autre recherche ou retirez les filtres.",
+      "clear_filters": "Retirer les filtres"
+    },
+    "editor": {
+      "title": "Modifier le texte",
+      "built_in": "Texte d'origine",
+      "placeholders": "Variables :",
+      "no_placeholders": "aucune",
+      "live_now": "En ligne actuellement :",
+      "last_edit": "Brouillon enregistré {when}",
+      "last_edit_by": "Brouillon enregistré {when} par {who}",
+      "save": "Enregistrer le brouillon",
+      "reset": "Revenir à l'original",
+      "saved": "Brouillon enregistré. Il sera en ligne à la publication.",
+      "reset_done": "Retour au texte d'origine. Ce sera en ligne à la publication.",
+      "not_editable": "Cette langue n'a pas ce texte dans l'app, il ne peut donc pas être modifié.",
+      "removed_note": "Ce texte n'est plus dans l'app. Il sera écarté de la prochaine publication, vous pouvez seulement le réinitialiser."
+    },
+    "warnings": {
+      "too_long": "Ce texte est bien plus long que l'original et risque de ne pas tenir sur un bouton ou une ligne.",
+      "others_edited": "Vous avez modifié d'autres langues mais pas celle-ci. Vérifiez qu'elle dit toujours la même chose.",
+      "built_in_changed": "Le texte d'origine a changé depuis que vous avez écrit celui-ci.",
+      "keep_mine": "Garder le mien",
+      "use_built_in": "Utiliser l'original"
+    },
+    "conflict": {
+      "title": "Quelqu'un d'autre a modifié ce texte",
+      "body": "Sa version est ci-dessous. Choisissez celle à conserver.",
+      "theirs": "Sa version",
+      "use_theirs": "Prendre la sienne",
+      "keep_mine": "Garder la mienne et enregistrer"
+    },
+    "publish": {
+      "live_version": "Version en ligne : {version}",
+      "no_release_yet": "Rien n'a encore été publié.",
+      "published": "Publié en version {version}. Les utilisateurs le verront à leur deuxième ouverture de l'app.",
+      "empty_title": "Rien à publier",
+      "empty_body": "Toutes les modifications sont déjà en ligne. Modifiez un texte dans Traductions pour créer un brouillon.",
+      "count": "{count, plural, one {# texte va changer} other {# textes vont changer}}",
+      "problem_count": "{count, plural, one {# problème} other {# problèmes}}",
+      "fix_first": "Corrigez les problèmes ci-dessous avant de publier. Ouvrez le texte dans Traductions pour le modifier.",
+      "back_to_built_in": "Retour à l'original",
+      "before": "Actuellement",
+      "after": "Après publication",
+      "note_label": "Note (facultative)",
+      "note_hint": "Visible dans l'historique",
+      "note_placeholder": "Ce qui change et pourquoi",
+      "note_too_long": "Gardez la note sous {max} caractères.",
+      "button": "Publier les modifications",
+      "confirm_title": "{count, plural, one {Publier # texte ?} other {Publier # textes ?}}",
+      "confirm": "Publier",
+      "confirm_body": "{count, plural, one {# texte va changer} other {# textes vont changer}} dans l'app.",
+      "confirm_hint": "Les utilisateurs le verront à leur deuxième ouverture de l'app. Vous pourrez restaurer une version antérieure depuis l'historique."
+    },
+    "history": {
+      "version": "Version",
+      "when": "Publiée",
+      "who": "Par",
+      "note": "Note",
+      "texts": "Textes",
+      "live": "En ligne",
+      "unknown": "Inconnu",
+      "restored_from": "Restaurée depuis la v{version}",
+      "restore": "Restaurer",
+      "empty_title": "Aucune version pour l'instant",
+      "empty_body": "Chaque publication crée une version numérotée que vous pourrez restaurer plus tard.",
+      "restore_title": "Restaurer la version {version} ?",
+      "restore_body": "Les textes de l'app reviennent à la version {version}, publiée comme nouvelle version.",
+      "restore_discards": "Les brouillons non publiés seront supprimés.",
+      "restore_hint": "Les utilisateurs verront les textes restaurés à leur deuxième ouverture de l'app.",
+      "restore_confirm": "Restaurer",
+      "restored": "Version {from} restaurée. Elle est maintenant en ligne en version {version}."
+    }
+  }
+}
