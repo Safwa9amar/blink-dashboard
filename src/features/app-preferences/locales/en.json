@@ -66,7 +66,20 @@
       "empty_body": "The app texts appear here once the catalog has been synced from the app.",
       "empty_filtered_title": "No texts match",
       "empty_filtered_body": "Try a different search or clear the filters.",
-      "clear_filters": "Clear filters"
+      "clear_filters": "Clear filters",
+      "per_page": "Texts per page",
+      "per_page_option": "{count} per page",
+      "pages_label": "Go to page",
+      "pages_go": "Go",
+      "pages_invalid": "Write a page (12) or a range (10-15).",
+      "pages_too_high": "There {pages, plural, one {is only # page} other {are only # pages}}.",
+      "pages_shown": "Pages {from}–{to} of {pages}",
+      "show_all_pages": "Show from the start",
+      "load_before": "Load page {page}",
+      "loading": "Loading texts…",
+      "fuzzy": "No exact match for “{query}”. Showing the closest texts.",
+      "retry": "Try again",
+      "end": "That's all."
     },
     "editor": {
       "title": "Edit text",

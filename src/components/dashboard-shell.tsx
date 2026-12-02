@@ -79,7 +79,8 @@ export function DashboardShell({
               <ModuleNav staffRole={staffRole} collapsed={navCollapsed} />
             </div>
             <MotionScrollbar className="flex-1 min-w-0 h-full">
-              <div className="p-4 sm:p-6 lg:p-8">
+              {/* Bottom room so the floating assistant button never covers the end of a page. */}
+              <div className="px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:px-8 lg:pt-8">
                 <div className="flex items-center gap-2 mb-4 min-h-6">
                   <button
                     type="button"

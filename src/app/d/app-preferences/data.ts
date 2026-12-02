@@ -2,6 +2,7 @@ import { cache } from "react";
 import { requirePathAccess } from "@/lib/auth/staff";
 import { blinkApi } from "@/lib/blink-api";
 import { blinkApiErrorMessage } from "@/lib/blink-api-errors";
+import { DEFAULT_PAGE_SIZE } from "@/features/app-preferences/pages";
 import type { ChangesPayload, ReleasesPayload, TranslationQuery, TranslationsPayload } from "@/features/app-preferences";
 import { APP_PREFERENCES_ROLES } from "./roles";
 
@@ -12,21 +13,21 @@ const NS = "appPreferences";
 
 type Loaded<T> = { data: T; error?: string };
 
-export const PAGE_SIZE = 50;
 export const RELEASES_PAGE_SIZE = 20;
 
 const EMPTY_PAGINATION = (limit: number) => ({ page: 1, limit, total: 0 });
 
 export async function getTranslationRows(q: TranslationQuery): Promise<Loaded<TranslationsPayload>> {
   await requirePathAccess(SECTION);
-  const qs = new URLSearchParams({ limit: String(PAGE_SIZE), page: String(q.page && q.page > 0 ? q.page : 1) });
+  const limit = q.limit && q.limit > 0 ? Math.min(q.limit, 200) : DEFAULT_PAGE_SIZE;
+  const qs = new URLSearchParams({ limit: String(limit), page: String(q.page && q.page > 0 ? q.page : 1) });
   if (q.search) qs.set("search", q.search);
   if (q.section) qs.set("section", q.section);
   if (q.status && q.status !== "all") qs.set("status", q.status);
   const res = await blinkApi<TranslationsPayload>(`/app-preferences/admin/translations?${qs}`, { roles: APP_PREFERENCES_ROLES });
   if (!res.ok) {
     return {
-      data: { rows: [], sections: [], live_version: 0, unpublished_count: 0, pagination: EMPTY_PAGINATION(PAGE_SIZE) },
+      data: { rows: [], sections: [], live_version: 0, unpublished_count: 0, pagination: EMPTY_PAGINATION(limit) },
       error: await blinkApiErrorMessage(NS, res),
     };
   }

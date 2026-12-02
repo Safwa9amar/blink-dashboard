@@ -48,12 +48,14 @@ export type TranslationsPayload = {
   sections: string[];
   live_version: number;
   unpublished_count: number;
+  /** No exact match: these are the closest texts. Absent on servers before v1.0.60. */
+  fuzzy?: boolean;
   pagination: Pagination;
 };
 export type ChangesPayload = { live_version: number; changes: Change[] };
 export type ReleasesPayload = { releases: Release[]; live_version: number; pagination: Pagination };
 
-export type TranslationQuery = { search?: string; section?: string; status?: TranslationStatus; page?: number };
+export type TranslationQuery = { search?: string; section?: string; status?: TranslationStatus; page?: number; limit?: number };
 
 export type ProblemEntry = { key: string; lang: AppLang; problem: Problem };
 
