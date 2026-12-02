@@ -1,0 +1,142 @@
+{
+  "appPreferences": {
+    "title": "App preferences",
+    "description": "Change the wording of the mobile app without releasing a new version.",
+    "tabs": {
+      "translations": "Translations",
+      "publish": "Publish",
+      "history": "History"
+    },
+    "common": {
+      "cancel": "Cancel",
+      "page_of": "Page {page} of {pages}",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "errors": {
+      "network": "Could not reach the server",
+      "session": "Your session expired, sign in again",
+      "forbidden": "You are not allowed to do this",
+      "not_found": "Not found",
+      "invalid": "Invalid value: {detail}",
+      "conflict": "This changed while you were editing",
+      "throttled": "Too many requests, try again shortly",
+      "generic": "Something went wrong: {detail}",
+      "stale": "Someone else changed this text while you were editing.",
+      "stale_publish": "Someone published in the meantime. The list was refreshed, review it and try again.",
+      "rejected": "The server refused this change.",
+      "nothing_to_publish": "There is nothing to publish."
+    },
+    "badges": {
+      "unpublished": "Unpublished",
+      "built_in_changed": "Built-in changed",
+      "removed": "No longer in the app"
+    },
+    "lang": {
+      "en": "English",
+      "ar": "العربية",
+      "fr": "Français",
+      "ch": "中文"
+    },
+    "problems": {
+      "unknown_key": "This text is not in the app.",
+      "removed_key": "This text is no longer in the app.",
+      "no_built_in": "This language has no built-in text for this key.",
+      "blank": "Write something first.",
+      "too_long": "Keep it under 2,000 characters.",
+      "nesting": "Nested translations (the $t( syntax) are not supported.",
+      "placeholders": "The placeholders must match the built-in text.",
+      "placeholders_missing": "Missing: {names}.",
+      "placeholders_extra": "Not in the built-in text: {names}."
+    },
+    "status": {
+      "all": "All texts",
+      "changed": "Changed",
+      "unpublished": "Unpublished",
+      "built_in_changed": "Built-in changed",
+      "missing": "Missing a language"
+    },
+    "translations": {
+      "search_placeholder": "Search by key or text",
+      "section": "Section",
+      "all_sections": "All sections",
+      "count": "{count, plural, one {# text} other {# texts}}",
+      "no_text": "No such text in this language",
+      "empty_title": "No texts yet",
+      "empty_body": "The app texts appear here once the catalog has been synced from the app.",
+      "empty_filtered_title": "No texts match",
+      "empty_filtered_body": "Try a different search or clear the filters.",
+      "clear_filters": "Clear filters"
+    },
+    "editor": {
+      "title": "Edit text",
+      "built_in": "Built-in text",
+      "placeholders": "Placeholders:",
+      "no_placeholders": "none",
+      "live_now": "Live now:",
+      "last_edit": "Draft saved {when}",
+      "last_edit_by": "Draft saved {when} by {who}",
+      "save": "Save draft",
+      "reset": "Reset to built-in",
+      "saved": "Draft saved. It goes live when you publish.",
+      "reset_done": "Back to the built-in text. This goes live when you publish.",
+      "not_editable": "This language has no such text in the app, so it can't be edited.",
+      "removed_note": "This text is no longer in the app. It is left out of the next publish, so you can only reset it."
+    },
+    "warnings": {
+      "too_long": "This is much longer than the built-in text and may not fit on a button or a line.",
+      "others_edited": "You changed other languages but not this one. Check that it still says the same thing.",
+      "built_in_changed": "The built-in text changed after you wrote this.",
+      "keep_mine": "Keep mine",
+      "use_built_in": "Use built-in"
+    },
+    "conflict": {
+      "title": "Someone else changed this text",
+      "body": "Their version is below. Choose which one to keep.",
+      "theirs": "Their version",
+      "use_theirs": "Use theirs",
+      "keep_mine": "Keep mine and save"
+    },
+    "publish": {
+      "live_version": "Live version: {version}",
+      "no_release_yet": "Nothing has been published yet.",
+      "published": "Published as version {version}. People see it the second time they open the app.",
+      "empty_title": "Nothing to publish",
+      "empty_body": "Every change is already live. Edit a text under Translations to start a draft.",
+      "count": "{count, plural, one {# text will change} other {# texts will change}}",
+      "problem_count": "{count, plural, one {# problem} other {# problems}}",
+      "fix_first": "Fix the problems below before you publish. Open the text under Translations to change it.",
+      "back_to_built_in": "Back to built-in",
+      "before": "Now",
+      "after": "After publishing",
+      "note_label": "Note (optional)",
+      "note_hint": "Shown in History",
+      "note_placeholder": "What changed and why",
+      "note_too_long": "Keep the note under {max} characters.",
+      "button": "Publish changes",
+      "confirm_title": "{count, plural, one {Publish # text?} other {Publish # texts?}}",
+      "confirm": "Publish",
+      "confirm_body": "{count, plural, one {# text} other {# texts}} will change in the app.",
+      "confirm_hint": "People see it the second time they open the app. You can restore an earlier version from History."
+    },
+    "history": {
+      "version": "Version",
+      "when": "Published",
+      "who": "By",
+      "note": "Note",
+      "texts": "Texts",
+      "live": "Live",
+      "unknown": "Unknown",
+      "restored_from": "Restored from v{version}",
+      "restore": "Restore",
+      "empty_title": "No versions yet",
+      "empty_body": "Each publish creates a numbered version you can restore later.",
+      "restore_title": "Restore version {version}?",
+      "restore_body": "The app text goes back to version {version}, published as a new version.",
+      "restore_discards": "Unpublished drafts are discarded.",
+      "restore_hint": "People see the restored text the second time they open the app.",
+      "restore_confirm": "Restore",
+      "restored": "Version {from} restored. It is now live as version {version}."
+    }
+  }
+}

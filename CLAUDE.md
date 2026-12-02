@@ -42,7 +42,7 @@ Navigation is a module workspace: an icon rail of modules, a module menu of page
 | Finance | Blink Cash (the single finance hub; `/transactions` redirects here) |
 | People | Access |
 | Analytics | (no pages yet, hidden) |
-| System | Server · Settings |
+| System | Server · App preferences · Settings |
 
 **Add a page = the route triad + one entry in `src/lib/nav/modules.ts`** (plus its `sidebar.<key>` label in all three locales and an `access.ts` rule). Sub-routes are not menu entries; they resolve to their parent page. Shell components live in [src/components/shell/](src/components/shell/). Run `npm test` for the nav config tests (Vitest).
 
@@ -60,6 +60,7 @@ Navigation is a module workspace: an icon rail of modules, a module menu of page
 | `/agents`       | `users` (role agent) ⨝ `agent_profiles` ⨝ `agent_shops` (service role, limit 1000); list shows the shop + its review status, detail panel shows profile, shop and weekly hours | **yes** — edit / delete ([action.ts](src/app/d/agents/action.ts)) |
 | `/promotions` (+ `/new`, `/[id]`, `/analytics`) | `promotions` + `rpc('promotion_stats')` / `rpc('promotion_daily')` (service role; loaders in [data.ts](src/app/d/promotions/data.ts)) | **yes** — create / edit / pause / duplicate / archive / delete, cover upload to the `news` bucket ([action.ts](src/app/d/promotions/action.ts), gated by `getStaffActor`) |
 | `/coupons` (+ `/new`) | `customer_coupons` ⨝ `users` ⨝ `promotions` (service role, limit 1000; `?promotion=<id>` filter) | **yes** — extend / revoke / restore / issue ([action.ts](src/app/d/coupons/action.ts)) |
+| `/app-preferences` (translations · publish · history) | app text catalog, drafts and releases via blink-server `/app-preferences/admin/*` (super_admin only; the dashboard never reads the tables) | **yes** — save / reset drafts, publish, restore ([action.ts](src/app/d/app-preferences/action.ts)) |
 | `/merchant-pricing` (Catalog review: prices · products · history) | `store_products` ⨝ `stores` ⨝ `users` (service role) | **yes** — via blink-server `PATCH /merchant/admin/products/{id}/review` ([action.ts](src/app/d/merchant-pricing/action.ts)) |
 | `/packs-management` (under review · all, + `/new`, `/[id]` editor) | `store_packs` ⨝ `stores` ⨝ `users` + item products; the editor also reads `stores` and one store's `store_products` (service role, loaders in [data.ts](src/app/d/packs-management/data.ts)) | **yes** — all via blink-server ([action.ts](src/app/d/packs-management/action.ts)): review `PATCH /merchant/admin/packs/{id}/status`; staff create `POST /merchant/admin/stores/{storeId}/packs`, edit `PATCH /merchant/admin/packs/{id}`, delete `DELETE /merchant/admin/packs/{id}` (edits / deletes send `expected_updated_at`); pack photos upload to the public `merchant` bucket under `packs/{storeId}/` |
 | `/merchants/verification` (pending review · rejected · live) | `stores` ⨝ `users` + `store_products(count)` (service role), loaders in [data.ts](src/app/d/verification/data.ts), gated on `/merchants` | **yes** — via blink-server `PATCH /merchant/admin/stores/{id}/status` with `expected_updated_at` ([action.ts](src/app/d/verification/action.ts)); the dashboard never writes status columns |
