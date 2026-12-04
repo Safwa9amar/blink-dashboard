@@ -2,7 +2,7 @@
 // (one row per user). Mapped from PostgREST rows in rows.ts so the client only
 // receives plain, serializable fields.
 export type RiderVerification = "not_submitted" | "pending" | "approved" | "rejected";
-export type RiderVehicleType = "bicycle" | "motorcycle";
+export type RiderVehicleType = "bicycle" | "motorcycle" | "car";
 /** Review state of a vehicle document held in rider_profiles.documents. */
 export type VehicleDocState = "not_uploaded" | "pending" | "verified" | "rejected";
 export const VEHICLE_DOC_KEYS = ["gray_card_front", "gray_card_back", "insurance"] as const;

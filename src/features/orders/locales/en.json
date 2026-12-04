@@ -124,6 +124,7 @@
       "rejected": "Rejected",
       "bicycle": "Bicycle",
       "motorcycle": "Motorcycle",
+      "car": "Car",
       "sender": "Sender",
       "recipient": "Recipient",
       "documents": "Documents",

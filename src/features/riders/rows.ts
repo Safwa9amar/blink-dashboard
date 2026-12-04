@@ -47,7 +47,7 @@ export function toRiderRow(row: unknown): RiderRow | null {
   if (!isRec(row) || typeof row.id !== "string") return null;
   const user = one(row.users);
   const name = [user?.first_name, user?.last_name].filter((p) => typeof p === "string" && p).join(" ");
-  const type = row.vehicle_type === "bicycle" || row.vehicle_type === "motorcycle" ? row.vehicle_type : null;
+  const type = row.vehicle_type === "bicycle" || row.vehicle_type === "motorcycle" || row.vehicle_type === "car" ? row.vehicle_type : null;
   return {
     id: row.id,
     userId: str(row.user_id),

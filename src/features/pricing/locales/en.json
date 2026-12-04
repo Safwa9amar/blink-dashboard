@@ -200,6 +200,7 @@
       "min_ride_km": "Minimum ride distance",
       "speed_kmh_bicycle": "Bicycle speed",
       "speed_kmh_motorcycle": "Motorcycle speed",
+      "speed_kmh_car": "Car speed",
       "stop_minutes": "Minutes per stop",
       "boarding_minutes": "Boarding minutes",
       "per_minute": "Per driving minute",
@@ -214,7 +215,8 @@
     },
     "vehicle": {
       "bicycle": "Bicycle",
-      "motorcycle": "Motorcycle"
+      "motorcycle": "Motorcycle",
+      "car": "Car"
     },
     "units": {
       "da": "DA",
@@ -437,6 +439,7 @@
     },
     "vehicle_short": {
       "motorcycle": "moto",
+      "car": "car",
       "bicycle": "bike"
     },
     "examples": {
@@ -739,6 +742,7 @@
         "road_factor": "Road factor",
         "speed_bicycle": "Bicycle speed",
         "speed_motorcycle": "Motorcycle speed",
+        "speed_car": "Car speed",
         "courier_moto_base": "Courier moto base",
         "courier_moto_included": "Courier moto included km",
         "courier_moto_per_km": "Courier moto per km",
@@ -749,6 +753,9 @@
         "ride_base": "Ride base",
         "ride_per_km": "Ride per km",
         "ride_per_minute": "Ride per minute",
+        "ride_car_base": "Car ride base",
+        "ride_car_per_km": "Car ride per km",
+        "ride_car_per_minute": "Car ride per minute",
         "dropoff_surcharge": "Drop-off surcharge",
         "multiplier": "Multiplier",
         "min_fare": "Minimum fare",

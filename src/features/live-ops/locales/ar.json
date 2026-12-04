@@ -103,7 +103,8 @@
     },
     "vehicles": {
       "bicycle": "دراجة هوائية",
-      "motorcycle": "دراجة نارية"
+      "motorcycle": "دراجة نارية",
+      "car": "Ø³ÙØ§Ø±Ø©"
     },
     "cancel_by": {
       "customer": "العميل",

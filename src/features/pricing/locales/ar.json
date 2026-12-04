@@ -200,6 +200,7 @@
       "min_ride_km": "أقل مسافة للرحلة",
       "speed_kmh_bicycle": "سرعة الدراجة الهوائية",
       "speed_kmh_motorcycle": "سرعة الدراجة النارية",
+      "speed_kmh_car": "Ø³Ø±Ø¹Ø© Ø§ÙØ³ÙØ§Ø±Ø©",
       "stop_minutes": "دقائق لكل توقف",
       "boarding_minutes": "دقائق الصعود",
       "per_minute": "لكل دقيقة قيادة",
@@ -214,7 +215,8 @@
     },
     "vehicle": {
       "bicycle": "دراجة هوائية",
-      "motorcycle": "دراجة نارية"
+      "motorcycle": "دراجة نارية",
+      "car": "Ø³ÙØ§Ø±Ø©"
     },
     "units": {
       "da": "دج",
@@ -437,6 +439,7 @@
     },
     "vehicle_short": {
       "motorcycle": "دراجة نارية",
+      "car": "Ø³ÙØ§Ø±Ø©",
       "bicycle": "دراجة هوائية"
     },
     "examples": {
@@ -739,6 +742,7 @@
         "road_factor": "معامل الطريق",
         "speed_bicycle": "سرعة الدراجة الهوائية",
         "speed_motorcycle": "سرعة الدراجة النارية",
+        "speed_car": "Ø³Ø±Ø¹Ø© Ø§ÙØ³ÙØ§Ø±Ø©",
         "courier_moto_base": "أساس التوصيل بالدراجة النارية",
         "courier_moto_included": "كلم مشمولة للتوصيل بالدراجة النارية",
         "courier_moto_per_km": "التوصيل بالدراجة النارية لكل كلم",
@@ -749,6 +753,9 @@
         "ride_base": "أساس الرحلة",
         "ride_per_km": "الرحلة لكل كلم",
         "ride_per_minute": "الرحلة لكل دقيقة",
+        "ride_car_base": "Ø£Ø³Ø§Ø³ Ø±Ø­ÙØ© Ø§ÙØ³ÙØ§Ø±Ø©",
+        "ride_car_per_km": "Ø±Ø­ÙØ© Ø§ÙØ³ÙØ§Ø±Ø© ÙÙÙ ÙÙ",
+        "ride_car_per_minute": "Ø±Ø­ÙØ© Ø§ÙØ³ÙØ§Ø±Ø© ÙÙÙ Ø¯ÙÙÙØ©",
         "dropoff_surcharge": "رسم الوجهة",
         "multiplier": "المعامل",
         "min_fare": "الحد الأدنى للأجرة",

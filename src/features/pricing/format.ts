@@ -8,7 +8,7 @@ export type ClassNamer = (code: string) => string;
 export const legacyClassName =
   (t: TFn): ClassNamer =>
   (code) =>
-    code === "bicycle" || code === "motorcycle" ? t(`vehicle.${code}`) : code;
+    code === "bicycle" || code === "motorcycle" || code === "car" ? t(`vehicle.${code}`) : code;
 
 // ---- field definitions (driven by the server catalog: `fee.fields`) ---------------------
 

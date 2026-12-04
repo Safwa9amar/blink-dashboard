@@ -27,7 +27,7 @@ export function variesBy(fee: { scopes: Scopes; fields?: Pick<FeeField, "path" |
 
 /**
  * Help-text key of an input: its last path segment, so `ride.base` and `bicycle.base` share "base".
- * The two speeds (`speed_kmh.bicycle|motorcycle`) share "speed_kmh".
+ * The speeds (`speed_kmh.bicycle|motorcycle|car`) share "speed_kmh".
  */
 export function fieldHelpKey(path: string[]): string {
   if (path.length > 1 && path[0] === "speed_kmh") return "speed_kmh";

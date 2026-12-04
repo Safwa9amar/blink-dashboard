@@ -29,6 +29,7 @@ export const PIPELINE: PipelineStep[] = [
     params: [
       p("fare_formula", "speed_kmh.bicycle", "speed_bicycle", "kmh"),
       p("fare_formula", "speed_kmh.motorcycle", "speed_motorcycle", "kmh"),
+      p("fare_formula", "speed_kmh.car", "speed_car", "kmh"),
     ],
   },
   {
@@ -44,6 +45,9 @@ export const PIPELINE: PipelineStep[] = [
       p("ride_fare", "motorcycle.base", "ride_base", "da"),
       p("ride_fare", "motorcycle.per_km", "ride_per_km", "da"),
       p("ride_fare", "motorcycle.per_minute", "ride_per_minute", "da"),
+      p("ride_fare", "car.base", "ride_car_base", "da"),
+      p("ride_fare", "car.per_km", "ride_car_per_km", "da"),
+      p("ride_fare", "car.per_minute", "ride_car_per_minute", "da"),
       p("dropoff_surcharge", "amount", "dropoff_surcharge", "da"),
       { ...p("store_delivery", "mode", "mode", "text"), service: "store" },
     ],

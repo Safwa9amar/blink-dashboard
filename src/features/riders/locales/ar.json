@@ -19,7 +19,8 @@
     "no": "لا",
     "types": {
       "bicycle": "دراجة هوائية",
-      "motorcycle": "دراجة نارية"
+      "motorcycle": "دراجة نارية",
+      "car": "Ø³ÙØ§Ø±Ø©"
     },
     "categories": {
       "standard": "عادية",
