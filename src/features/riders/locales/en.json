@@ -19,7 +19,8 @@
     "no": "No",
     "types": {
       "bicycle": "Bicycle",
-      "motorcycle": "Motorcycle"
+      "motorcycle": "Motorcycle",
+      "car": "Car"
     },
     "categories": {
       "standard": "Standard",

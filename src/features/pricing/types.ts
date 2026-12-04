@@ -43,12 +43,12 @@ export interface FareFormula {
   /** 0 = no cap. */
   max_fare: number;
   min_ride_km: number;
-  speed_kmh: { bicycle: number; motorcycle: number };
+  speed_kmh: { bicycle: number; motorcycle: number; car?: number };
   stop_minutes: number;
   boarding_minutes: number;
 }
 
-/** Per-class fare legs, keyed by vehicle class code (`bicycle`, `motorcycle`, `motorcycle_comfort`, ...). */
+/** Per-class fare legs, keyed by vehicle class code (`bicycle`, `motorcycle`, `car`, `motorcycle_comfort`, ...). */
 export type FareLegs = Record<string, FareTier>;
 
 export type StoreDeliveryMode = "merchant" | "distance";
@@ -115,7 +115,7 @@ export type Fee = {
   example?: FeeExample | null;
 };
 
-/** A vehicle class code (`bicycle`, `motorcycle`, or any staff-defined class). */
+/** A vehicle class code (`bicycle`, `motorcycle`, `car`, or any staff-defined class). */
 export type FeeVehicle = string;
 
 /** Worked example built by blink-server (`src/lib/pricing/examples.ts`). */
@@ -389,8 +389,8 @@ export type ZoneSample = {
 
 // ---- vehicle classes ---------------------------------------------------------------
 
-export type BaseVehicle = "bicycle" | "motorcycle";
-export const BASE_VEHICLES: readonly BaseVehicle[] = ["bicycle", "motorcycle"];
+export type BaseVehicle = "bicycle" | "motorcycle" | "car";
+export const BASE_VEHICLES: readonly BaseVehicle[] = ["bicycle", "motorcycle", "car"];
 export type ClassService = "ride" | "courier" | "store";
 export const CLASS_SERVICES: readonly ClassService[] = ["ride", "courier", "store"];
 

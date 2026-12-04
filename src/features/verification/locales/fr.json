@@ -278,7 +278,8 @@
       },
       "vehicle": {
         "bicycle": "Vélo",
-        "motorcycle": "Moto"
+        "motorcycle": "Moto",
+        "car": "Voiture"
       },
       "doc": {
         "license_front": "Permis de conduire (recto)",

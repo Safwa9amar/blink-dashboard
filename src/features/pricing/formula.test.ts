@@ -16,6 +16,11 @@ describe("pipeline", () => {
     expect(paramValue(fees, { fee: "fare_formula", path: "speed_kmh.motorcycle", label: "x", unit: "kmh" })).toBe(28);
     expect(paramValue(fees, { fee: "fare_formula", path: "rounding_mode", label: "x", unit: "text" })).toBe("up");
   });
+  it("lists the car speed and ride leg in the pipeline", () => {
+    const paths = PIPELINE.flatMap((s) => s.params.map((x) => `${x.fee}:${x.path}`));
+    expect(paths).toContain("fare_formula:speed_kmh.car");
+    expect(paths).toContain("ride_fare:car.base");
+  });
   it("is null for a missing fee or field (e.g. per_minute on an old row)", () => {
     expect(paramValue(fees, { fee: "courier_fare", path: "motorcycle.per_minute", label: "x", unit: "da" })).toBeNull();
     expect(paramValue(fees, { fee: "ride_fare", path: "motorcycle.base", label: "x", unit: "da" })).toBeNull();

@@ -23,7 +23,7 @@ export function useClassName(): ClassNamer {
   const locale = useLocale();
   const t = useTranslations("pricing") as unknown as TFn;
   return useCallback(
-    (code: string) => classNameOrNull(classes, code, locale) ?? (code === "bicycle" || code === "motorcycle" ? t(`vehicle.${code}`) : code),
+    (code: string) => classNameOrNull(classes, code, locale) ?? (code === "bicycle" || code === "motorcycle" || code === "car" ? t(`vehicle.${code}`) : code),
     [classes, locale, t],
   );
 }

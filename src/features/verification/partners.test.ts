@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildRiderDocSlots, buildRiderQueue, riderUploadProgress, riderViewOf, ridersInView } from "./partners";
+import { buildRiderDocSlots, buildRiderQueue, isRiderDocRequired, riderUploadProgress, riderViewOf, ridersInView } from "./partners";
 
 const doc = (status: string) => ({ path: "p/x.jpg", status, uploaded_at: "2026-01-01T00:00:00Z" });
 
@@ -27,6 +27,11 @@ describe("riderUploadProgress", () => {
     expect(p.done).toBe(1);
     expect(p.total).toBe(7);
     expect(p.missing).toHaveLength(6);
+  });
+  it("needs all 7 for a car", () => {
+    const p = riderUploadProgress(buildRiderDocSlots("car", { id_front: doc("verified") }, new Map()));
+    expect(p.total).toBe(7);
+    expect(isRiderDocRequired("car", "insurance")).toBe(true);
   });
 });
 

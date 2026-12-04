@@ -33,7 +33,7 @@ export function PricingDealsCard({
   const [error, setError] = useState<string | null>(null);
   const [fees, setFees] = useState<Fee[] | null>(null);
   const [classes, setClasses] = useState<VehicleClass[]>([]);
-  const className = (code: string) => classNameOrNull(classes, code, locale) ?? (code === "bicycle" || code === "motorcycle" ? t(`vehicle.${code}`) : code);
+  const className = (code: string) => classNameOrNull(classes, code, locale) ?? (code === "bicycle" || code === "motorcycle" || code === "car" ? t(`vehicle.${code}`) : code);
   const [open, setOpen] = useState(false);
 
   const load = useCallback(async () => {

@@ -45,6 +45,10 @@ describe("toRiderProfile", () => {
     expect(p).toMatchObject({ name: "", vehicle: null, active: null, verification: "not_submitted", latitude: null });
   });
 
+  it("keeps a car vehicle type", () => {
+    expect(toRiderProfile({ ...row, vehicle_type: "car" })!.vehicleType).toBe("car");
+    expect(toRiderProfile({ ...row, vehicle_type: "truck" })!.vehicleType).toBeNull();
+  });
   it("returns null for a row without user_id", () => {
     expect(toRiderProfile({ rider_id: "x" })).toBeNull();
   });

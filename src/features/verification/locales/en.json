@@ -278,7 +278,8 @@
       },
       "vehicle": {
         "bicycle": "Bicycle",
-        "motorcycle": "Motorcycle"
+        "motorcycle": "Motorcycle",
+        "car": "Car"
       },
       "doc": {
         "license_front": "Driving licence (front)",

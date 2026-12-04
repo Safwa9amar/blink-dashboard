@@ -59,6 +59,8 @@ describe("rider class picker", () => {
   it("offers only classes of the rider's base vehicle", () => {
     expect(classesForRider(classes, "motorcycle").map((c) => c.code)).toEqual(["motorcycle", "motorcycle_comfort"]);
     expect(classesForRider(classes, "bicycle").map((c) => c.code)).toEqual(["bicycle"]);
+    expect(classesForRider([...classes, cls("car", { base_vehicle: "car", services: ["ride"], sort_order: 40 })], "car").map((c) => c.code)).toEqual(["car"]);
+    expect(classesForRider(classes, "car")).toEqual([]);
     expect(classesForRider(classes, null)).toEqual([]);
   });
   it("flags the seeded Comfort class while it is off", () => {

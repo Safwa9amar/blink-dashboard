@@ -19,7 +19,8 @@
     "no": "Non",
     "types": {
       "bicycle": "Vélo",
-      "motorcycle": "Moto"
+      "motorcycle": "Moto",
+      "car": "Voiture"
     },
     "categories": {
       "standard": "Standard",

@@ -103,7 +103,8 @@
     },
     "vehicles": {
       "bicycle": "Vélo",
-      "motorcycle": "Moto"
+      "motorcycle": "Moto",
+      "car": "Voiture"
     },
     "cancel_by": {
       "customer": "client",
