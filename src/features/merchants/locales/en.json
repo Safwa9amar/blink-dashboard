@@ -26,6 +26,25 @@
     "delete": "Delete",
     "delete_merchant": "Delete Merchant",
     "delete_confirm": "Are you sure you want to delete this merchant? This action cannot be undone.",
-    "deleting": "Deleting..."
+    "deleting": "Deleting...",
+    "delivery": {
+      "title": "Delivery settings",
+      "help": "Controlled by Blink staff only. Merchants cannot change these from the app.",
+      "loading": "Loading stores...",
+      "no_stores": "This merchant has no stores.",
+      "fee": "Delivery fee",
+      "fee_hint": "Da",
+      "min_order": "Minimum order",
+      "min_order_hint": "Da, 0 = none",
+      "time": "Delivery time",
+      "time_hint": "minutes",
+      "fee_note": "The delivery fee is only what customers pay in zones whose store delivery pricing is set to \"merchant\". In \"distance\" mode, Blink's fare formula prices delivery instead.",
+      "save": "Save delivery",
+      "saved": "Saved",
+      "err_fee": "Delivery fee must be a number of 0 or more.",
+      "err_min": "Minimum order must be a number of 0 or more.",
+      "err_time": "Delivery time must look like 15 or 15-25 (max 20 characters).",
+      "not_authorized": "You are not allowed to edit delivery settings."
+    }
   }
 }

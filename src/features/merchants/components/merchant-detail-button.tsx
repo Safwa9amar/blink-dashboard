@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Avatar } from "@/components/ui";
 import { PricingDealsCard } from "@/features/pricing";
 import type { Merchant } from "../types";
+import { StoreDeliverySection } from "./store-delivery-section";
 
 export function MerchantDetailButton({ merchant }: { merchant: Merchant }) {
   const [open, setOpen] = useState(false);
@@ -63,6 +64,8 @@ function MerchantDetailModal({ merchant, onClose }: { merchant: Merchant; onClos
             </div>
           ))}
         </dl>
+
+        <StoreDeliverySection merchantId={merchant.id} />
 
         <PricingDealsCard kind="merchant" partnerId={merchant.id} partnerName={name} />
 

@@ -26,6 +26,25 @@
     "delete": "Supprimer",
     "delete_merchant": "Supprimer le marchand",
     "delete_confirm": "Voulez-vous vraiment supprimer ce marchand ? Cette action est irréversible.",
-    "deleting": "Suppression..."
+    "deleting": "Suppression...",
+    "delivery": {
+      "title": "Paramètres de livraison",
+      "help": "Géré uniquement par l'équipe Blink. Les commerçants ne peuvent pas les modifier depuis l'application.",
+      "loading": "Chargement des magasins...",
+      "no_stores": "Ce commerçant n'a aucun magasin.",
+      "fee": "Frais de livraison",
+      "fee_hint": "Da",
+      "min_order": "Commande minimum",
+      "min_order_hint": "Da, 0 = aucune",
+      "time": "Délai de livraison",
+      "time_hint": "minutes",
+      "fee_note": "Les frais de livraison ne sont ce que paient les clients que dans les zones où la tarification de livraison des magasins est en mode « commerçant ». En mode « distance », c'est la formule tarifaire de Blink qui fixe le prix.",
+      "save": "Enregistrer la livraison",
+      "saved": "Enregistré",
+      "err_fee": "Les frais de livraison doivent être un nombre supérieur ou égal à 0.",
+      "err_min": "La commande minimum doit être un nombre supérieur ou égal à 0.",
+      "err_time": "Le délai doit ressembler à 15 ou 15-25 (20 caractères max).",
+      "not_authorized": "Vous n'êtes pas autorisé à modifier les paramètres de livraison."
+    }
   }
 }
