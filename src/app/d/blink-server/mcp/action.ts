@@ -3,16 +3,20 @@
 import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { STAFF_ROLES } from "@/lib/auth/access";
 import { getCurrentStaffRole } from "@/lib/auth/staff";
+import { blinkApi } from "@/lib/blink-api";
 import { generateToken, hashToken, tokenPrefix } from "./token";
 import {
   MAX_ACTIVE_TOKENS,
+  auditArgsMeta,
   NAME_MAX,
   computeExpiry,
   isExpiryDays,
   isMissingTable,
   type ExpiryDays,
   type McpAuditRow,
+  type McpCatalog,
   type McpListResult,
   type McpTokenRow,
 } from "./shared";
@@ -158,7 +162,7 @@ export async function listMcpAudit(
     const supabase = await createAdminClient();
     let q = supabase
       .from("staff_mcp_audit")
-      .select("id, token_id, user_id, tool, ok, error, row_count, duration_ms, created_at")
+      .select("id, token_id, user_id, tool, args, ok, error, row_count, duration_ms, created_at")
       .order("created_at", { ascending: false })
       .limit(limit);
     if (!me.isSuper) q = q.eq("user_id", me.id);
@@ -173,6 +177,7 @@ export async function listMcpAudit(
       token_id: string | null;
       user_id: string | null;
       tool: string;
+      args: unknown;
       ok: boolean;
       error: string | null;
       row_count: number | null;
@@ -199,10 +204,22 @@ export async function listMcpAudit(
         created_at: r.created_at,
         token_name: r.token_id ? (names.get(r.token_id) ?? null) : null,
         owner_name: r.user_id ? ownerName(owners.get(r.user_id)) : null,
+        ...auditArgsMeta(r.args),
       })),
       error: null,
     };
   } catch {
     return { data: null, error: "unexpected" };
+  }
+}
+
+/** The staff MCP tool catalog from blink-server (every tool, flagged by what the caller's role may use). */
+export async function getMcpCatalog(): Promise<{ data: McpCatalog | null; error: string | null }> {
+  try {
+    const res = await blinkApi<McpCatalog>("/assistant/mcp-tools", { roles: STAFF_ROLES });
+    if (!res.ok) return { data: null, error: res.status === 403 ? "not_authorized" : "catalog_unavailable" };
+    return Array.isArray(res.data?.tools) ? { data: res.data, error: null } : { data: null, error: "catalog_unavailable" };
+  } catch {
+    return { data: null, error: "catalog_unavailable" };
   }
 }
