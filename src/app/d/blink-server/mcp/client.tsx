@@ -1,20 +1,30 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge, Button, Card, DataTable, Modal, fInput, type Column, type Variant } from "@/components/ui";
 import { createMcpToken, listMcpAudit, listMcpTokens, revokeMcpToken } from "./action";
+import ToolsCatalog from "./tools-catalog";
 import {
   EXPIRY_OPTIONS,
   MAX_ACTIVE_TOKENS,
   MCP_ENDPOINT,
   NAME_MAX,
+  callMode,
   deriveStatus,
+  type McpCallMode,
+  type McpCatalog,
   type ExpiryDays,
   type McpAuditRow,
   type McpTokenRow,
   type McpTokenStatus,
 } from "./shared";
+
+const MODE_VARIANT: Record<McpCallMode, Variant> = {
+  read: "default",
+  dry_run: "info",
+  applied: "warning",
+};
 
 const STATUS_VARIANT: Record<McpTokenStatus, Variant> = {
   active: "success",
@@ -67,12 +77,14 @@ export default function McpClient({
   isSuper,
   tokens: initialTokens,
   audit: initialAudit,
+  catalog,
   migrationPending,
   error,
 }: {
   isSuper: boolean;
   tokens: McpTokenRow[];
   audit: McpAuditRow[];
+  catalog: McpCatalog | null;
   migrationPending: boolean;
   error: string | null;
 }) {
@@ -87,6 +99,10 @@ export default function McpClient({
   const [created, setCreated] = useState<string | null>(null);
   const [revoking, setRevoking] = useState<McpTokenRow | null>(null);
   const [pending, startTransition] = useTransition();
+  const writeTools = useMemo(
+    () => new Set((catalog?.tools ?? []).filter((tool) => tool.write).map((tool) => tool.name)),
+    [catalog]
+  );
 
   const errText = (code: string | null) => {
     if (!code) return null;
@@ -219,6 +235,24 @@ export default function McpClient({
       ),
     },
     {
+      key: "mode",
+      label: t("col_mode"),
+      sortable: false,
+      render: (r) => {
+        const mode = callMode(r, writeTools);
+        return (
+          <div className="min-w-0">
+            <Badge variant={MODE_VARIANT[mode]}>{t(`mode_${mode}`)}</Badge>
+            {r.reason && (
+              <div dir="auto" title={r.reason} className="mt-1 max-w-[260px] truncate text-start text-[11.5px] text-subtext">
+                {r.reason}
+              </div>
+            )}
+          </div>
+        );
+      },
+    },
+    {
       key: "token_name",
       label: isSuper ? t("col_user_token") : t("col_token"),
       render: (r) => [r.owner_name, r.token_name].filter(Boolean).join(" · ") || "—",
@@ -329,6 +363,8 @@ export default function McpClient({
       <Card title={t("tokens_title")} description={isSuper ? t("tokens_desc_super") : t("tokens_desc")}>
         <DataTable columns={tokenCols} data={tokens} keyField="id" emptyMessage={t("no_tokens")} pageSize={10} />
       </Card>
+
+      <ToolsCatalog catalog={catalog} />
 
       <Card title={t("activity_title")} description={isSuper ? t("activity_desc_super") : t("activity_desc")}>
         <DataTable columns={auditCols} data={audit} keyField="id" emptyMessage={t("no_activity")} pageSize={10} />
