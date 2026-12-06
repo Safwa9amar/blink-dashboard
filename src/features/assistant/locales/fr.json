@@ -65,7 +65,7 @@
     "unavailable_body": "Impossible de joindre le service de l'assistant. Réessayez dans un instant.",
     "settings": {
       "title": "Assistant IA du personnel",
-      "description": "L'assistant flottant pour l'équipe du tableau de bord. Lecture seule, limité au rôle de chaque personne.",
+      "description": "L'assistant flottant pour l'équipe du tableau de bord, limité au rôle de chaque personne. Il consulte les données et propose des modifications ; une modification ne s'applique que si la personne la confirme dans la discussion.",
       "enabled": "Activé",
       "enabled_hint": "Masque la bulle de discussion pour tout le monde si désactivé",
       "provider": "Fournisseur",
@@ -75,6 +75,30 @@
       "save": "Enregistrer",
       "saved": "Enregistré.",
       "migration_pending": "Migration en attente"
+    },
+    "propose_note": "Je peux consulter les données et préparer des modifications. Rien ne change tant que vous n'avez pas confirmé.",
+    "action": {
+      "proposed": "Modification proposée",
+      "destructive": "Destructif",
+      "reason": "Motif :",
+      "now": "Actuellement",
+      "will_change": "Va changer",
+      "side_effects": "Aussi",
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "nothing_yet": "Rien n'a encore changé.",
+      "applying": "Application…",
+      "applied": "Appliqué",
+      "failed": "Non appliqué :",
+      "cancelled": "Annulé. Rien n'a été modifié.",
+      "confirm_all": "Tout confirmer ({count})",
+      "errors": {
+        "writes_disabled": "Les modifications par l'assistant sont désactivées pour le moment.",
+        "forbidden": "Votre rôle ne permet pas cette modification.",
+        "rate_limited": "Trop de modifications en une minute. Patientez puis réessayez.",
+        "not_found": "Cette proposition n'existe plus.",
+        "generic": "Impossible d'effectuer l'action. Réessayez."
+      }
     }
   }
 }

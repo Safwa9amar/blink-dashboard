@@ -1,4 +1,4 @@
-import type { AssistantErrorCode, StreamEvent } from "./types";
+import type { AssistantAction, AssistantActionStatus, AssistantErrorCode, StreamEvent } from "./types";
 
 export interface RawSseEvent {
   event: string;
@@ -52,6 +52,25 @@ export function createSseParser(onEvent: (e: RawSseEvent) => void) {
 }
 
 const CODES: readonly string[] = ["disabled", "rate_limited", "provider_error", "timeout", "not_found"];
+const ACTION_STATUSES: readonly string[] = ["pending", "applying", "applied", "failed", "cancelled"];
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+
+/** Validates an action object from the server (SSE event or REST body); null when malformed. */
+export function toAssistantAction(o: unknown): AssistantAction | null {
+  if (!isRecord(o)) return null;
+  if (typeof o.id !== "string" || typeof o.tool !== "string" || !ACTION_STATUSES.includes(o.status as string)) return null;
+  return {
+    id: o.id,
+    tool: o.tool,
+    title: typeof o.title === "string" ? o.title : o.tool,
+    status: o.status as AssistantActionStatus,
+    reason: typeof o.reason === "string" ? o.reason : "",
+    destructive: o.destructive === true,
+    preview: isRecord(o.preview) ? o.preview : {},
+    result: isRecord(o.result) ? o.result : null,
+    error: typeof o.error === "string" ? o.error : null,
+  };
+}
 
 /** Maps a raw SSE event to a typed stream event; unknown / malformed events → null. */
 export function toStreamEvent(raw: RawSseEvent): StreamEvent | null {
@@ -74,6 +93,10 @@ export function toStreamEvent(raw: RawSseEvent): StreamEvent | null {
         message: typeof o.message === "string" ? o.message : "",
         code: (CODES.includes(o.code as string) ? o.code : "provider_error") as AssistantErrorCode,
       };
+    case "action": {
+      const action = toAssistantAction(o);
+      return action ? { type: "action", action } : null;
+    }
     case "tool": {
       const status = o.status;
       if (typeof o.id !== "string" || typeof o.name !== "string") return null;

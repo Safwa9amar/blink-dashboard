@@ -65,7 +65,7 @@
     "unavailable_body": "We couldn't reach the assistant service. Try again in a moment.",
     "settings": {
       "title": "Staff AI assistant",
-      "description": "The floating assistant for dashboard staff. Read-only, limited to each person's role.",
+      "description": "The floating assistant for dashboard staff, limited to each person's role. It can look things up and propose changes; a change applies only when the staff member confirms it in the chat.",
       "enabled": "Enabled",
       "enabled_hint": "Hides the chat head for everyone when off",
       "provider": "Provider",
@@ -75,6 +75,30 @@
       "save": "Save",
       "saved": "Saved.",
       "migration_pending": "Migration pending"
+    },
+    "propose_note": "I can look things up and prepare changes. Nothing changes until you press Confirm.",
+    "action": {
+      "proposed": "Proposed change",
+      "destructive": "Destructive",
+      "reason": "Reason:",
+      "now": "Now",
+      "will_change": "Will change",
+      "side_effects": "Also",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "nothing_yet": "Nothing has changed yet.",
+      "applying": "Applying…",
+      "applied": "Applied",
+      "failed": "Not applied:",
+      "cancelled": "Cancelled. Nothing was changed.",
+      "confirm_all": "Confirm all ({count})",
+      "errors": {
+        "writes_disabled": "Changes from the assistant are turned off right now.",
+        "forbidden": "Your role can't make this change.",
+        "rate_limited": "Too many changes in a minute. Wait and try again.",
+        "not_found": "This proposal no longer exists.",
+        "generic": "Couldn't do that. Try again."
+      }
     }
   }
 }

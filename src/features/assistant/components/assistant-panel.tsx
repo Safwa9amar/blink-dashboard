@@ -130,7 +130,7 @@ export function AssistantPanel({
         ) : (
           <div className="space-y-3 p-4">
             {messages.map((m) => (
-              <MessageBubble key={m.id} message={m} />
+              <MessageBubble key={m.id} message={m} onDecide={chat.decideAction} />
             ))}
           </div>
         )}

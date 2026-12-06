@@ -21,6 +21,8 @@ export function AssistantEmptyState({
   const t = useTranslations("assistant");
   const [showTools, setShowTools] = useState(false);
   const first = staffName.trim().split(/\s+/)[0];
+  const readTools = tools.filter((tool) => !tool.write);
+  const canPropose = readTools.length < tools.length;
 
   return (
     <div className="flex flex-col items-center px-1 pt-6 text-center">
@@ -28,7 +30,7 @@ export function AssistantEmptyState({
         <DashIcon name="sparkles" className="h-6 w-6" />
       </span>
       <h3 className="text-base font-semibold text-text">{first ? t("greeting", { name: first }) : t("greeting_anon")}</h3>
-      <p className="mt-1 text-xs text-subtext">{t("readonly_note")}</p>
+      <p className="mt-1 text-xs text-subtext">{canPropose ? t("propose_note") : t("readonly_note")}</p>
 
       <div className="mt-5 grid w-full gap-2">
         {startersFor(staffRole).map((key) => {
@@ -46,7 +48,7 @@ export function AssistantEmptyState({
         })}
       </div>
 
-      {tools.length > 0 && (
+      {readTools.length > 0 && (
         <div className="mt-5 w-full text-start">
           <button
             type="button"
@@ -55,11 +57,11 @@ export function AssistantEmptyState({
             className="inline-flex items-center gap-1 text-xs font-semibold text-subtext hover:text-text cursor-pointer"
           >
             <DashIcon name="chevron-down" className={`h-3.5 w-3.5 transition-transform ${showTools ? "" : "-rotate-90 rtl:rotate-90"}`} />
-            {t("data_access", { count: tools.length })}
+            {t("data_access", { count: readTools.length })}
           </button>
           {showTools && (
             <ul className="mt-2 flex flex-wrap gap-1.5">
-              {tools.map((tool) => (
+              {readTools.map((tool) => (
                 <li key={tool.name} className="rounded-full border border-border bg-muted px-2.5 py-1 text-[11px] text-subtext">
                   {tool.title}
                 </li>
