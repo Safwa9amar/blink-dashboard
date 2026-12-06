@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   createAssistantThread,
+  decideAssistantAction,
   deleteAssistantThread,
   getAssistantBases,
   getAssistantConfig,
@@ -14,6 +15,7 @@ import { createClient } from "@/lib/supabase/client";
 import { AssistantStreamError, streamAssistantChat } from "./stream";
 import { useAssistantStore } from "./store";
 import type {
+  AssistantAction,
   AssistantConfig,
   AssistantErrorCode,
   AssistantThread,
@@ -50,11 +52,20 @@ function fromPersisted(m: PersistedMessage): ChatMessage {
       status: t.ok ? "done" : "error",
       rowCount: t.row_count,
     })),
+    actions: m.actions ?? [],
   };
+}
+
+/** Insert or replace an action (by tool call id) on a message. */
+export function upsertAction(msg: ChatMessage, action: AssistantAction): ChatMessage {
+  const i = msg.actions.findIndex((a) => a.id === action.id);
+  const actions = i === -1 ? [...msg.actions, action] : msg.actions.map((a, j) => (j === i ? action : a));
+  return { ...msg, actions };
 }
 
 function applyEvent(msg: ChatMessage, ev: StreamEvent): ChatMessage {
   if (ev.type === "delta") return { ...msg, content: msg.content + ev.text };
+  if (ev.type === "action") return upsertAction(msg, ev.action);
   if (ev.type === "tool") {
     const status: ToolRun["status"] = ev.status === "start" ? "running" : ev.status;
     const run: ToolRun = { id: ev.id, name: ev.name, title: ev.title, status, rowCount: ev.rowCount };
@@ -79,6 +90,7 @@ export function useAssistantChat(locale: string) {
   const [threadsError, setThreadsError] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
+  const messagesRef = useRef<ChatMessage[]>([]);
   const basesRef = useRef<string[] | null>(null);
   const loadedFor = useRef<string | null>(null);
   const openRef = useRef(open);
@@ -86,7 +98,8 @@ export function useAssistantChat(locale: string) {
   useEffect(() => {
     openRef.current = open;
     streamingRef.current = streaming;
-  }, [open, streaming]);
+    messagesRef.current = messages;
+  }, [open, streaming, messages]);
 
   const loadConfig = useCallback(async () => {
     setConfigState({ state: "loading" });
@@ -142,14 +155,14 @@ export function useAssistantChat(locale: string) {
       const text = raw.trim().slice(0, MAX_MESSAGE_LENGTH);
       if (!text || streaming) return;
       setError(null);
-      const userMsg: ChatMessage = { id: localId("u"), role: "user", content: text, tools: [] };
+      const userMsg: ChatMessage = { id: localId("u"), role: "user", content: text, tools: [], actions: [] };
       const asstId = localId("a");
-      setMessages((m) => [...m, userMsg, { id: asstId, role: "assistant", content: "", tools: [], streaming: true }]);
+      setMessages((m) => [...m, userMsg, { id: asstId, role: "assistant", content: "", tools: [], actions: [], streaming: true }]);
       setStreaming(true);
 
       const fail = (code: AssistantErrorCode) => {
         setError({ code, text });
-        setMessages((m) => m.flatMap((x) => (x.id === asstId && !x.content && x.tools.length === 0 ? [] : [x.id === asstId ? { ...x, streaming: false } : x])));
+        setMessages((m) => m.flatMap((x) => (x.id === asstId && !x.content && x.tools.length === 0 && x.actions.length === 0 ? [] : [x.id === asstId ? { ...x, streaming: false } : x])));
       };
 
       const ctrl = new AbortController();
@@ -201,7 +214,7 @@ export function useAssistantChat(locale: string) {
       } catch (e) {
         if (ctrl.signal.aborted) {
           // Stopped by the user: keep whatever streamed so far.
-          setMessages((m) => m.flatMap((x) => (x.id === asstId ? (x.content || x.tools.length ? [{ ...x, streaming: false }] : []) : [x])));
+          setMessages((m) => m.flatMap((x) => (x.id === asstId ? (x.content || x.tools.length || x.actions.length ? [{ ...x, streaming: false }] : []) : [x])));
         } else {
           fail(e instanceof AssistantStreamError ? e.code : "provider_error");
         }
@@ -212,6 +225,26 @@ export function useAssistantChat(locale: string) {
       }
     },
     [streaming, locale, setThreadId, refreshThreads]
+  );
+
+  /** Confirm or cancel a proposed change. Returns an error code, or null when the card was updated. */
+  const decideAction = useCallback(
+    async (actionId: string, decision: "confirm" | "cancel"): Promise<string | null> => {
+      const id = useAssistantStore.getState().threadId;
+      if (!id) return "not_found";
+      const setAction = (action: AssistantAction) =>
+        setMessages((m) => m.map((x) => (x.actions.some((a) => a.id === action.id) ? upsertAction(x, action) : x)));
+      const pendingCard = messagesRef.current.flatMap((x) => x.actions).find((a) => a.id === actionId);
+      if (decision === "confirm" && pendingCard) setAction({ ...pendingCard, status: "applying" });
+      const r = await decideAssistantAction(id, actionId, decision).catch(() => null);
+      if (r && r.error === null) {
+        setAction(r.data);
+        return null;
+      }
+      if (pendingCard) setAction(pendingCard); // back to pending so they can retry
+      return r?.error ?? "unexpected";
+    },
+    []
   );
 
   const retry = useCallback(() => {
@@ -279,6 +312,7 @@ export function useAssistantChat(locale: string) {
     send,
     stop,
     retry,
+    decideAction,
     newChat,
     openThread,
     renameThread,

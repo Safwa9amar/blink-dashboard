@@ -6,8 +6,9 @@ import { DashIcon } from "@/components/ui";
 import type { ChatMessage } from "../types";
 import { AssistantMarkdown } from "./assistant-markdown";
 import { ToolActivity } from "./tool-activity";
+import { ActionList, type DecideFn } from "./action-card";
 
-export function MessageBubble({ message }: { message: ChatMessage }) {
+export function MessageBubble({ message, onDecide }: { message: ChatMessage; onDecide: DecideFn }) {
   const t = useTranslations("assistant");
   const [copied, setCopied] = useState(false);
 
@@ -44,7 +45,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
             {message.streaming && <span aria-hidden className="ms-0.5 inline-block h-3.5 w-[3px] translate-y-0.5 animate-pulse bg-primary" />}
           </div>
         ) : (
-          message.streaming && message.tools.every((x) => x.status !== "running") && (
+          message.streaming && message.actions.length === 0 && message.tools.every((x) => x.status !== "running") && (
             <span className="inline-flex gap-1" aria-label={t("thinking")}>
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-subtext" />
               <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-subtext [animation-delay:120ms]" />
@@ -52,6 +53,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
             </span>
           )
         )}
+        <ActionList actions={message.actions} onDecide={onDecide} />
         {!message.streaming && message.content && (
           <div className="mt-1.5 flex justify-end opacity-60 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
             <button

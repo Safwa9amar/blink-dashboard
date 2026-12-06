@@ -7,10 +7,12 @@ import { blinkApi } from "@/lib/blink-api";
 import { BLINK_API_BASES } from "@/lib/blink-api-base";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { toAssistantAction } from "@/features/assistant/sse";
 import {
   ASSISTANT_SETTINGS_DEFAULTS,
   sanitizeAssistantSettings,
   settingsFromRow,
+  type AssistantAction,
   type AssistantConfig,
   type AssistantProvider,
   type AssistantSettings,
@@ -73,6 +75,29 @@ export async function deleteAssistantThread(id: string): Promise<ActionResult<tr
 export async function getAssistantMessages(id: string): Promise<ActionResult<PersistedMessage[]>> {
   const r = await call<{ messages: PersistedMessage[] }>(`/assistant/threads/${encodeURIComponent(id)}/messages`);
   return r.error === null ? { data: r.data.messages ?? [], error: null } : r;
+}
+
+/**
+ * Confirm or cancel a change the assistant proposed. blink-server re-checks the
+ * thread owner, role, kill switch and that the data still matches the preview.
+ * On 409 (already decided) the current state comes back as `data` too.
+ */
+export async function decideAssistantAction(
+  threadId: string,
+  callId: string,
+  decision: "confirm" | "cancel"
+): Promise<ActionResult<AssistantAction> & { code?: string }> {
+  if (decision !== "confirm" && decision !== "cancel") return { data: null, error: "Invalid decision" };
+  const res = await blinkApi<{ action: unknown }>(
+    `/assistant/threads/${encodeURIComponent(threadId)}/actions/${encodeURIComponent(callId)}`,
+    { method: "POST", body: { decision }, roles: ROLES }
+  );
+  const raw = res.ok ? res.data?.action : (res.body as { action?: unknown } | undefined)?.action;
+  const action = toAssistantAction(raw);
+  if (res.ok && action) return { data: action, error: null };
+  if (!res.ok && res.status === 409 && action) return { data: action, error: null, code: "already_decided" };
+  const code = res.ok ? "unexpected" : (res.code ?? res.error);
+  return { data: null, error: code, status: res.ok ? 500 : res.status, code };
 }
 
 // ── Settings (super_admin) ───────────────────────────────────────────────────
