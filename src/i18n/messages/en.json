@@ -6,7 +6,10 @@
       "how_it_works": "How it works",
       "drive_earn": "Drive & earn",
       "for_business": "For business",
-      "get_the_app": "Get the app"
+      "get_the_app": "Get the app",
+      "menu": "Menu",
+      "theme": "Switch theme",
+      "language": "Language"
     },
     "hero": {
       "badge": "NEW",
@@ -19,7 +22,8 @@
       "see_how": "See how it works",
       "stat_trips": "Trips completed",
       "stat_drivers": "Active drivers",
-      "stat_cities": "And growing weekly"
+      "stat_cities": "And growing weekly",
+      "stat_cities_num": "12 cities"
     },
     "strip": {
       "now_serving": "Now serving",

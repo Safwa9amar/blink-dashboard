@@ -6,7 +6,10 @@
       "how_it_works": "كيف يعمل",
       "drive_earn": "قُد واكسب",
       "for_business": "للأعمال",
-      "get_the_app": "حمّل التطبيق"
+      "get_the_app": "حمّل التطبيق",
+      "menu": "القائمة",
+      "theme": "تغيير المظهر",
+      "language": "اللغة"
     },
     "hero": {
       "badge": "جديد",
@@ -19,7 +22,8 @@
       "see_how": "شاهد كيف يعمل",
       "stat_trips": "رحلة مكتملة",
       "stat_drivers": "سائق نشط",
-      "stat_cities": "وتتزايد أسبوعياً"
+      "stat_cities": "وتتزايد أسبوعياً",
+      "stat_cities_num": "12 مدينة"
     },
     "strip": {
       "now_serving": "متاح الآن في",

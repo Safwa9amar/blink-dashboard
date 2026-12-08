@@ -6,7 +6,10 @@
       "how_it_works": "Comment ça marche",
       "drive_earn": "Conduire & gagner",
       "for_business": "Pour les entreprises",
-      "get_the_app": "Obtenir l'appli"
+      "get_the_app": "Obtenir l'appli",
+      "menu": "Menu",
+      "theme": "Changer de thème",
+      "language": "Langue"
     },
     "hero": {
       "badge": "NOUVEAU",
@@ -19,7 +22,8 @@
       "see_how": "Voir comment ça marche",
       "stat_trips": "Trajets effectués",
       "stat_drivers": "Chauffeurs actifs",
-      "stat_cities": "Et ça grandit chaque semaine"
+      "stat_cities": "Et ça grandit chaque semaine",
+      "stat_cities_num": "12 villes"
     },
     "strip": {
       "now_serving": "Disponible à",
