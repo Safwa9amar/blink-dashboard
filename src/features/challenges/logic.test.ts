@@ -155,3 +155,13 @@ describe("coerce", () => {
     expect(coerceBenefitForm(null).redeem_steps).toEqual([""]);
   });
 });
+
+describe("merchant audience", () => {
+  it("has its own tabs, categories and target field", async () => {
+    const m = await import("./logic");
+    expect(m.tabFor("merchant-challenges")).toMatchObject({ audience: "merchant", kind: "challenges" });
+    expect(m.tabFor("merchant-benefits")).toMatchObject({ audience: "merchant", kind: "benefits" });
+    expect(m.BENEFIT_CATEGORIES.merchant).toEqual(["supplies", "services", "other"]);
+    expect(m.toChallengeRow({ id: "1", target_orders: 12 }).target).toBe(12);
+  });
+});

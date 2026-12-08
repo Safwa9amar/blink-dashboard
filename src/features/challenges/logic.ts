@@ -1,7 +1,7 @@
 // Pure logic for challenges & benefits: tabs, status, Africa/Algiers time, form mapping and
 // validation. No React, no I/O, so it is unit tested (logic.test.ts).
 
-export type Audience = "rider" | "agent";
+export type Audience = "rider" | "agent" | "merchant";
 export type PerkKind = "challenges" | "benefits";
 
 export const TABS = [
@@ -9,6 +9,8 @@ export const TABS = [
   { slug: "rider-benefits", audience: "rider", kind: "benefits" },
   { slug: "agent-challenges", audience: "agent", kind: "challenges" },
   { slug: "agent-benefits", audience: "agent", kind: "benefits" },
+  { slug: "merchant-challenges", audience: "merchant", kind: "challenges" },
+  { slug: "merchant-benefits", audience: "merchant", kind: "benefits" },
 ] as const satisfies readonly { slug: string; audience: Audience; kind: PerkKind }[];
 
 export type TabSlug = (typeof TABS)[number]["slug"];
@@ -21,7 +23,18 @@ export function tabFor(slug: string): Tab | null {
 export const BENEFIT_CATEGORIES: Record<Audience, readonly string[]> = {
   rider: ["fuel", "maintenance", "other"],
   agent: ["supplies", "telecom", "other"],
+  merchant: ["supplies", "services", "other"],
 };
+
+/** Server field holding a challenge's target, per audience. */
+export const TARGET_KEY = {
+  rider: "target_trips",
+  agent: "target_operations",
+  merchant: "target_orders",
+} as const satisfies Record<Audience, string>;
+
+/** What a challenge counts, per audience (labels `form.target_<unit>`, `preview.goal_<unit>`). */
+export const TARGET_UNIT = { rider: "trips", agent: "operations", merchant: "orders" } as const satisfies Record<Audience, string>;
 
 export const MAX_REWARD = 50_000;
 
@@ -70,7 +83,7 @@ export interface ChallengeRow {
   image_url: string | null;
   rules: string;
   reward_amount: number;
-  /** target_trips (rider) or target_operations (agent). */
+  /** target_trips (rider), target_operations (agent) or target_orders (merchant). */
   target: number;
   operation_type: "deposit" | "withdrawal" | null;
   hour_from: number | null;
@@ -119,7 +132,7 @@ export function toChallengeRow(r: Record<string, unknown>): ChallengeRow {
     image_url: strOrNull(r.image_url),
     rules: String(r.rules ?? ""),
     reward_amount: num(r.reward_amount),
-    target: num(r.target_trips ?? r.target_operations),
+    target: num(r.target_trips ?? r.target_operations ?? r.target_orders),
     operation_type: op === "deposit" || op === "withdrawal" ? op : null,
     hour_from: numOrNull(r.hour_from),
     hour_to: numOrNull(r.hour_to),
@@ -290,7 +303,7 @@ export function validateChallengeForm(
     e.ends_at = "ends_only_later";
   }
 
-  if (opts.audience === "rider" && v.operation_type) e.operation_type = "operation_rider";
+  if (opts.audience !== "agent" && v.operation_type) e.operation_type = "operation_rider";
   return e;
 }
 
@@ -326,7 +339,7 @@ export function challengeToBody(
   if (audience === "agent") body.operation_type = v.operation_type || null;
   if (joined === 0) {
     body.reward_amount = parseNum(v.reward_amount);
-    body[audience === "agent" ? "target_operations" : "target_trips"] = parseNum(v.target);
+    body[TARGET_KEY[audience]] = parseNum(v.target);
     body.starts_at = fromAlgiersInput(v.starts_at);
     body.hour_from = v.hour_from.trim() === "" ? null : parseNum(v.hour_from);
     body.hour_to = v.hour_to.trim() === "" ? null : parseNum(v.hour_to);

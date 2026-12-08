@@ -68,6 +68,7 @@ export const MODULES: readonly NavModule[] = [
       { key: "agents", href: "/agents", icon: "users", section: "agents" },
       { key: "agent_verification", href: "/agents/verification", icon: "shield", attention: ["agentsPending"], section: "agents" },
       { key: "challenges", href: "/challenges", icon: "gift", section: "motivation" },
+      { key: "tutorials", href: "/tutorials", icon: "doc", section: "motivation" },
     ],
   },
   {

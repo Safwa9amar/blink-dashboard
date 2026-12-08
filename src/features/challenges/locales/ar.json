@@ -1,16 +1,19 @@
 {
   "challenges": {
     "title": "التحديات والمزايا",
-    "description": "حفّز السائقين والوكلاء دون كتابة SQL",
+    "description": "حفّز السائقين والوكلاء والتجار دون كتابة SQL",
     "tabs": {
       "rider-challenges": "تحديات السائقين",
       "rider-benefits": "مزايا السائقين",
       "agent-challenges": "تحديات الوكلاء",
-      "agent-benefits": "مزايا الوكلاء"
+      "agent-benefits": "مزايا الوكلاء",
+      "merchant-challenges": "تحديات التجار",
+      "merchant-benefits": "مزايا التجار"
     },
     "audience": {
       "rider": "السائقون",
-      "agent": "الوكلاء"
+      "agent": "الوكلاء",
+      "merchant": "التجار"
     },
     "list_hint_challenges": "أهداف بمكافأة نقدية يمكن لـ{audience} الانضمام إليها في التطبيق.",
     "list_hint_benefits": "عروض الشركاء المعروضة لـ{audience} في التطبيق.",
@@ -45,6 +48,11 @@
         "supplies": "مستلزمات",
         "telecom": "اتصالات",
         "other": "أخرى"
+      },
+      "merchant": {
+        "supplies": "مستلزمات",
+        "services": "خدمات",
+        "other": "أخرى"
       }
     },
     "valid_until_on": "صالح حتى {date}",
@@ -69,6 +77,7 @@
       "reward": "المكافأة (دج)",
       "target_trips": "عدد الرحلات المطلوبة",
       "target_operations": "عدد العمليات المطلوبة",
+      "target_orders": "عدد الطلبات المطلوب توصيلها",
       "operation_type": "العمليات المحتسبة",
       "op_both": "الإيداع والسحب",
       "op_deposit": "الإيداع فقط",
@@ -104,6 +113,7 @@
     "preview": {
       "rider_app": "معاينة تطبيق السائق",
       "agent_app": "معاينة تطبيق الوكيل",
+      "merchant_app": "معاينة تطبيق التاجر",
       "title_ph": "عنوان التحدي",
       "rules_ph": "تظهر القواعد هنا.",
       "partner_ph": "الشريك",
@@ -112,6 +122,7 @@
       "until": "حتى {date}",
       "goal_trips": "{n} رحلة",
       "goal_operations": "{n} عملية",
+      "goal_orders": "{n} طلب",
       "op_deposit": "(إيداع)",
       "op_withdrawal": "(سحب)",
       "hours": "من {from} إلى {to} ساعة",

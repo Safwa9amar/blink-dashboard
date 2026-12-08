@@ -1,16 +1,19 @@
 {
   "challenges": {
     "title": "Défis et avantages",
-    "description": "Motivez livreurs et agents sans écrire de SQL",
+    "description": "Motivez livreurs, agents et commerçants sans écrire de SQL",
     "tabs": {
       "rider-challenges": "Défis livreurs",
       "rider-benefits": "Avantages livreurs",
       "agent-challenges": "Défis agents",
-      "agent-benefits": "Avantages agents"
+      "agent-benefits": "Avantages agents",
+      "merchant-challenges": "Défis commerçants",
+      "merchant-benefits": "Avantages commerçants"
     },
     "audience": {
       "rider": "les livreurs",
-      "agent": "les agents"
+      "agent": "les agents",
+      "merchant": "les commerçants"
     },
     "list_hint_challenges": "Objectifs avec récompense en espèces auxquels {audience} peuvent participer dans l'app.",
     "list_hint_benefits": "Offres partenaires affichées à {audience} dans l'app.",
@@ -45,6 +48,11 @@
         "supplies": "Fournitures",
         "telecom": "Télécom",
         "other": "Autre"
+      },
+      "merchant": {
+        "supplies": "Fournitures",
+        "services": "Services",
+        "other": "Autre"
       }
     },
     "valid_until_on": "Valable jusqu'au {date}",
@@ -69,6 +77,7 @@
       "reward": "Récompense (Da)",
       "target_trips": "Courses à effectuer",
       "target_operations": "Opérations à effectuer",
+      "target_orders": "Commandes à livrer",
       "operation_type": "Opérations comptées",
       "op_both": "Dépôts et retraits",
       "op_deposit": "Dépôts uniquement",
@@ -104,6 +113,7 @@
     "preview": {
       "rider_app": "Aperçu app livreur",
       "agent_app": "Aperçu app agent",
+      "merchant_app": "Aperçu app commerçant",
       "title_ph": "Titre du défi",
       "rules_ph": "Les règles s'affichent ici.",
       "partner_ph": "Partenaire",
@@ -112,6 +122,7 @@
       "until": "Jusqu'au {date}",
       "goal_trips": "{n} courses",
       "goal_operations": "{n} opérations",
+      "goal_orders": "{n} commandes",
       "op_deposit": "(dépôts)",
       "op_withdrawal": "(retraits)",
       "hours": "de {from}h à {to}h",

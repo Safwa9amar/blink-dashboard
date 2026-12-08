@@ -1,16 +1,19 @@
 {
   "challenges": {
     "title": "Challenges & benefits",
-    "description": "Motivate riders and agents without writing SQL",
+    "description": "Motivate riders, agents and merchants without writing SQL",
     "tabs": {
       "rider-challenges": "Rider challenges",
       "rider-benefits": "Rider benefits",
       "agent-challenges": "Agent challenges",
-      "agent-benefits": "Agent benefits"
+      "agent-benefits": "Agent benefits",
+      "merchant-challenges": "Merchant challenges",
+      "merchant-benefits": "Merchant benefits"
     },
     "audience": {
       "rider": "riders",
-      "agent": "agents"
+      "agent": "agents",
+      "merchant": "merchants"
     },
     "list_hint_challenges": "Goals with a cash reward that {audience} can join in the app.",
     "list_hint_benefits": "Partner offers shown to {audience} in the app.",
@@ -45,6 +48,11 @@
         "supplies": "Supplies",
         "telecom": "Telecom",
         "other": "Other"
+      },
+      "merchant": {
+        "supplies": "Supplies",
+        "services": "Services",
+        "other": "Other"
       }
     },
     "valid_until_on": "Valid until {date}",
@@ -69,6 +77,7 @@
       "reward": "Reward (Da)",
       "target_trips": "Trips to complete",
       "target_operations": "Operations to complete",
+      "target_orders": "Orders to complete",
       "operation_type": "Operations that count",
       "op_both": "Deposits and withdrawals",
       "op_deposit": "Deposits only",
@@ -104,6 +113,7 @@
     "preview": {
       "rider_app": "Rider app preview",
       "agent_app": "Agent app preview",
+      "merchant_app": "Merchant app preview",
       "title_ph": "Challenge title",
       "rules_ph": "The rules appear here.",
       "partner_ph": "Partner",
@@ -112,6 +122,7 @@
       "until": "Until {date}",
       "goal_trips": "{n} trips",
       "goal_operations": "{n} operations",
+      "goal_orders": "{n} orders",
       "op_deposit": "(deposits)",
       "op_withdrawal": "(withdrawals)",
       "hours": "{from}h to {to}h",

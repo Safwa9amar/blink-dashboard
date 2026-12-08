@@ -1,0 +1,57 @@
+{
+  "tutorials": {
+    "title": "Vidéos tutoriels",
+    "description": "Les vidéos d'accueil que chaque rôle voit dans l'app",
+    "hint": "L'app montre ces vidéos aux nouveaux utilisateurs de chaque rôle. Un rôle sans vidéo active passe son tutoriel.",
+    "new": "Ajouter une vidéo",
+    "edit": "Modifier",
+    "edit_title": "Modifier la vidéo",
+    "delete": "Supprimer",
+    "delete_title": "Supprimer la vidéo",
+    "delete_confirm": "Supprimer « {name} » ? Cette action est irréversible.",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "hide": "Masquer",
+    "show": "Afficher",
+    "active": "Affichée",
+    "hidden": "Masquée",
+    "empty": "Aucune vidéo pour l'instant",
+    "empty_hint": "Ajoutez une vidéo pour donner un tutoriel à ce rôle.",
+    "pending": "Cette fonction n'est pas encore disponible : la mise à jour du serveur n'est pas déployée ou sa migration n'est pas appliquée.",
+    "load_error": "Impossible de charger les vidéos. Réessayez dans un instant.",
+    "roles": {
+      "customer": "Clients",
+      "merchant": "Commerçants",
+      "rider": "Livreurs",
+      "agent": "Agents"
+    },
+    "form": {
+      "role": "Rôle",
+      "order": "Ordre",
+      "youtube": "Lien YouTube",
+      "youtube_hint": "Un lien ou l'identifiant de 11 caractères",
+      "title_en": "Titre (anglais)",
+      "title_fr": "Titre (français)",
+      "title_ar": "Titre (arabe)",
+      "duration": "Durée",
+      "duration_hint": "m:ss, facultatif",
+      "description_en": "Description (anglais)",
+      "description_fr": "Description (français)",
+      "description_ar": "Description (arabe)"
+    },
+    "errors": {
+      "title_required": "Saisissez un titre en anglais.",
+      "youtube_invalid": "Saisissez un lien YouTube ou un identifiant valide.",
+      "duration_invalid": "Utilisez m:ss, par exemple 2:30.",
+      "order_invalid": "Saisissez un entier supérieur ou égal à 0.",
+      "role_invalid": "Choisissez un rôle.",
+      "pending": "Pas encore disponible : la mise à jour du serveur n'est pas déployée.",
+      "not_found": "Cette vidéo n'existe plus.",
+      "forbidden": "Vous n'avez pas l'accès nécessaire.",
+      "invalid": "Le serveur a refusé ces valeurs. Vérifiez le formulaire.",
+      "network": "Serveur injoignable. Réessayez.",
+      "generic": "Une erreur est survenue. Réessayez.",
+      "validation": "Vérifiez les champs signalés."
+    }
+  }
+}

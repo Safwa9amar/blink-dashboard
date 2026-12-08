@@ -52,9 +52,9 @@ describe("sections", () => {
   it("partners page order", () => {
     const partners = MODULES.find((m) => m.key === "partners")!;
     expect(partners.pages.map((p) => p.href)).toEqual([
-      "/merchants", "/merchants/verification", "/pos", "/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges",
+      "/merchants", "/merchants/verification", "/pos", "/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges", "/tutorials",
     ]);
-    expect(partners.pages.map((p) => p.section)).toEqual(["merchants", "merchants", "merchants", "riders", "riders", "agents", "agents", "motivation"]);
+    expect(partners.pages.map((p) => p.section)).toEqual(["merchants", "merchants", "merchants", "riders", "riders", "agents", "agents", "motivation", "motivation"]);
   });
   it("support page order", () => {
     const support = MODULES.find((m) => m.key === "support")!;
@@ -109,7 +109,7 @@ describe("visibleModules", () => {
   it("partner pages follow each role's access", () => {
     const partners = (r: (typeof STAFF_ROLES)[number]) =>
       visibleModules(r).find((m) => m.key === "partners")?.pages.map((p) => p.href) ?? [];
-    expect(partners("ops_admin")).toEqual(["/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges"]);
+    expect(partners("ops_admin")).toEqual(["/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges", "/tutorials"]);
     expect(partners("hr_admin")).toEqual(["/merchants", "/merchants/verification", "/riders", "/riders/verification", "/agents", "/agents/verification"]);
     expect(partners("commerce_admin")).toEqual(["/merchants", "/merchants/verification", "/pos"]);
     expect(partners("finance_admin")).toEqual([]);
