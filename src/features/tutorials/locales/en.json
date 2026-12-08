@@ -51,7 +51,12 @@
       "invalid": "The server refused these values. Check the form.",
       "network": "Could not reach the server. Try again.",
       "generic": "Something went wrong. Try again.",
-      "validation": "Check the highlighted fields."
+      "validation": "Check the highlighted fields.",
+      "title_too_long": "Titles can be at most 120 characters.",
+      "description_too_long": "Descriptions can be at most 400 characters.",
+      "youtube_placeholder": "This is a sample video id, not a real tutorial. Enter your own YouTube link.",
+      "duration_range": "The duration must be between 1 second and 10 hours (10:00:00 = 36000 seconds).",
+      "order_too_large": "The order can be at most 100000."
     }
   }
 }

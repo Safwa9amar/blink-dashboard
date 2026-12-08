@@ -51,7 +51,12 @@
       "invalid": "Le serveur a refusé ces valeurs. Vérifiez le formulaire.",
       "network": "Serveur injoignable. Réessayez.",
       "generic": "Une erreur est survenue. Réessayez.",
-      "validation": "Vérifiez les champs signalés."
+      "validation": "Vérifiez les champs signalés.",
+      "title_too_long": "Les titres font 120 caractères au maximum.",
+      "description_too_long": "Les descriptions font 400 caractères au maximum.",
+      "youtube_placeholder": "Cet identifiant est un exemple, pas un vrai tutoriel. Saisissez votre propre lien YouTube.",
+      "duration_range": "La durée doit être comprise entre 1 seconde et 10 heures (36000 secondes).",
+      "order_too_large": "L'ordre ne peut pas dépasser 100000."
     }
   }
 }

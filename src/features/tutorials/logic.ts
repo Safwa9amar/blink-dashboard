@@ -41,6 +41,16 @@ export function pickVideos(data: unknown): Record<string, unknown>[] {
 
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
+// Bounds mirrored from the server's validator (blink-server src/validators/app-preferences.ts
+// and src/lib/tutorial-videos.ts): keep them in step.
+export const TITLE_MAX = 120;
+export const DESCRIPTION_MAX = 400;
+export const YOUTUBE_INPUT_MAX = 300;
+export const DURATION_MAX_SECONDS = 36000;
+export const SORT_ORDER_MAX = 100000;
+/** The ids the app used to ship as placeholders: the server never accepts them. */
+export const PLACEHOLDER_IDS: ReadonlySet<string> = new Set(["dQw4w9WgXcQ", "jNQXAC9IVRw", "M7lc1UVf-VE"]);
+
 /** The 11-character id from a bare id or a YouTube link; null when there is none. */
 export function parseYoutubeId(input: string): string | null {
   const raw = input.trim();
@@ -118,15 +128,32 @@ export function tutorialToForm(v: TutorialRow): TutorialFormValues {
 
 export type TutorialErrors = Partial<Record<keyof TutorialFormValues, string>>;
 
-/** Error values are keys under `tutorials.errors.*`. */
+/** Error values are keys under `tutorials.errors.*`. Mirrors the server's bounds. */
 export function validateTutorialForm(v: TutorialFormValues): TutorialErrors {
   const e: TutorialErrors = {};
   if (!isRole(v.role)) e.role = "role_invalid";
+
   if (!v.title_en.trim()) e.title_en = "title_required";
-  if (!parseYoutubeId(v.youtube)) e.youtube = "youtube_invalid";
-  if (v.duration.trim() && Number.isNaN(parseDuration(v.duration))) e.duration = "duration_invalid";
+  for (const k of ["title_en", "title_fr", "title_ar"] as const) {
+    if (v[k].trim().length > TITLE_MAX) e[k] = "title_too_long";
+  }
+  for (const k of ["description_en", "description_fr", "description_ar"] as const) {
+    if (v[k].trim().length > DESCRIPTION_MAX) e[k] = "description_too_long";
+  }
+
+  const id = parseYoutubeId(v.youtube);
+  if (v.youtube.trim().length > YOUTUBE_INPUT_MAX || !id) e.youtube = "youtube_invalid";
+  else if (PLACEHOLDER_IDS.has(id)) e.youtube = "youtube_placeholder";
+
+  if (v.duration.trim()) {
+    const d = parseDuration(v.duration);
+    if (Number.isNaN(d)) e.duration = "duration_invalid";
+    else if (d < 1 || d > DURATION_MAX_SECONDS) e.duration = "duration_range";
+  }
+
   const order = Number(v.sort_order);
   if (!v.sort_order.trim() || !Number.isInteger(order) || order < 0) e.sort_order = "order_invalid";
+  else if (order > SORT_ORDER_MAX) e.sort_order = "order_too_large";
   return e;
 }
 
@@ -144,10 +171,11 @@ export function tutorialToBody(v: TutorialFormValues): Record<string, unknown> {
   };
 }
 
-/** Zero-trust coercion for the server action: strings only, bounded. */
+/** Zero-trust coercion for the server action: strings only. Never truncates: oversize values are
+ *  reported by validateTutorialForm instead of being silently cut. */
 export function coerceTutorialForm(input: unknown): TutorialFormValues {
   const src = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
   const out: Record<string, unknown> = { ...DEFAULT_TUTORIAL_FORM };
-  for (const k of Object.keys(DEFAULT_TUTORIAL_FORM)) if (typeof src[k] === "string") out[k] = (src[k] as string).slice(0, 500);
+  for (const k of Object.keys(DEFAULT_TUTORIAL_FORM)) if (typeof src[k] === "string") out[k] = src[k];
   return out as unknown as TutorialFormValues;
 }
