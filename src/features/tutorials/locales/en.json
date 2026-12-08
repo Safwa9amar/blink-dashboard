@@ -1,0 +1,57 @@
+{
+  "tutorials": {
+    "title": "Tutorial videos",
+    "description": "The onboarding videos each role sees in the app",
+    "hint": "The app shows these videos to new users of each role. A role with no active video skips its tutorial.",
+    "new": "Add video",
+    "edit": "Edit",
+    "edit_title": "Edit video",
+    "delete": "Delete",
+    "delete_title": "Delete video",
+    "delete_confirm": "Delete \"{name}\"? This cannot be undone.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "hide": "Hide",
+    "show": "Show",
+    "active": "Shown",
+    "hidden": "Hidden",
+    "empty": "No videos yet",
+    "empty_hint": "Add a video to give this role a tutorial.",
+    "pending": "This feature is not available yet: the server update that adds it has not been deployed or its database migration has not been applied.",
+    "load_error": "Could not load the videos. Try again in a moment.",
+    "roles": {
+      "customer": "Customers",
+      "merchant": "Merchants",
+      "rider": "Riders",
+      "agent": "Agents"
+    },
+    "form": {
+      "role": "Role",
+      "order": "Order",
+      "youtube": "YouTube link",
+      "youtube_hint": "A link or the 11-character video id",
+      "title_en": "Title (English)",
+      "title_fr": "Title (French)",
+      "title_ar": "Title (Arabic)",
+      "duration": "Length",
+      "duration_hint": "m:ss, optional",
+      "description_en": "Description (English)",
+      "description_fr": "Description (French)",
+      "description_ar": "Description (Arabic)"
+    },
+    "errors": {
+      "title_required": "Enter an English title.",
+      "youtube_invalid": "Enter a valid YouTube link or video id.",
+      "duration_invalid": "Use m:ss, for example 2:30.",
+      "order_invalid": "Enter a whole number, 0 or more.",
+      "role_invalid": "Choose a role.",
+      "pending": "Not available yet: the server update has not been deployed.",
+      "not_found": "This video no longer exists.",
+      "forbidden": "You don't have access to do this.",
+      "invalid": "The server refused these values. Check the form.",
+      "network": "Could not reach the server. Try again.",
+      "generic": "Something went wrong. Try again.",
+      "validation": "Check the highlighted fields."
+    }
+  }
+}

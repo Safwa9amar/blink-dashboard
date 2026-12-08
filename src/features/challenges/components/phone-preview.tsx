@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { formatAlgiers, fromAlgiersInput, parseNum, type Audience, type BenefitFormValues, type ChallengeFormValues } from "../logic";
+import { formatAlgiers, fromAlgiersInput, parseNum, TARGET_UNIT, type Audience, type BenefitFormValues, type ChallengeFormValues } from "../logic";
 
 function Frame({ children, label }: { children: React.ReactNode; label: string }) {
   return (
@@ -26,11 +26,11 @@ export function ChallengePreview({ v, audience }: { v: ChallengeFormValues; audi
   const reward = parseNum(v.reward_amount);
   const target = parseNum(v.target);
   const end = fromAlgiersInput(v.ends_at);
-  const unit = audience === "agent" ? "operations" : "trips";
+  const unit = TARGET_UNIT[audience];
   const opLabel = v.operation_type ? ` ${t(`preview.op_${v.operation_type}` as never)}` : "";
   const hours = v.hour_from && v.hour_to ? t("preview.hours", { from: v.hour_from, to: v.hour_to }) : "";
   return (
-    <Frame label={t(audience === "agent" ? "preview.agent_app" : "preview.rider_app")}>
+    <Frame label={t(`preview.${audience}_app` as never)}>
       <Hero url={v.image_url} />
       <div className="p-3">
         <p className="text-sm font-bold text-text break-words" dir="auto">{v.title || t("preview.title_ph")}</p>
@@ -55,7 +55,7 @@ export function BenefitPreview({ v, audience }: { v: BenefitFormValues; audience
   const steps = v.redeem_steps.map((s) => s.trim()).filter(Boolean);
   const terms = v.terms.map((s) => s.trim()).filter(Boolean);
   return (
-    <Frame label={t(audience === "agent" ? "preview.agent_app" : "preview.rider_app")}>
+    <Frame label={t(`preview.${audience}_app` as never)}>
       <Hero url={v.image_url} />
       <div className="p-3">
         <p className="text-[11px] font-bold uppercase text-subtext" dir="auto">{v.partner_name || t("preview.partner_ph")}</p>

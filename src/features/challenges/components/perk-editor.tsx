@@ -14,6 +14,7 @@ import {
   benefitToForm,
   challengeToForm,
   isFrozen,
+  TARGET_UNIT,
   validateBenefitForm,
   validateChallengeForm,
   type Audience,
@@ -164,7 +165,7 @@ function ChallengeForm({ slug, audience, challenge }: Props) {
   const v = useWatch({ control }) as ChallengeFormValues;
   const err = (k: keyof ChallengeFormValues) => errors[k]?.message as string | undefined;
   const frozen = (k: keyof ChallengeFormValues) => isFrozen(k, joined);
-  const unit = audience === "agent" ? "operations" : "trips";
+  const unit = TARGET_UNIT[audience];
 
   const submit = handleSubmit((values) => {
     setFormError(null);

@@ -42,6 +42,7 @@ export const ROLE_ACCESS: Record<StaffRole, "*" | readonly string[]> = {
     "/deletion-requests",
     "/pricing",
     "/challenges",
+    "/tutorials",
     "/analytics",
     MCP,
   ],
