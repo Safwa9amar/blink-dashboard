@@ -60,6 +60,7 @@ Navigation is a module workspace: an icon rail of modules, a module menu of page
 | `/challenges` (rider / agent challenges and benefits) | blink-server `/perks/admin/*` | **yes** — CRUD; reward and target freeze once someone joined |
 | `/referrals` | blink-server `/referrals/admin*` | **yes** — hold / release / cancel, reward settings |
 | `/analytics` (+ customers, stores, riders), `/pos` | `rpc('analytics_*')`, `rpc('pos_overview')` (migration `20261202182000`) | — |
+| `/pos-usage` | blink-server `GET /admin/pos-usage?from&to&store_id` (staff token via `blinkApi`, commerce_admin + super_admin; loader in [data.ts](src/app/d/pos-usage/data.ts)). The known POS feature keys / pages in `features/pos-usage/lib/known.ts` are copied from the POS repo | — |
 | `/blink-cash`   | `transactions` (limit 50) — feeds the **Ledger** tab & Overview "latest activity" | —                                                                         |
 | `/agents`       | `users` (role agent) ⨝ `agent_profiles` ⨝ `agent_shops` (service role, limit 1000); list shows the shop + its review status, detail panel shows profile, shop and weekly hours | **yes** — edit / delete ([action.ts](src/app/d/agents/action.ts)) |
 | `/promotions` (+ `/new`, `/[id]`, `/analytics`) | `promotions` + `rpc('promotion_stats')` / `rpc('promotion_daily')` (service role; loaders in [data.ts](src/app/d/promotions/data.ts)) | **yes** — create / edit / pause / duplicate / archive / delete, cover upload to the `news` bucket ([action.ts](src/app/d/promotions/action.ts), gated by `getStaffActor`) |

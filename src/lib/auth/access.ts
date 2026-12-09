@@ -48,7 +48,7 @@ export const ROLE_ACCESS: Record<StaffRole, "*" | readonly string[]> = {
   ],
   finance_admin: ["/", "/inbox", "/blink-cash", "/pricing", "/analytics", MCP],
   support_admin: ["/", "/inbox", "/notifications", "/news", "/deep-links", "/support", "/email", "/deletion-requests", MCP],
-  commerce_admin: ["/", "/inbox", "/merchants", "/marketplace", "/library", "/promotions", "/coupons", "/merchant-pricing", "/packs-management", "/pricing", "/referrals", "/pos", "/analytics", MCP],
+  commerce_admin: ["/", "/inbox", "/merchants", "/marketplace", "/library", "/promotions", "/coupons", "/merchant-pricing", "/packs-management", "/pricing", "/referrals", "/pos", "/pos-usage", "/analytics", MCP],
   // HR / RH manager — people-facing sections: the customer & merchant rosters,
   // platform users, riders and agents (each with its verification sub-route).
   hr_admin: ["/", "/inbox", "/customers", "/merchants", "/agents", "/users", "/deletion-requests", "/riders", MCP],

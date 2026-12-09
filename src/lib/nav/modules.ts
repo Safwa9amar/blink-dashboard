@@ -63,6 +63,7 @@ export const MODULES: readonly NavModule[] = [
       { key: "merchants", href: "/merchants", icon: "store", section: "merchants" },
       { key: "merchant_verification", href: "/merchants/verification", icon: "shield", attention: ["storesPending"], section: "merchants" },
       { key: "pos", href: "/pos", icon: "card", section: "merchants" },
+      { key: "pos_usage", href: "/pos-usage", icon: "trending", section: "merchants" },
       { key: "riders", href: "/riders", icon: "bike", section: "riders" },
       { key: "rider_verification", href: "/riders/verification", icon: "shield", attention: ["ridersPending"], section: "riders" },
       { key: "agents", href: "/agents", icon: "users", section: "agents" },

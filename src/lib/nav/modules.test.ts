@@ -14,10 +14,10 @@ describe("MODULES", () => {
   it("every create action has a route", () => {
     for (const a of CREATE_ACTIONS) expect(existsSync(routeFile(a.href)), a.href).toBe(true);
   });
-  it("has 49 pages, no duplicates", () => {
+  it("has 50 pages, no duplicates", () => {
     const hrefs = MODULES.flatMap((m) => m.pages.map((p) => p.href));
-    expect(hrefs).toHaveLength(49);
-    expect(new Set(hrefs).size).toBe(49);
+    expect(hrefs).toHaveLength(50);
+    expect(new Set(hrefs).size).toBe(50);
   });
   it.each(["en", "fr", "ar"])("labels exist in %s", (l) => {
     const msg = locale(l);
@@ -52,9 +52,9 @@ describe("sections", () => {
   it("partners page order", () => {
     const partners = MODULES.find((m) => m.key === "partners")!;
     expect(partners.pages.map((p) => p.href)).toEqual([
-      "/merchants", "/merchants/verification", "/pos", "/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges", "/tutorials",
+      "/merchants", "/merchants/verification", "/pos", "/pos-usage", "/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges", "/tutorials",
     ]);
-    expect(partners.pages.map((p) => p.section)).toEqual(["merchants", "merchants", "merchants", "riders", "riders", "agents", "agents", "motivation", "motivation"]);
+    expect(partners.pages.map((p) => p.section)).toEqual(["merchants", "merchants", "merchants", "merchants", "riders", "riders", "agents", "agents", "motivation", "motivation"]);
   });
   it("support page order", () => {
     const support = MODULES.find((m) => m.key === "support")!;
@@ -111,7 +111,7 @@ describe("visibleModules", () => {
       visibleModules(r).find((m) => m.key === "partners")?.pages.map((p) => p.href) ?? [];
     expect(partners("ops_admin")).toEqual(["/riders", "/riders/verification", "/agents", "/agents/verification", "/challenges", "/tutorials"]);
     expect(partners("hr_admin")).toEqual(["/merchants", "/merchants/verification", "/riders", "/riders/verification", "/agents", "/agents/verification"]);
-    expect(partners("commerce_admin")).toEqual(["/merchants", "/merchants/verification", "/pos"]);
+    expect(partners("commerce_admin")).toEqual(["/merchants", "/merchants/verification", "/pos", "/pos-usage"]);
     expect(partners("finance_admin")).toEqual([]);
     expect(partners("support_admin")).toEqual([]);
   });

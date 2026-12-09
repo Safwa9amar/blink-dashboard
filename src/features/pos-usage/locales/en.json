@@ -1,0 +1,114 @@
+{
+  "posUsage": {
+    "title": "POS usage",
+    "description": "Which pages and features merchants use on the POS, so development goes where they work.",
+    "range_label": "Period",
+    "range": {
+      "7": "7 days",
+      "30": "30 days",
+      "90": "90 days",
+      "custom": "Custom"
+    },
+    "from": "From",
+    "to": "To",
+    "apply": "Apply",
+    "all_stores": "All stores",
+    "store_label": "Filter by store",
+    "unit": "events",
+    "load_error": "Couldn't load the POS usage numbers. Try again in a moment.",
+    "empty_title": "No usage recorded yet",
+    "empty_body": "Usage is recorded by the POS itself. Data starts to appear once the POS update that tracks pages and features is live on the tills, and then fills in as merchants work. The operations list below already counts what tills have synced.",
+    "kpi": {
+      "active_stores": "Active stores",
+      "page_views": "Page views",
+      "feature_uses": "Feature uses",
+      "avg_views": "Views per store per day",
+      "avg_hint": "Page views per active store and day"
+    },
+    "chart": {
+      "title": "Daily activity",
+      "description": "Page views and feature uses per day",
+      "period": "Day",
+      "total": "Total",
+      "views": "Page views",
+      "uses": "Feature uses"
+    },
+    "show_table": "Show table",
+    "hide_table": "Hide table",
+    "view": {
+      "most": "Most used",
+      "least": "Least used"
+    },
+    "pages": {
+      "title": "Most visited pages",
+      "title_least": "Least visited pages",
+      "description": "POS pages by number of views",
+      "empty": "No page views in this period."
+    },
+    "operations": {
+      "title": "Operations recorded",
+      "description": "Operations the tills synced to Blink (available from before usage tracking)",
+      "empty": "No operations in this period."
+    },
+    "least_hint": "Includes known pages and features with zero uses.",
+    "never": "never used",
+    "stores_count": "{n, plural, one {# store} other {# stores}}",
+    "stores": {
+      "title": "Most active stores",
+      "description": "Top 50 stores by page views and feature uses",
+      "empty": "No store activity in this period.",
+      "name": "Store",
+      "page_views": "Page views",
+      "feature_uses": "Feature uses",
+      "last_day": "Last active"
+    },
+    "features_section": {
+      "title": "Most used features",
+      "title_least": "Least used features",
+      "description": "What merchants do on the POS",
+      "empty": "No feature uses in this period."
+    },
+    "features": {
+      "sale_cash": "Sale paid in cash",
+      "sale_card": "Sale paid by card",
+      "sale_credit": "Sale on credit",
+      "receipt_print": "Receipt printed",
+      "sale_cancel": "Sale cancelled",
+      "sale_return": "Return made",
+      "cart_new": "New cart opened",
+      "quick_sell_palette": "Quick sell from the search",
+      "quick_sell_box": "Quick sell from the till box",
+      "search_open": "Search opened",
+      "till_scan": "Barcode scanned on the till",
+      "carton_add": "Carton scanned or added",
+      "price_level_switch": "Price level switched",
+      "weighed_by_amount": "Weighed product sold by amount",
+      "weighed_by_quantity": "Weighed product sold by quantity",
+      "line_price_change": "Line price changed",
+      "line_discount": "Line discount applied",
+      "debt_pay_at_till": "Old debt paid at the till",
+      "customer_payment": "Customer payment recorded",
+      "customer_create": "Customer created",
+      "product_create": "Product created",
+      "product_edit": "Product edited",
+      "purchase_order_save": "Purchase order saved",
+      "purchase_scan_use": "Invoice scan used",
+      "supplier_payment": "Supplier payment",
+      "expense_add": "Expense added",
+      "cash_drawer_open": "Cash drawer opened",
+      "cash_drawer_close": "Cash drawer closed",
+      "till_lock": "Till locked",
+      "unlock_offline_staff": "Offline unlock (staff)",
+      "unlock_offline_owner": "Offline unlock (owner)",
+      "invoice_create": "Invoice (facture) created",
+      "invoice_print": "Invoice printed",
+      "numpad_use": "Number pad used",
+      "display_open": "Customer display opened",
+      "backup_download": "Backup downloaded",
+      "language_switch": "Language switched",
+      "theme_switch": "Theme switched",
+      "report_open": "Report opened",
+      "report_export": "Report exported"
+    }
+  }
+}

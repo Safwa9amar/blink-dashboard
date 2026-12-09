@@ -1,0 +1,114 @@
+{
+  "posUsage": {
+    "title": "Utilisation du POS",
+    "description": "Quelles pages et fonctions les commerçants utilisent sur le POS, pour concentrer le développement là où ils travaillent.",
+    "range_label": "Période",
+    "range": {
+      "7": "7 jours",
+      "30": "30 jours",
+      "90": "90 jours",
+      "custom": "Personnalisé"
+    },
+    "from": "Du",
+    "to": "Au",
+    "apply": "Appliquer",
+    "all_stores": "Tous les magasins",
+    "store_label": "Filtrer par magasin",
+    "unit": "événements",
+    "load_error": "Impossible de charger les chiffres d'utilisation du POS. Réessayez dans un instant.",
+    "empty_title": "Aucune utilisation enregistrée pour l'instant",
+    "empty_body": "L'utilisation est enregistrée par le POS lui-même. Les données apparaissent dès que la mise à jour du POS qui suit les pages et les fonctions est en service sur les caisses, puis se remplissent au fil du travail des commerçants. La liste des opérations ci-dessous compte déjà ce que les caisses ont synchronisé.",
+    "kpi": {
+      "active_stores": "Magasins actifs",
+      "page_views": "Pages vues",
+      "feature_uses": "Utilisations de fonctions",
+      "avg_views": "Vues par magasin et par jour",
+      "avg_hint": "Pages vues par magasin actif et par jour"
+    },
+    "chart": {
+      "title": "Activité quotidienne",
+      "description": "Pages vues et utilisations de fonctions par jour",
+      "period": "Jour",
+      "total": "Total",
+      "views": "Pages vues",
+      "uses": "Utilisations de fonctions"
+    },
+    "show_table": "Afficher le tableau",
+    "hide_table": "Masquer le tableau",
+    "view": {
+      "most": "Les plus utilisés",
+      "least": "Les moins utilisés"
+    },
+    "pages": {
+      "title": "Pages les plus visitées",
+      "title_least": "Pages les moins visitées",
+      "description": "Pages du POS par nombre de vues",
+      "empty": "Aucune page vue sur cette période."
+    },
+    "operations": {
+      "title": "Opérations enregistrées",
+      "description": "Opérations synchronisées par les caisses vers Blink (disponibles avant le suivi d'utilisation)",
+      "empty": "Aucune opération sur cette période."
+    },
+    "least_hint": "Inclut les pages et fonctions connues sans aucune utilisation.",
+    "never": "jamais utilisé",
+    "stores_count": "{n, plural, one {# magasin} other {# magasins}}",
+    "stores": {
+      "title": "Magasins les plus actifs",
+      "description": "Top 50 des magasins par pages vues et utilisations",
+      "empty": "Aucune activité de magasin sur cette période.",
+      "name": "Magasin",
+      "page_views": "Pages vues",
+      "feature_uses": "Utilisations",
+      "last_day": "Dernière activité"
+    },
+    "features_section": {
+      "title": "Fonctions les plus utilisées",
+      "title_least": "Fonctions les moins utilisées",
+      "description": "Ce que les commerçants font sur le POS",
+      "empty": "Aucune utilisation de fonction sur cette période."
+    },
+    "features": {
+      "sale_cash": "Vente payée en espèces",
+      "sale_card": "Vente payée par carte",
+      "sale_credit": "Vente à crédit",
+      "receipt_print": "Ticket imprimé",
+      "sale_cancel": "Vente annulée",
+      "sale_return": "Retour effectué",
+      "cart_new": "Nouveau panier ouvert",
+      "quick_sell_palette": "Vente rapide depuis la recherche",
+      "quick_sell_box": "Vente rapide depuis la caisse",
+      "search_open": "Recherche ouverte",
+      "till_scan": "Code-barres scanné en caisse",
+      "carton_add": "Carton scanné ou ajouté",
+      "price_level_switch": "Niveau de prix changé",
+      "weighed_by_amount": "Produit pesé vendu au montant",
+      "weighed_by_quantity": "Produit pesé vendu à la quantité",
+      "line_price_change": "Prix de ligne modifié",
+      "line_discount": "Remise de ligne appliquée",
+      "debt_pay_at_till": "Ancienne dette payée en caisse",
+      "customer_payment": "Paiement client enregistré",
+      "customer_create": "Client créé",
+      "product_create": "Produit créé",
+      "product_edit": "Produit modifié",
+      "purchase_order_save": "Bon de commande enregistré",
+      "purchase_scan_use": "Scan de facture utilisé",
+      "supplier_payment": "Paiement fournisseur",
+      "expense_add": "Dépense ajoutée",
+      "cash_drawer_open": "Caisse ouverte",
+      "cash_drawer_close": "Caisse fermée",
+      "till_lock": "Caisse verrouillée",
+      "unlock_offline_staff": "Déverrouillage hors ligne (personnel)",
+      "unlock_offline_owner": "Déverrouillage hors ligne (propriétaire)",
+      "invoice_create": "Facture créée",
+      "invoice_print": "Facture imprimée",
+      "numpad_use": "Pavé numérique utilisé",
+      "display_open": "Écran client ouvert",
+      "backup_download": "Sauvegarde téléchargée",
+      "language_switch": "Langue changée",
+      "theme_switch": "Thème changé",
+      "report_open": "Rapport ouvert",
+      "report_export": "Rapport exporté"
+    }
+  }
+}
