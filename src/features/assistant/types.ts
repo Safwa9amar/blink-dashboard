@@ -47,7 +47,7 @@ export interface ToolRun {
   rowCount?: number;
 }
 
-export type PageFieldKind = "text" | "textarea" | "number" | "date" | "datetime" | "time" | "select" | "choice" | "checkbox" | "switch";
+export type PageFieldKind = "text" | "textarea" | "number" | "date" | "datetime" | "time" | "select" | "choice" | "checkbox" | "switch" | "richtext";
 
 /** A form control on the page the staff member is looking at. */
 export interface PageField {

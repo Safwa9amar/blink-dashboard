@@ -114,7 +114,8 @@ export function RichEditor({
       Placeholder.configure({ placeholder: placeholder ?? "" }),
     ],
     content: value,
-    editorProps: { attributes: { class: "blink-prose" } },
+    // The label lets assistive tech (and the dashboard assistant) name the editor.
+    editorProps: { attributes: { class: "blink-prose", role: "textbox", "aria-multiline": "true", "aria-label": placeholder || "Text" } },
     onUpdate: ({ editor }) => {
       const html = editor.getHTML();
       lastHtml.current = html;

@@ -41,6 +41,39 @@ export function surfaceHref(path: string, currentPathname: string): string {
 type Control = { el: HTMLElement; kind: PageFieldKind; radios?: HTMLElement[] };
 
 const visible = (el: Element) => el.getClientRects().length > 0;
+
+// The rich text editor (Tiptap): its editable element carries the editor instance.
+const RICH = '.ProseMirror[contenteditable="true"]';
+interface RichEditorApi {
+  getText: () => string;
+  commands: { setContent: (html: string, options?: { emitUpdate?: boolean }) => boolean };
+}
+const richEditorOf = (el: Element): RichEditorApi | null => {
+  const ed = (el as Element & { editor?: RichEditorApi }).editor;
+  return ed && typeof ed.getText === "function" && typeof ed.commands?.setContent === "function" ? ed : null;
+};
+
+const escapeHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * What the assistant wrote, as HTML the editor can take: its HTML without
+ * images, scripts or handlers (the server strips them too; the editor's schema
+ * drops anything else it doesn't know), or plain text as paragraphs.
+ */
+export function toEditorHtml(value: string): string {
+  const safe = value
+    .replace(/<(script|style|iframe|object|embed|svg)\b[\s\S]*?<\/\1\s*>/gi, "")
+    .replace(/<\/?(script|style|iframe|object|embed|svg|img|video|audio|source|link|meta|form|input|button)\b[^>]*>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/(href|src)\s*=\s*(["']?)\s*(javascript|data|vbscript):[^"'\s>]*\2/gi, "");
+  if (/<\/?(p|h[1-6]|ul|ol|li|blockquote|strong|b|em|i|u|s|br|a)\b/i.test(safe)) return safe.trim();
+  return safe
+    .split(/\n\s*\n/)
+    .map((para) => para.trim())
+    .filter(Boolean)
+    .map((para) => `<p>${escapeHtml(para).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
 const pageRoot = (): HTMLElement | null => document.querySelector("main");
 
 /** Text of `node` without the text of any form control inside it. */
@@ -72,6 +105,11 @@ function labelText(label: Element): string {
 export const shortLabel = (label: string): string => label.replace(/\s*\(.*\)$/, "") || label;
 
 function labelOf(el: HTMLElement): string {
+  if (el.matches(RICH)) {
+    // The editor has no label of its own; its placeholder becomes the hint.
+    const hint = squash(el.getAttribute("aria-label"));
+    return hint && hint !== "Text" ? `Body text (${hint})` : "Body text";
+  }
   const aria = squash(el.getAttribute("aria-label"));
   if (aria) return aria;
   const labelledBy = el.getAttribute("aria-labelledby");
@@ -112,12 +150,16 @@ function groupOf(el: HTMLElement, root: HTMLElement): string {
 function findControls(root: HTMLElement): Control[] {
   const out: Control[] = [];
   const radioGroups = new Set<string>();
-  const nodes = root.querySelectorAll<HTMLElement>("input, textarea, select, [role=switch], [role=radiogroup]");
+  const nodes = root.querySelectorAll<HTMLElement>(`input, textarea, select, [role=switch], [role=radiogroup], ${RICH}`);
   for (const el of nodes) {
     if (out.length >= MAX_FIELDS) break;
     if (el.closest("[data-assistant-ignore]")) continue;
     if ((el as HTMLInputElement).disabled || el.getAttribute("aria-disabled") === "true") continue;
 
+    if (el.matches(RICH)) {
+      if (visible(el) && richEditorOf(el)) out.push({ el, kind: "richtext" });
+      continue;
+    }
     if (el instanceof HTMLInputElement) {
       if (SKIP_INPUT_TYPES.has(el.type) || el.readOnly) continue;
       if (el.type === "radio") {
@@ -167,6 +209,8 @@ function describe(c: Control, root: HTMLElement): Omit<PageField, "id"> {
       .map((o) => squash(o.text))
       .slice(0, MAX_OPTIONS);
     value = squash(el.selectedOptions[0]?.text);
+  } else if (kind === "richtext") {
+    value = richEditorOf(el)?.getText() ?? "";
   } else if (kind === "checkbox") {
     value = String((el as HTMLInputElement).checked);
   } else if (kind === "switch") {
@@ -263,6 +307,13 @@ function resolve(id: string): { el: HTMLElement; radios?: HTMLElement[]; kind: P
 
 function applyOne(target: NonNullable<ReturnType<typeof resolve>>, value: string): boolean {
   const { el, kind } = target;
+  if (kind === "richtext") {
+    const editor = richEditorOf(el);
+    const html = toEditorHtml(value);
+    if (!editor || !html) return false;
+    // emitUpdate: the form hears the change exactly as if it had been typed.
+    return editor.commands.setContent(html, { emitUpdate: true });
+  }
   if (kind === "choice") {
     const want = value.trim().toLowerCase();
     const radio = (target.radios ?? []).find((r) => radioLabel(r).toLowerCase() === want);
@@ -325,7 +376,7 @@ export async function fillPageFields(fields: { id: string; value: string }[]): P
         target.el.scrollIntoView({ block: "center", behavior: "smooth" });
         scrolled = true;
       }
-      flash(target.el);
+      flash(target.kind === "richtext" ? (target.el.parentElement?.parentElement?.parentElement ?? target.el) : target.el);
       await nextFrame();
     } else out.failed.push(label);
   }

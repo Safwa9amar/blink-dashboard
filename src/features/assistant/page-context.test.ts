@@ -56,3 +56,21 @@ describe("field labels", () => {
     expect(shortLabel("Title")).toBe("Title");
   });
 });
+
+describe("rich text values", () => {
+  it("keeps formatting and links, drops images, scripts and handlers", async () => {
+    const { toEditorHtml } = await import("./page-context");
+    const html = toEditorHtml(
+      '<h2>News</h2><p onclick="x()">Free <strong>delivery</strong> <a href="https://blink.dz">here</a></p><img src="https://evil.example/a.png"><script>alert(1)</script>'
+    );
+    expect(html).toContain("<h2>News</h2>");
+    expect(html).toContain('<a href="https://blink.dz">here</a>');
+    for (const bad of ["<img", "<script", "onclick", "alert(1)"]) expect(html).not.toContain(bad);
+  });
+
+  it("turns plain text into paragraphs", async () => {
+    const { toEditorHtml } = await import("./page-context");
+    expect(toEditorHtml("First line\nsame para\n\n5 < 6 & more")).toBe("<p>First line<br>same para</p><p>5 &lt; 6 &amp; more</p>");
+    expect(toEditorHtml("  ")).toBe("");
+  });
+});
