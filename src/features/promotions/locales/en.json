@@ -221,6 +221,18 @@
     "chart": {
       "no_views": "No views yet. Views and taps arrive from app users on the latest update.",
       "no_data": "No data in this period."
+    },
+    "ai": {
+      "title": "Generate with AI",
+      "desc": "Describe the campaign and let AI fill in the form.",
+      "hint": "AI suggests the title, discount, conditions and code. Review everything before saving: nothing is created until you save.",
+      "placeholder": "e.g. 25% off food orders over 1,500 Da for Ramadan evenings, capped at 500 Da",
+      "button": "Generate draft",
+      "thinking": "Thinking…",
+      "drafting": "Writing draft…",
+      "stop": "Stop generating",
+      "regenerate": "Regenerate",
+      "apply": "Fill the form"
     }
   }
 }

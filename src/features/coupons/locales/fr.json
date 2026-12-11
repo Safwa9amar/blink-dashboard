@@ -124,6 +124,18 @@
       "regenerate": "Régénérer",
       "note": "Note",
       "submit": "Émettre le coupon"
+    },
+    "ai": {
+      "title": "Générer avec l'IA",
+      "desc": "Expliquez pourquoi ce client reçoit un coupon et laissez l'IA le proposer.",
+      "hint": "L'IA propose un coupon personnalisé : titre, réduction, conditions, expiration et note. Vous choisissez toujours le client, et rien n'est émis tant que vous ne confirmez pas.",
+      "placeholder": "ex. Excuses pour une commande livrée avec deux heures de retard, environ 300 Da de réduction sur la prochaine commande de repas",
+      "button": "Générer le brouillon",
+      "thinking": "Réflexion…",
+      "drafting": "Rédaction du brouillon…",
+      "stop": "Arrêter",
+      "regenerate": "Régénérer",
+      "apply": "Remplir le formulaire"
     }
   }
 }

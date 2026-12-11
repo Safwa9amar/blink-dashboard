@@ -124,6 +124,18 @@
       "regenerate": "Regenerate",
       "note": "Note",
       "submit": "Issue coupon"
+    },
+    "ai": {
+      "title": "Generate with AI",
+      "desc": "Describe why this customer gets a coupon and let AI propose it.",
+      "hint": "AI suggests a custom coupon: title, discount, conditions, expiry and note. You still choose the customer, and nothing is issued until you confirm.",
+      "placeholder": "e.g. Apology for an order delivered two hours late, about 300 Da off the next food order",
+      "button": "Generate draft",
+      "thinking": "Thinking…",
+      "drafting": "Writing draft…",
+      "stop": "Stop generating",
+      "regenerate": "Regenerate",
+      "apply": "Fill the form"
     }
   }
 }

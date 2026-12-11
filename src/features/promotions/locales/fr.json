@@ -221,6 +221,18 @@
     "chart": {
       "no_views": "Aucune vue pour le moment. Les vues et clics arrivent des utilisateurs de l'app avec la dernière mise à jour.",
       "no_data": "Aucune donnée sur cette période."
+    },
+    "ai": {
+      "title": "Générer avec l'IA",
+      "desc": "Décrivez la campagne et laissez l'IA remplir le formulaire.",
+      "hint": "L'IA propose le titre, la réduction, les conditions et le code. Vérifiez tout avant d'enregistrer : rien n'est créé tant que vous n'enregistrez pas.",
+      "placeholder": "ex. 25 % de réduction sur les commandes de repas de plus de 1 500 Da pour les soirées du Ramadan, plafonnée à 500 Da",
+      "button": "Générer le brouillon",
+      "thinking": "Réflexion…",
+      "drafting": "Rédaction du brouillon…",
+      "stop": "Arrêter",
+      "regenerate": "Régénérer",
+      "apply": "Remplir le formulaire"
     }
   }
 }
