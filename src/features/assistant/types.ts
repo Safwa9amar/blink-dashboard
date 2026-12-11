@@ -62,6 +62,8 @@ export interface PageField {
   required?: boolean;
   /** The card, section or modal the field sits in. */
   group?: string;
+  /** A view switch (language tabs): its option decides which content the other fields show. */
+  switches?: boolean;
 }
 
 export interface PageNavEntry {

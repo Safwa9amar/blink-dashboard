@@ -25,18 +25,18 @@ export function PageNotes({ notes }: { notes: PageNote[] | undefined }) {
                     ? t("opened", { path: n.path })
                     : t("open_failed", { path: n.path })
                   : n.filled.length > 0
-                    ? t("filled", { count: n.filled.length })
+                    ? t("filled", { count: new Set(n.filled).size })
                     : t("fill_failed")}
               </span>
             </div>
             {n.kind === "fill" && n.filled.length > 0 && (
               <p dir="auto" className="mt-1 text-subtext">
-                {n.filled.join(" · ")}
+                {[...new Set(n.filled)].join(" · ")}
               </p>
             )}
             {n.kind === "fill" && n.filled.length > 0 && n.failed.length > 0 && (
               <p dir="auto" className="mt-1 text-danger">
-                {t("not_filled", { fields: n.failed.join(" · ") })}
+                {t("not_filled", { fields: [...new Set(n.failed)].join(" · ") })}
               </p>
             )}
             {n.kind === "fill" && n.filled.length > 0 && <p className="mt-1 text-subtext">{t("review_hint")}</p>}

@@ -192,7 +192,8 @@ function findControls(root: HTMLElement): Control[] {
   return out;
 }
 
-const radioLabel = (r: HTMLElement) => (r instanceof HTMLInputElement ? labelOf(r) || r.value : squash(r.textContent));
+const radioLabel = (r: HTMLElement) =>
+  r instanceof HTMLInputElement ? labelOf(r) || r.value : squash(r.getAttribute("aria-label")) || squash(r.textContent);
 const radioOn = (r: HTMLElement) => (r instanceof HTMLInputElement ? r.checked : r.getAttribute("aria-checked") === "true");
 
 function describe(c: Control, root: HTMLElement): Omit<PageField, "id"> {
@@ -229,6 +230,7 @@ function describe(c: Control, root: HTMLElement): Omit<PageField, "id"> {
     ...(options?.length ? { options: options.map((o) => cut(o, 80)) } : {}),
     ...(required ? { required: true } : {}),
     ...(group && group !== label ? { group: cut(group, 80) } : {}),
+    ...(el.hasAttribute("data-assistant-switch") ? { switches: true } : {}),
   };
 }
 
@@ -363,7 +365,13 @@ export async function fillPageFields(fields: { id: string; value: string }[]): P
   let scrolled = false;
   for (const f of fields) {
     const label = last.fields.get(f.id)?.label ?? f.id;
-    const target = resolve(f.id);
+    // After a view switch (language tab) a field can be remounted a moment later
+    // (the rich editor is): give it a short while to come back.
+    let target = resolve(f.id);
+    for (let tries = 0; !target && last.fields.has(f.id) && tries < 30; tries++) {
+      await new Promise((r) => setTimeout(r, 50));
+      target = resolve(f.id);
+    }
     let ok = false;
     try {
       ok = !!target && applyOne(target, f.value);
