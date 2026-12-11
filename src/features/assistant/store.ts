@@ -10,6 +10,9 @@ interface AssistantUiState {
   unread: boolean;
   /** A confirm modal is open inside the panel (Escape belongs to it). */
   confirmOpen: boolean;
+  /** Share the page they are on with the assistant. Off = a plain chat. */
+  pageAware: boolean;
+  setPageAware: (v: boolean) => void;
   setConfirmOpen: (v: boolean) => void;
   setOpen: (open: boolean) => void;
   toggle: () => void;
@@ -50,6 +53,8 @@ export const useAssistantStore = create<AssistantUiState>()(
       threadId: null,
       unread: false,
       confirmOpen: false,
+      pageAware: true,
+      setPageAware: (pageAware) => set({ pageAware }),
       setConfirmOpen: (confirmOpen) => set({ confirmOpen }),
       setOpen: (open) => set((s) => ({ open, unread: open ? false : s.unread, historyOpen: open ? s.historyOpen : false })),
       toggle: () => set((s) => ({ open: !s.open, unread: s.open ? s.unread : false, historyOpen: false })),
@@ -60,7 +65,7 @@ export const useAssistantStore = create<AssistantUiState>()(
     {
       name: "blink-assistant-ui",
       storage: createJSONStorage(() => safeStorage),
-      partialize: (s) => ({ open: s.open, threadId: s.threadId }),
+      partialize: (s) => ({ open: s.open, threadId: s.threadId, pageAware: s.pageAware }),
       skipHydration: true, // rehydrated in an effect so SSR markup matches
     }
   )

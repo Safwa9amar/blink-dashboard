@@ -180,7 +180,8 @@ export function useAssistantChat(locale: string, bridge?: PageBridge) {
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       // What they are looking at as they press Send (the reply may arrive on another page).
-      const page = bridgeRef.current?.snapshot() ?? null;
+      // Nothing about the page is sent when they turned page sharing off.
+      const page = useAssistantStore.getState().pageAware ? (bridgeRef.current?.snapshot() ?? null) : null;
       // Page actions run one after another, in the order the assistant asked.
       let pageQueue: Promise<void> = Promise.resolve();
       const runPageAction = (action: PageAction) => {

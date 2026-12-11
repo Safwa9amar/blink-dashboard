@@ -110,7 +110,12 @@
       "not_filled": "Not filled: {fields}",
       "review_hint": "Nothing is saved yet. Review it, then use the page's own button.",
       "opened": "Opened {path}",
-      "open_failed": "Couldn't open {path}"
+      "open_failed": "Couldn't open {path}",
+      "turn_off": "Don't use this page",
+      "turn_on": "Use this page",
+      "turn_off_hint": "Chat without sharing this page. The assistant won't see it or fill its form.",
+      "turn_on_hint": "Let the assistant see this page and fill its form.",
+      "off": "Not using the page you are on"
     }
   }
 }

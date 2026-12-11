@@ -110,7 +110,12 @@
       "not_filled": "Non remplis : {fields}",
       "review_hint": "Rien n'est encore enregistré. Vérifiez, puis utilisez le bouton de la page.",
       "opened": "Page ouverte : {path}",
-      "open_failed": "Impossible d'ouvrir {path}"
+      "open_failed": "Impossible d'ouvrir {path}",
+      "turn_off": "Ne pas utiliser cette page",
+      "turn_on": "Utiliser cette page",
+      "turn_off_hint": "Discuter sans partager cette page. L'assistant ne la verra pas et ne remplira pas son formulaire.",
+      "turn_on_hint": "Laisser l'assistant voir cette page et remplir son formulaire.",
+      "off": "La page ouverte n'est pas utilisée"
     }
   }
 }

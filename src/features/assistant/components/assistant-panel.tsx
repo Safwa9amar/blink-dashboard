@@ -47,6 +47,8 @@ export function AssistantPanel({
   const historyOpen = useAssistantStore((s) => s.historyOpen);
   const setHistoryOpen = useAssistantStore((s) => s.setHistoryOpen);
   const threadId = useAssistantStore((s) => s.threadId);
+  const pageAware = useAssistantStore((s) => s.pageAware);
+  const setPageAware = useAssistantStore((s) => s.setPageAware);
   const { messages, streaming, error, configState } = chat;
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -129,7 +131,7 @@ export function AssistantPanel({
           </div>
         ) : messages.length === 0 ? (
           <div className="p-4">
-            <AssistantEmptyState pageLabel={pageLabel} staffRole={staffRole} staffName={staffName} tools={configState.config.tools} onPick={chat.send} />
+            <AssistantEmptyState pageLabel={pageAware ? pageLabel : null} staffRole={staffRole} staffName={staffName} tools={configState.config.tools} onPick={chat.send} />
           </div>
         ) : (
           <div className="space-y-3 p-4">
@@ -153,10 +155,21 @@ export function AssistantPanel({
       )}
 
       {configState.state === "ready" && !historyOpen && pageLabel && (
-        <p className="mx-3 mb-1.5 flex items-center gap-1.5 truncate text-[11px] text-subtext" title={t("page.sees_hint")}>
-          <DashIcon name="eye" className="h-3.5 w-3.5 shrink-0 text-primary" />
-          <span className="truncate">{t("page.sees", { page: pageLabel })}</span>
-        </p>
+        <div className="mx-3 mb-1.5 flex items-center gap-1.5 text-[11px] text-subtext">
+          <DashIcon name="eye" className={`h-3.5 w-3.5 shrink-0 ${pageAware ? "text-primary" : "opacity-50"}`} />
+          <span className="min-w-0 flex-1 truncate" title={pageAware ? t("page.sees_hint") : t("page.turn_off_hint")}>
+            {pageAware ? t("page.sees", { page: pageLabel }) : t("page.off")}
+          </span>
+          <button
+            type="button"
+            onClick={() => setPageAware(!pageAware)}
+            aria-pressed={pageAware}
+            title={pageAware ? t("page.turn_off_hint") : t("page.turn_on_hint")}
+            className="shrink-0 rounded-md px-1.5 py-0.5 font-semibold text-text hover:bg-muted cursor-pointer"
+          >
+            {pageAware ? t("page.turn_off") : t("page.turn_on")}
+          </button>
+        </div>
       )}
       {configState.state === "ready" && !historyOpen && <Composer streaming={streaming} onSend={chat.send} onStop={chat.stop} />}
       {configState.state === "ready" && !historyOpen && <p className="px-3 pb-2 text-center text-[10.5px] text-subtext">{t("footer")}</p>}

@@ -14,7 +14,7 @@ import type { PageBridge } from "./use-assistant-chat";
  * about the page, and how to carry out what it asks the browser to do (fill
  * fields, open a page the role can access). Also names the page for the panel.
  */
-export function usePageBridge(staffRole: StaffRole): { bridge: PageBridge; pageLabel: string | null } {
+export function usePageBridge(staffRole: StaffRole): { bridge: PageBridge; pageLabel: string } {
   const pathname = usePathname();
   const router = useRouter();
   const ts = useTranslations("sidebar");
@@ -50,5 +50,6 @@ export function usePageBridge(staffRole: StaffRole): { bridge: PageBridge; pageL
   );
 
   const resolved = resolvePath(dashboardPath(pathname));
-  return { bridge, pageLabel: resolved ? ts(resolved.page.key as never) : null };
+  // A page the menu doesn't name still gets a label (its path), so the on/off switch is always there.
+  return { bridge, pageLabel: resolved ? ts(resolved.page.key as never) : dashboardPath(pathname) };
 }
