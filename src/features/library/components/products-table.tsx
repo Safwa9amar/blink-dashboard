@@ -326,6 +326,16 @@ export function ProductsTable({
       sortable: false,
       render: (r) => (
         <div className="flex items-center gap-1.5">
+          {r.photos.length > 0 && (
+            <Link
+              href={`/library/studio?product=${r.id}`}
+              aria-label={t("studio.edit_in_studio")}
+              title={t("studio.edit_in_studio")}
+              className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-subtext hover:text-primary hover:bg-soft-pink transition-colors cursor-pointer"
+            >
+              <DashIcon name="sparkles" className="w-4 h-4" />
+            </Link>
+          )}
           <Link
             href={`/library/products/${r.id}`}
             aria-label={t("edit")}

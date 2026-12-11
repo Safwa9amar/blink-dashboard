@@ -8,6 +8,7 @@ export { CategoryCard } from "./components/category-card";
 export { CategoryForm } from "./components/category-form";
 export { ImportModal } from "./components/import-modal";
 export { ImportMenu } from "./components/import-menu";
+export { ImageStudio } from "./components/image-studio";
 
 export * from "./data";
 export * from "./search";

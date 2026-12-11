@@ -10,7 +10,7 @@ import type {
   LibraryFilters,
   LibraryProduct,
 } from "@/features/library";
-import { LIBRARY_PAGE_SIZE } from "@/features/library";
+import { LIBRARY_PAGE_SIZE, MAX_PRODUCT_PHOTOS } from "@/features/library";
 import { queryLibraryProducts } from "./queries";
 
 // Writes use the service-role admin client (createAdminClient) so they bypass the
@@ -171,4 +171,44 @@ export async function createLibraryUploadUrl(
     return { path: null, token: null, error: error?.message ?? "Failed to create upload URL" };
   }
   return { path: data.path, token: data.token, error: null };
+}
+
+// ─── Image studio ────────────────────────────────────────────────────────────
+// Puts a photo edited in the Image studio on a product: either in place of the
+// photo it was made from (`replaceIndex`) or as an extra photo (`null`). The
+// photo list is re-read here so a stale studio tab can't drop photos added since.
+export async function saveStudioPhoto(
+  productId: string,
+  url: string,
+  replaceIndex: number | null
+): Promise<{ photos: string[] | null; error: string | null }> {
+  if (!(await hasStaffRole("super_admin", "commerce_admin"))) return { photos: null, error: "Not authorized" };
+  // Only files this dashboard uploaded to the `library` bucket are accepted.
+  const prefix = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/library/products/`;
+  if (!url.startsWith(prefix)) return { photos: null, error: "Invalid photo" };
+
+  const supabase = await createAdminClient();
+  const { data, error: readError } = await supabase
+    .from("library_products")
+    .select("photos")
+    .eq("id", productId)
+    .maybeSingle();
+  if (readError || !data) return { photos: null, error: readError?.message ?? "Product not found" };
+
+  const photos = [...(((data as { photos?: string[] }).photos ?? []).filter(Boolean))];
+  if (replaceIndex === null) {
+    if (photos.length >= MAX_PRODUCT_PHOTOS) return { photos: null, error: "This product already has the maximum number of photos" };
+    photos.push(url);
+  } else {
+    if (!Number.isInteger(replaceIndex) || replaceIndex < 0 || replaceIndex >= photos.length) {
+      return { photos: null, error: "That photo is no longer on the product" };
+    }
+    photos[replaceIndex] = url;
+  }
+
+  const { error } = await supabase.from("library_products").update({ photos }).eq("id", productId);
+  if (error) return { photos: null, error: error.message };
+  revalidate();
+  revalidatePath(`/d/library/products/${productId}`);
+  return { photos, error: null };
 }

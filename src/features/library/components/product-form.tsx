@@ -195,6 +195,11 @@ export function ProductForm({
                 setValue("photos", next, { shouldDirty: true })
               }
               onUpload={uploadPhoto}
+              studioHref={(src) => {
+                // Only photos already saved on the product can be opened there.
+                const i = product ? product.photos.indexOf(src) : -1;
+                return i >= 0 ? `/library/studio?product=${product!.id}&photo=${i}` : null;
+              }}
             />
           </Card>
 

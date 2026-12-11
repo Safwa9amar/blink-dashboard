@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { useRef, useState } from "react";
+import Link from "next/link";
 import { Button, DashIcon, fInput } from "@/components/ui";
 import type { TFn } from "../data";
 
@@ -15,12 +16,15 @@ export function PhotoGallery({
   max,
   onChange,
   onUpload,
+  studioHref,
 }: {
   t: TFn;
   photos: string[];
   max: number;
   onChange: (next: string[]) => void;
   onUpload: (file: File) => Promise<string>;
+  /** Link to open a photo in the Image studio; null for photos not saved on the product yet. */
+  studioHref?: (src: string) => string | null;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -82,6 +86,16 @@ export function PhotoGallery({
                 >
                   <DashIcon name="star" className="w-3.5 h-3.5" />
                 </button>
+              )}
+              {studioHref?.(src) && (
+                <Link
+                  href={studioHref(src)!}
+                  aria-label={t("studio.edit_in_studio")}
+                  title={t("studio.edit_in_studio")}
+                  className="w-7 h-7 rounded-lg bg-white/90 text-primary inline-flex items-center justify-center hover:bg-white transition-colors cursor-pointer"
+                >
+                  <DashIcon name="sparkles" className="w-3.5 h-3.5" />
+                </Link>
               )}
               <button
                 type="button"
