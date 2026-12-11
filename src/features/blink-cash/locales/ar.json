@@ -262,7 +262,10 @@
       "reversal": "عكس",
       "flexy_purchase": "شراء فليكسي / بطاقة",
       "flexy_refund": "استرداد فليكسي / بطاقة",
-      "topup_online": "شحن عبر الإنترنت"
+      "topup_online": "شحن عبر الإنترنت",
+      "order_payment": "دفع طلب",
+      "order_earning": "أرباح طلب",
+      "view_order": "عرض الطلب"
     },
     "cancel_reason": {
       "rider": "ألغاه السائق",
@@ -451,6 +454,9 @@
       "quick_hint": "مفصولة بفواصل",
       "require_pin": "اشتراط رمز PIN للسحب",
       "require_pin_desc": "فعّله بعد صدور تحديث التطبيق الذي يطلب الرمز.",
+      "order_payments": "الدفع للطلبات عبر Blink Cash",
+      "order_payments_desc": "يمكن للزبائن دفع طلبات المتاجر والرحلات وطلبات التوصيل من رصيد Blink Cash. معطّل افتراضيًا، ولا يتأثر الدفع نقدًا.",
+      "order_payments_unavailable": "غير متاح بعد: لم يُحدَّث الخادم لدعم هذا الإعداد.",
       "dues_methods": "طرق دفع المستحقات",
       "dues_methods_desc": "تظهر للوكلاء والتجار عند سداد مستحقاتهم",
       "method_id": "المعرّف (مثل ccp)",

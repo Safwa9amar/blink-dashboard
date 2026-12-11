@@ -13,31 +13,34 @@ import {
   searchArgs,
   toOrderCounts,
   toOrderRow,
+  toPaymentMethod,
+  toPaymentStatus,
+  withPayment,
   type OrderRow,
 } from "./list";
 
 const row = (o: Partial<OrderRow> = {}): OrderRow => ({
   id: "id", ref: "A41F9C", type: "merchant", status: "searching", storeName: "Store", customerId: null,
   customerName: "Amina", customerPhone: "+213550", riderId: null, riderName: "", total: 1465,
-  createdAt: "2026-12-02T10:00:00Z", waitFrom: null, attention: false, wilaya: "Alger", ...o,
+  createdAt: "2026-12-02T10:00:00Z", waitFrom: null, attention: false, wilaya: "Alger", paymentMethod: "cash", paymentStatus: null, ...o,
 });
 
 describe("filters", () => {
   it("parses and ignores unknown values", () => {
     expect(parseOrderFilters(new URLSearchParams("tab=zzz&type=ride&range=7d&q=%20abc "))).toEqual({
-      tab: "active", q: "abc", type: "ride", wilaya: "", range: "7d",
+      tab: "active", q: "abc", type: "ride", wilaya: "", range: "7d", payment: "",
     });
   });
   it("omits defaults from the query and round-trips", () => {
     expect(orderFiltersToQuery(parseOrderFilters(new URLSearchParams()))).toBe("");
-    const q = orderFiltersToQuery({ tab: "canceled", q: "x y", type: "", wilaya: "Oran", range: "today" });
-    expect(parseOrderFilters(new URLSearchParams(q))).toEqual({ tab: "canceled", q: "x y", type: "", wilaya: "Oran", range: "today" });
+    const q = orderFiltersToQuery({ tab: "canceled", q: "x y", type: "", wilaya: "Oran", range: "today", payment: "blink_cash" });
+    expect(parseOrderFilters(new URLSearchParams(q))).toEqual({ tab: "canceled", q: "x y", type: "", wilaya: "Oran", range: "today", payment: "blink_cash" });
   });
   it("maps tabs to rpc arguments", () => {
     const now = new Date("2026-12-02T12:00:00Z");
-    expect(searchArgs({ tab: "attention", q: "", type: "", wilaya: "", range: "all" }, now)).toMatchObject({ p_attention: true, p_from: null });
-    expect(searchArgs({ tab: "canceled", q: "", type: "", wilaya: "", range: "all" }, now).p_statuses).toEqual(["canceled", "merchant_rejected"]);
-    expect(searchArgs({ tab: "all", q: "", type: "", wilaya: "", range: "all" }, now).p_statuses).toBeNull();
+    expect(searchArgs({ tab: "attention", q: "", type: "", wilaya: "", range: "all", payment: "" }, now)).toMatchObject({ p_attention: true, p_from: null });
+    expect(searchArgs({ tab: "canceled", q: "", type: "", wilaya: "", range: "all", payment: "" }, now).p_statuses).toEqual(["canceled", "merchant_rejected"]);
+    expect(searchArgs({ tab: "all", q: "", type: "", wilaya: "", range: "all", payment: "" }, now).p_statuses).toBeNull();
   });
   it("starts today at Algiers midnight", () => {
     expect(rangeFrom("today", new Date("2026-12-02T23:30:00Z"))).toBe("2026-12-02T23:00:00.000Z");
@@ -103,12 +106,34 @@ describe("bulk cancel", () => {
 describe("csv", () => {
   it("is injection safe and starts with a BOM", () => {
     const csv = ordersToCsv([row({ customerName: "=HYPERLINK(1)", storeName: 'A "B", C' })], {
-      headers: { ref: "Ref", type: "Type", status: "Status", customer: "Customer", phone: "Phone", store: "Store", rider: "Rider", total: "Total", created: "Created", wilaya: "Wilaya" },
+      headers: { ref: "Ref", type: "Type", status: "Status", customer: "Customer", phone: "Phone", store: "Store", rider: "Rider", total: "Total", created: "Created", wilaya: "Wilaya", payment: "Payment" },
       type: (v) => v,
       status: (v) => v,
+      payment: (v) => v,
     });
     expect(csv.charCodeAt(0)).toBe(0xfeff);
     expect(csv).toContain("'=HYPERLINK(1)");
     expect(csv).toContain('"A ""B"", C"');
+  });
+});
+
+describe("payment", () => {
+  it("a missing method is cash and cash has no status", () => {
+    expect(toPaymentMethod(undefined)).toBe("cash");
+    expect(toPaymentMethod("blink_cash")).toBe("blink_cash");
+    expect(toPaymentMethod("card")).toBe("cash");
+    expect(toPaymentStatus("held", "cash")).toBeNull();
+    expect(toPaymentStatus("captured", "blink_cash")).toBe("captured");
+    expect(toPaymentStatus(undefined, "blink_cash")).toBeNull();
+    expect(toPaymentStatus("weird", "blink_cash")).toBeNull();
+  });
+  it("maps the columns of an orders row and defaults the rest to cash", () => {
+    expect(toOrderRow({ id: "x" })).toMatchObject({ paymentMethod: "cash", paymentStatus: null });
+    expect(toOrderRow({ id: "x", payment_method: "blink_cash", payment_status: "held" })).toMatchObject({ paymentMethod: "blink_cash", paymentStatus: "held" });
+  });
+  it("merges payment columns fetched apart from the search", () => {
+    const rows = withPayment([row({ id: "a" }), row({ id: "b" })], new Map([["a", { payment_method: "blink_cash", payment_status: "released" }]]));
+    expect(rows[0]).toMatchObject({ paymentMethod: "blink_cash", paymentStatus: "released" });
+    expect(rows[1]).toMatchObject({ paymentMethod: "cash", paymentStatus: null });
   });
 });

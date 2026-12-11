@@ -13,7 +13,7 @@ export interface BlinkTransaction {
   total: number;
   status: "completed" | "cancelled" | "pending" | "review" | "reversed";
   /** Which Blink Cash wallet the row belongs to (migration 20261216120000); absent = rider (every older row). */
-  wallet_role?: "rider" | "customer" | null;
+  wallet_role?: "rider" | "customer" | "merchant" | null;
   method: "electronic" | "agent" | "online" | null;
   offer_title: string | null;
   offer_detail: string | null;

@@ -121,6 +121,17 @@ export function SettingsFormView({
             <Toggle on={form.require_pin_for_withdrawal} onClick={() => set("require_pin_for_withdrawal", !form.require_pin_for_withdrawal)} />
           </div>
         </Card>
+        <Card title={t("settings.order_payments")} description={t("settings.order_payments_desc")}>
+          <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2.5">
+            <p className="text-[13px] font-semibold text-text">{t("settings.order_payments")}</p>
+            <Toggle
+              on={form.order_payments_enabled === true}
+              disabled={form.order_payments_enabled === null}
+              onClick={() => set("order_payments_enabled", form.order_payments_enabled === null ? null : !form.order_payments_enabled)}
+            />
+          </div>
+          {form.order_payments_enabled === null && <p className="text-xs text-subtext mt-2">{t("settings.order_payments_unavailable")}</p>}
+        </Card>
         <Card title={t("settings.dues_methods")} description={t("settings.dues_methods_desc")}>
           {form.dues_payment_methods.map((m, i) => (
             <div key={i} className="flex gap-2 mb-2">

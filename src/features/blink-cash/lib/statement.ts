@@ -35,6 +35,29 @@ export function withRunningBalance(entries: StatementEntry[], currentBalance: nu
   });
 }
 
+/** Entry kinds the dashboard has a label for (`entry_kind.<kind>`); anything else shows the raw kind. */
+export const ENTRY_KINDS = [
+  "opening_balance",
+  "deposit",
+  "withdrawal",
+  "trip",
+  "challenge_reward",
+  "offer_bonus",
+  "adjustment",
+  "reversal",
+  "flexy_purchase",
+  "flexy_refund",
+  "topup_online",
+  "order_payment",
+  "order_earning",
+] as const;
+export const isEntryKind = (k: string): boolean => (ENTRY_KINDS as readonly string[]).includes(k);
+
+/** The order an entry pays for / earns from: only an entry whose ref is an order (`ref_type = 'order'`) links. */
+export function entryOrderId(e: { ref_type?: string | null; ref_id?: string | null }): string | null {
+  return e.ref_type === "order" && e.ref_id ? e.ref_id : null;
+}
+
 export const available = (balance: number, held: number) => Math.round((balance - held) * 100) / 100;
 
 /** Signed adjustment from the dialog: credit => +, debit => −. NaN/≤0 -> null. */

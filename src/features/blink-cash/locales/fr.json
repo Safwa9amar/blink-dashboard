@@ -262,7 +262,10 @@
       "reversal": "Contre-passation",
       "flexy_purchase": "Achat Flexy / carte",
       "flexy_refund": "Remboursement Flexy / carte",
-      "topup_online": "Recharge en ligne"
+      "topup_online": "Recharge en ligne",
+      "order_payment": "Paiement de commande",
+      "order_earning": "Gain de commande",
+      "view_order": "Voir la commande"
     },
     "cancel_reason": {
       "rider": "Annulée par le livreur",
@@ -451,6 +454,9 @@
       "quick_hint": "séparés par des virgules",
       "require_pin": "Exiger le PIN pour les retraits",
       "require_pin_desc": "À activer une fois la mise à jour de l'app qui demande le PIN publiée.",
+      "order_payments": "Payer les commandes avec Blink Cash",
+      "order_payments_desc": "Les clients peuvent payer commandes en magasin, courses et livraisons avec leur solde Blink Cash. Désactivé par défaut ; le paiement en espèces reste inchangé.",
+      "order_payments_unavailable": "Pas encore disponible : le serveur n'a pas encore été mis à jour pour ce réglage.",
       "dues_methods": "Modes de paiement des dus",
       "dues_methods_desc": "Proposés aux agents et marchands pour régler leurs dus",
       "method_id": "id (ex. ccp)",

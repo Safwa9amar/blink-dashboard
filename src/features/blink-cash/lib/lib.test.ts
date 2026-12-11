@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dayRange, pageCount, pageRange, parseAuditFilters, parseLedgerFilters, parseWalletFilters, sanitizeSearch, toQuery, walletHref, walletRoleOf } from "./filters";
 import { csvCell, toCsv } from "./csv";
-import { available, signedAdjustment, withRunningBalance } from "./statement";
+import { available, entryOrderId, isEntryKind, signedAdjustment, withRunningBalance } from "./statement";
 import { buildTimeline, needsReason, txActions } from "./lifecycle";
 import { capacityLevel, capacityPercent, capacityRatio, effectiveLimit } from "./capacity";
 import { isMissingSchema, knownErrorCode } from "./errors";
@@ -41,7 +41,8 @@ describe("filters", () => {
     expect(parseWalletFilters({ status: "frozen", q: "x" })).toEqual({ q: "x", status: "frozen", page: 1 });
     expect(parseWalletFilters({ status: "weird" }).status).toBeUndefined();
     expect(parseWalletFilters({ role: "customer" }).role).toBe("customer");
-    expect(parseWalletFilters({ role: "merchant" }).role).toBeUndefined();
+    expect(parseWalletFilters({ role: "merchant" }).role).toBe("merchant");
+    expect(parseWalletFilters({ role: "agent" }).role).toBeUndefined();
     expect(parseLedgerFilters({ wallet_role: "customer" }).wallet_role).toBe("customer");
     expect(parseLedgerFilters({ wallet_role: "x" }).wallet_role).toBeUndefined();
     expect(parseAuditFilters({ action: "wallet.adjust!", page: "2" })).toMatchObject({ action: "wallet.adjust", page: 2 });
@@ -320,7 +321,27 @@ describe("wallet role helpers", () => {
   it("links carry the wallet so an account with two wallets opens the right one", () => {
     expect(walletHref("u1", "customer")).toBe("/blink-cash/wallets/u1?role=customer");
     expect(walletHref("u1", "rider")).toBe("/blink-cash/wallets/u1?role=rider");
-    expect(walletHref("u1", "merchant")).toBe("/blink-cash/wallets/u1");
+    expect(walletHref("u1", "merchant")).toBe("/blink-cash/wallets/u1?role=merchant");
+    expect(walletHref("u1", "agent")).toBe("/blink-cash/wallets/u1");
     expect(walletHref("u1")).toBe("/blink-cash/wallets/u1");
+  });
+});
+
+describe("order payments", () => {
+  it("labels the two order entry kinds and links only order refs", () => {
+    expect(isEntryKind("order_payment")).toBe(true);
+    expect(isEntryKind("order_earning")).toBe(true);
+    expect(isEntryKind("mystery")).toBe(false);
+    expect(entryOrderId({ ref_type: "order", ref_id: "o1" })).toBe("o1");
+    expect(entryOrderId({ ref_type: "trip", ref_id: "t1" })).toBeNull();
+    expect(entryOrderId({ ref_type: "order", ref_id: null })).toBeNull();
+  });
+  it("order_payments_enabled is null until the server returns it, and is only sent when known", () => {
+    expect(normalizeSettings({}).order_payments_enabled).toBeNull();
+    expect(normalizeSettings({ order_payments_enabled: false }).order_payments_enabled).toBe(false);
+    const off = validateSettings(toSettingsForm(SETTINGS_DEFAULTS));
+    expect(off.ok && "order_payments_enabled" in off.payload).toBe(false);
+    const on = validateSettings(toSettingsForm({ ...SETTINGS_DEFAULTS, order_payments_enabled: true }));
+    expect(on.ok && on.payload.order_payments_enabled).toBe(true);
   });
 });

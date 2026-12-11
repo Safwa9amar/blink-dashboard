@@ -17,6 +17,8 @@ import {
   OfferDialog,
   OrderStats,
   OrderTabs,
+  PAYMENT_METHODS,
+  PaymentBadge,
   bulkCancelSelection,
   canStaffAct,
   downloadText,
@@ -96,10 +98,11 @@ export default function OrdersClient({ role, initialFilters, initialPage, initia
   const csvLabels = {
     headers: {
       ref: t("list.csv.ref"), type: t("type"), status: t("status"), customer: t("list.columns.customer"), phone: t("list.csv.phone"),
-      store: t("store"), rider: t("list.columns.rider"), total: t("total"), created: tc("created"), wilaya: t("list.csv.wilaya"),
+      store: t("store"), rider: t("list.columns.rider"), total: t("total"), created: tc("created"), wilaya: t("list.csv.wilaya"), payment: t("list.csv.payment"),
     },
     type: typeLabel,
     status: statusLabel,
+    payment: (v: (typeof PAYMENT_METHODS)[number]) => t(`payment.${v}`),
   };
   const stamp = () => new Date().toISOString().slice(0, 10);
 
@@ -197,6 +200,12 @@ export default function OrdersClient({ role, initialFilters, initialPage, initia
         );
       },
     },
+    {
+      key: "payment",
+      label: t("list.columns.payment"),
+      sortable: false,
+      render: (r) => <PaymentBadge method={r.paymentMethod} status={r.paymentStatus} />,
+    },
     { key: "total", label: t("total"), sortable: false, render: (r) => <span className="font-mono text-[13px] font-medium tabular-nums">{da(r.total)}</span> },
     {
       key: "action",
@@ -283,7 +292,20 @@ export default function OrdersClient({ role, initialFilters, initialPage, initia
             </option>
           ))}
         </select>
+        <select aria-label={t("list.payment_label")} className={`${fInput} !w-auto`} value={filters.payment} onChange={(e) => patch({ payment: e.target.value as OrderFilters["payment"] })}>
+          <option value="">{t("list.all_payments")}</option>
+          {PAYMENT_METHODS.map((m) => (
+            <option key={m} value={m}>
+              {t(`payment.${m}`)}
+            </option>
+          ))}
+        </select>
       </div>
+      {filters.payment && (applied.q || applied.wilaya || applied.tab === "attention") && (
+        <p role="status" className="mb-3 text-xs text-subtext">
+          {t("list.payment_filter_note")}
+        </p>
+      )}
 
       {selected.size > 0 && (
         <div role="region" aria-label={t("list.bulk_label")} className="mb-3 flex flex-wrap items-center gap-2.5 rounded-xl border border-primary/30 bg-soft-pink px-4 py-2.5">

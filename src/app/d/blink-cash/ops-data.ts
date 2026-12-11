@@ -279,9 +279,9 @@ export async function getWalletDetail(
     actorName: r.actor_id ? (actorNames.get(r.actor_id)?.name ?? null) : null,
   }));
 
-  // Only this wallet's requests (rider / customer); other roles' wallets have no transactions rows.
+  // Only this wallet's requests (rider / customer / merchant); other roles' wallets have no transactions rows.
   let txQuery = sb.from("transactions").select("*").eq("user_id", userId);
-  if (w.role === "rider" || w.role === "customer") txQuery = txQuery.eq("wallet_role", w.role);
+  if (w.role === "rider" || w.role === "customer" || w.role === "merchant") txQuery = txQuery.eq("wallet_role", w.role);
   const { data: tx } = await txQuery.order("created_at", { ascending: false }).limit(20);
   const txList = ((tx as unknown as BlinkTransaction[] | null) ?? []).map((t) => ({
     ...t,

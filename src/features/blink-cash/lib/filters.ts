@@ -8,14 +8,16 @@ export const TX_TYPES = ["deposit", "withdrawal"] as const;
 export const TX_STATUSES = ["pending", "review", "completed", "cancelled", "reversed"] as const;
 export const TX_METHODS = ["agent", "electronic", "online"] as const;
 export const WALLET_STATUSES = ["active", "frozen"] as const;
-/** The two Blink Cash wallets an account can own (a rider and a customer wallet are separate). */
-export const WALLET_ROLES = ["rider", "customer"] as const;
+/** The Blink Cash wallets an account can own (rider, customer and merchant wallets are separate). */
+export const WALLET_ROLES = ["rider", "customer", "merchant"] as const;
 export type WalletRole = (typeof WALLET_ROLES)[number];
+/** Wallets staff can adjust / freeze from the console (the merchant wallet is read-only here). */
+export type ActionWalletRole = "rider" | "customer";
 /** A row's wallet: transactions older than the customer wallet carry no wallet_role and are rider rows. */
 /** Link to a wallet page; the role picks the wallet when an account has both. */
 export const walletHref = (userId: string, role?: string | null) =>
-  `/blink-cash/wallets/${userId}${role === "customer" || role === "rider" ? `?role=${role}` : ""}`;
-export const walletRoleOf = (v: unknown): WalletRole => (v === "customer" ? "customer" : "rider");
+  `/blink-cash/wallets/${userId}${role === "customer" || role === "rider" || role === "merchant" ? `?role=${role}` : ""}`;
+export const walletRoleOf = (v: unknown): WalletRole => (v === "customer" || v === "merchant" ? v : "rider");
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const pick = <T extends string>(v: string | string[] | undefined, allowed: readonly T[]): T | undefined => {

@@ -21,6 +21,7 @@ export {
 } from "./detail";
 export { DetailField } from "./components/detail-field";
 export { PersonValue } from "./components/person-value";
+export { PaymentBadge } from "./components/payment-badge";
 export { RatingStars } from "./components/rating-stars";
 export { StopItem } from "./components/stop-item";
 export * from "./list";

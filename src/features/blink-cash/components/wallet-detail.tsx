@@ -5,12 +5,13 @@ import { useLocale, useTranslations } from "next-intl";
 import { Badge, Button, Card, DashIcon, DataTable, StatCard, type Column } from "@/components/ui";
 import { adjustWallet, freezeWallet, unfreezeWallet } from "@/app/d/blink-cash/ops-action";
 import { TX_STATUS_VARIANT, formatDA } from "../data";
-import type { WalletRole } from "../lib/filters";
+import type { ActionWalletRole as WalletRole } from "../lib/filters";
 import { formatDateTime, shortId, signedDA } from "../lib/format";
 import { available, signedAdjustment, type StatementRow } from "../lib/statement";
 import type { LedgerRow, TFn } from "../types";
 import type { WalletDetail } from "../ops-types";
 import { ActionDialog, ExportLink, Pagination, useDialog } from "./ops-shared";
+import { EntryKind } from "./entry-kind";
 import { WalletRoleBadge } from "./wallet-role-badge";
 
 export const ENTRIES_PAGE = 50;
@@ -84,7 +85,7 @@ export function WalletDetailView({ detail, transactions, page }: { detail: Walle
 
   const entryColumns: Column<StatementRow & { actorName: string | null }>[] = [
     { key: "created_at", label: t("col.when"), render: (e) => <span className="text-subtext whitespace-nowrap">{formatDateTime(e.created_at, locale)}</span> },
-    { key: "kind", label: t("wallet.col_kind"), render: (e) => <Badge>{t(`entry_kind.${e.kind}`)}</Badge> },
+    { key: "kind", label: t("wallet.col_kind"), render: (e) => <EntryKind t={t} entry={e} /> },
     {
       key: "memo",
       label: t("wallet.col_memo"),

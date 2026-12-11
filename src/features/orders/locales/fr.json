@@ -182,12 +182,14 @@
         "order": "Commande",
         "customer": "Client",
         "rider": "Livreur",
-        "waiting": "Attente"
+        "waiting": "Attente",
+        "payment": "Paiement"
       },
       "csv": {
         "ref": "Commande",
         "phone": "Téléphone",
-        "wilaya": "Wilaya"
+        "wilaya": "Wilaya",
+        "payment": "Paiement"
       },
       "no_rider": "Pas encore de livreur",
       "actions": {
@@ -212,7 +214,10 @@
       "load_error": "Impossible de charger les commandes : {error}",
       "empty_filtered": "Essayez d'autres filtres ou une autre recherche.",
       "migration": "La recherche de commandes est en cours de mise en place sur le serveur. Liste simple affichée pour l'instant : recherche, période, wilaya et « à surveiller » ne sont pas encore appliqués.",
-      "all_wilayas": "Toutes les wilayas"
+      "all_wilayas": "Toutes les wilayas",
+      "payment_label": "Mode de paiement",
+      "all_payments": "Tous les paiements",
+      "payment_filter_note": "Avec un filtre de paiement, la recherche, la wilaya et « À traiter » ne sont pas appliquées."
     },
     "staff": {
       "actions": "Actions sur la commande",
@@ -365,6 +370,17 @@
         "compensate": "{who} a émis un coupon de compensation de {amount}",
         "note": "{who} a ajouté une note",
         "pending": "Les actions de l'équipe apparaîtront ici une fois la mise à jour du serveur appliquée."
+      }
+    },
+    "payment": {
+      "method": "Mode de paiement",
+      "status": "Statut du paiement",
+      "cash": "Espèces",
+      "blink_cash": "Blink Cash",
+      "statuses": {
+        "held": "Réservé",
+        "captured": "Débité",
+        "released": "Libéré"
       }
     }
   }

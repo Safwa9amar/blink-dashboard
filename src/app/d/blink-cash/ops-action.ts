@@ -11,7 +11,7 @@ import { blinkApi, type BlinkApiMethod } from "@/lib/blink-api";
 import { blinkApiErrorMessage } from "@/lib/blink-api-errors";
 import { DUES_ROLES } from "./data";
 import { knownErrorCode } from "@/features/blink-cash/lib/errors";
-import type { WalletRole } from "@/features/blink-cash/lib/filters";
+import type { ActionWalletRole as WalletRole } from "@/features/blink-cash/lib/filters";
 import { validateSettings, type SettingsForm } from "@/features/blink-cash/lib/settings";
 import { validateOffer, type OfferForm } from "@/features/blink-cash/lib/offers";
 

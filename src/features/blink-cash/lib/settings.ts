@@ -32,6 +32,8 @@ export interface BlinkCashSettings {
   quick_amounts: number[];
   dues_payment_methods: DuesMethod[];
   adjust_limit_finance_admin: number;
+  /** Customers may pay orders from their wallet. null = the server does not return the field yet (migration pending). */
+  order_payments_enabled: boolean | null;
   updated_by?: string | null;
   updated_at?: string | null;
 }
@@ -54,6 +56,7 @@ export const SETTINGS_DEFAULTS: BlinkCashSettings = {
   quick_amounts: [1000, 2000, 5000, 10000],
   dues_payment_methods: [],
   adjust_limit_finance_admin: 50000,
+  order_payments_enabled: null,
 };
 
 const num = (v: unknown, d: number) => {
@@ -88,6 +91,7 @@ export function normalizeSettings(row: Record<string, unknown> | null | undefine
     quick_amounts: Array.isArray(r.quick_amounts) ? r.quick_amounts.map(Number).filter((n) => Number.isFinite(n)) : d.quick_amounts,
     dues_payment_methods: arr(r.dues_payment_methods, (m) => ({ id: String(m.id ?? ""), label: String(m.label ?? "") })),
     adjust_limit_finance_admin: num(r.adjust_limit_finance_admin, d.adjust_limit_finance_admin),
+    order_payments_enabled: typeof r.order_payments_enabled === "boolean" ? r.order_payments_enabled : null,
     updated_by: typeof r.updated_by === "string" ? r.updated_by : null,
     updated_at: typeof r.updated_at === "string" ? r.updated_at : null,
   };
@@ -114,6 +118,8 @@ export interface SettingsForm {
   quick_amounts: string;
   dues_payment_methods: DuesMethod[];
   adjust_limit_finance_admin: string;
+  /** null = unsupported by the server: the switch is disabled and the field is never sent. */
+  order_payments_enabled: boolean | null;
 }
 
 export function toSettingsForm(s: BlinkCashSettings): SettingsForm {
@@ -134,10 +140,14 @@ export function toSettingsForm(s: BlinkCashSettings): SettingsForm {
     quick_amounts: s.quick_amounts.join(", "),
     dues_payment_methods: s.dues_payment_methods.map((m) => ({ ...m })),
     adjust_limit_finance_admin: String(s.adjust_limit_finance_admin),
+    order_payments_enabled: s.order_payments_enabled,
   };
 }
 
-export type SettingsPayload = Omit<BlinkCashSettings, "updated_by" | "updated_at">;
+export type SettingsPayload = Omit<BlinkCashSettings, "updated_by" | "updated_at" | "order_payments_enabled"> & {
+  /** Only present when the server returned the field. */
+  order_payments_enabled?: boolean;
+};
 export type SettingsErrors = Partial<Record<keyof SettingsForm, string>>;
 
 const parseNum = (s: string) => (s.trim() === "" ? NaN : Number(s.replace(/\s/g, "").replace(",", ".")));
@@ -217,6 +227,7 @@ export function validateSettings(f: SettingsForm): { ok: true; payload: Settings
       quick_amounts,
       dues_payment_methods: f.dues_payment_methods.map((m) => ({ id: m.id.trim(), label: m.label.trim() })),
       adjust_limit_finance_admin,
+      ...(f.order_payments_enabled === null ? {} : { order_payments_enabled: f.order_payments_enabled }),
     },
   };
 }

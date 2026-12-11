@@ -14,6 +14,7 @@ import type { StatementEntry } from "../lib/statement";
 import type { TFn } from "../types";
 import { FailureReason, GW_STATUS_VARIANT, RecheckButton } from "./online-payments";
 import { ActionDialog, useDialog, type DialogField } from "./ops-shared";
+import { EntryKind } from "./entry-kind";
 import { WalletRoleBadge } from "./wallet-role-badge";
 
 function ActionButton({ t, action, id, reference }: { t: TFn; action: TxAction; id: string; reference: string | null }) {
@@ -112,7 +113,7 @@ export function TxDetailView({ detail }: { detail: TxDetail }) {
 
   const entryColumns: Column<StatementEntry>[] = [
     { key: "created_at", label: t("col.when"), render: (e) => <span className="text-subtext whitespace-nowrap">{formatDateTime(e.created_at, locale)}</span> },
-    { key: "kind", label: t("wallet.col_kind"), render: (e) => <Badge>{t(`entry_kind.${e.kind}`)}</Badge> },
+    { key: "kind", label: t("wallet.col_kind"), render: (e) => <EntryKind t={t} entry={e} /> },
     {
       key: "amount",
       label: t("col.amount"),

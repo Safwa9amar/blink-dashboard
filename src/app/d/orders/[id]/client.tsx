@@ -27,6 +27,7 @@ import {
   type OrderDialog,
   type StaffAction,
   DetailField,
+  PaymentBadge,
   PersonValue,
   RatingStars,
   StopItem,
@@ -384,6 +385,9 @@ export default function OrderDetailClient({
                 {label(o.courier.paidBy)}
               </DetailField>
             )}
+            <DetailField label={t("payment.method")}>
+              <PaymentBadge method={o.paymentMethod} status={o.paymentStatus} />
+            </DetailField>
             <DetailField label={t("total")}>
               <span className="text-base font-semibold tabular-nums">
                 {da(o.total)}

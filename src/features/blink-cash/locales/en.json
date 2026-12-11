@@ -262,7 +262,10 @@
       "reversal": "Reversal",
       "flexy_purchase": "Flexy / card purchase",
       "flexy_refund": "Flexy / card refund",
-      "topup_online": "Online top-up"
+      "topup_online": "Online top-up",
+      "order_payment": "Order payment",
+      "order_earning": "Order earning",
+      "view_order": "View order"
     },
     "cancel_reason": {
       "rider": "Cancelled by the rider",
@@ -451,6 +454,9 @@
       "quick_hint": "comma-separated",
       "require_pin": "Require PIN for withdrawals",
       "require_pin_desc": "Turn on after the app update that asks for the PIN is out.",
+      "order_payments": "Pay for orders with Blink Cash",
+      "order_payments_desc": "Customers can pay store orders, rides and courier requests from their Blink Cash balance. Off by default; cash payment is unaffected.",
+      "order_payments_unavailable": "Not available yet: the server has not been updated to support this setting.",
       "dues_methods": "Dues payment methods",
       "dues_methods_desc": "Shown to agents and merchants when they pay their dues",
       "method_id": "id (e.g. ccp)",

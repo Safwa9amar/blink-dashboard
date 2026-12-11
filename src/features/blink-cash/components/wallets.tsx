@@ -89,6 +89,7 @@ export function Wallets({
           ["", t("f.all_wallets")],
           ["rider", t("wallet_role.rider")],
           ["customer", t("wallet_role.customer")],
+          ["merchant", t("wallet_role.merchant")],
         ]}
         value={filters.role ?? ""}
         onChange={(v) => go({ role: v || undefined, q: filters.q })}

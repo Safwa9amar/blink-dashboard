@@ -2,6 +2,7 @@
 // src/app/d/orders/[id]/page.tsx fetches the rows. The person / stop / GPS-trail
 // mappers are shared with the trip detail page (src/features/trips/detail.ts).
 import type { MapMarker } from "@/components/map/types";
+import { toPaymentMethod, toPaymentStatus, type PaymentMethod, type PaymentStatus } from "./list";
 
 type Rec = Record<string, unknown>;
 const isRec = (v: unknown): v is Rec =>
@@ -150,6 +151,9 @@ export interface OrderTrip {
 
 export interface OrderDetail {
   id: string;
+  /** `orders.payment_method` (cash when the column is missing) and, for Blink Cash, its status. */
+  paymentMethod: PaymentMethod;
+  paymentStatus: PaymentStatus | null;
   type: string;
   status: string;
   createdAt: string;
@@ -284,8 +288,11 @@ export function toOrderDetail(row: unknown): OrderDetail | null {
     rejectReason: strOrNull(row.merchant_reject_reason),
   };
 
+  const paymentMethod = toPaymentMethod(row.payment_method);
   return {
     id: row.id,
+    paymentMethod,
+    paymentStatus: toPaymentStatus(row.payment_status, paymentMethod),
     type: str(row.type),
     status: str(row.status),
     createdAt: str(row.created_at),

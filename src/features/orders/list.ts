@@ -26,6 +26,17 @@ export const ORDER_TYPES = ["merchant", "shopper", "courier", "ride"] as const;
 export const ORDER_RANGES = ["today", "7d", "30d", "all"] as const;
 export type OrderRange = (typeof ORDER_RANGES)[number];
 
+/** How the customer pays. A missing column / value (before the Blink Cash order-payments migration) is cash. */
+export const PAYMENT_METHODS = ["cash", "blink_cash"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHODS)[number];
+export const PAYMENT_STATUSES = ["held", "captured", "released"] as const;
+export type PaymentStatus = (typeof PAYMENT_STATUSES)[number];
+
+export const toPaymentMethod = (v: unknown): PaymentMethod => (v === "blink_cash" ? "blink_cash" : "cash");
+/** Cash orders have no payment status; an unknown value reads as none. */
+export const toPaymentStatus = (v: unknown, method: PaymentMethod): PaymentStatus | null =>
+  method === "blink_cash" && (PAYMENT_STATUSES as readonly string[]).includes(v as string) ? (v as PaymentStatus) : null;
+
 export interface OrderFilters {
   tab: OrderTab;
   q: string;
@@ -34,9 +45,11 @@ export interface OrderFilters {
   /** "" = any wilaya */
   wilaya: string;
   range: OrderRange;
+  /** "" = any payment method */
+  payment: "" | PaymentMethod;
 }
 
-export const DEFAULT_ORDER_FILTERS: OrderFilters = { tab: "active", q: "", type: "", wilaya: "", range: "all" };
+export const DEFAULT_ORDER_FILTERS: OrderFilters = { tab: "active", q: "", type: "", wilaya: "", range: "all", payment: "" };
 
 type Params = Record<string, string | string[] | undefined> | URLSearchParams;
 const first = (p: Params, key: string): string => {
@@ -50,12 +63,14 @@ export function parseOrderFilters(p: Params): OrderFilters {
   const tab = first(p, "tab");
   const type = first(p, "type");
   const range = first(p, "range");
+  const payment = first(p, "payment");
   return {
     tab: (ORDER_TABS as readonly string[]).includes(tab) ? (tab as OrderTab) : DEFAULT_ORDER_FILTERS.tab,
     q: first(p, "q").trim().slice(0, 80),
     type: (ORDER_TYPES as readonly string[]).includes(type) ? type : "",
     wilaya: first(p, "wilaya").trim().slice(0, 40),
     range: (ORDER_RANGES as readonly string[]).includes(range) ? (range as OrderRange) : DEFAULT_ORDER_FILTERS.range,
+    payment: (PAYMENT_METHODS as readonly string[]).includes(payment) ? (payment as PaymentMethod) : "",
   };
 }
 
@@ -67,6 +82,7 @@ export function orderFiltersToQuery(f: OrderFilters): string {
   if (f.type) sp.set("type", f.type);
   if (f.wilaya) sp.set("wilaya", f.wilaya);
   if (f.range !== DEFAULT_ORDER_FILTERS.range) sp.set("range", f.range);
+  if (f.payment) sp.set("payment", f.payment);
   return sp.toString();
 }
 
@@ -117,6 +133,12 @@ export function isMissingTable(error: { code?: string | null; message?: string |
   return error.code === "42P01" || error.code === "PGRST205";
 }
 
+/** A column is not in the database yet: Postgres 42703 / PostgREST PGRST204. */
+export function isMissingColumn(error: { code?: string | null; message?: string | null } | null | undefined): boolean {
+  if (!error) return false;
+  return error.code === "42703" || error.code === "PGRST204" || /column .* does not exist|could not find the .* column/i.test(error.message ?? "");
+}
+
 export interface OrderRow {
   id: string;
   ref: string;
@@ -134,6 +156,9 @@ export interface OrderRow {
   waitFrom: string | null;
   attention: boolean;
   wilaya: string | null;
+  paymentMethod: PaymentMethod;
+  /** Blink Cash orders only: held (reserved) → captured (charged) or released. */
+  paymentStatus: PaymentStatus | null;
 }
 
 type Rec = Record<string, unknown>;
@@ -147,6 +172,7 @@ const n = (v: unknown) => {
 /** One `admin_search_orders` row (or a plain `orders` row in the fallback) to a view row. */
 export function toOrderRow(r: Rec): OrderRow {
   const id = s(r.id);
+  const paymentMethod = toPaymentMethod(r.payment_method);
   return {
     id,
     // short_ref arrives as "#A41F9C12"; the views add their own "#".
@@ -164,7 +190,22 @@ export function toOrderRow(r: Rec): OrderRow {
     waitFrom: sn(r.wait_from),
     attention: r.attention === true,
     wilaya: sn(r.wilaya),
+    paymentMethod,
+    paymentStatus: toPaymentStatus(r.payment_status, paymentMethod),
   };
+}
+
+/**
+ * Merges `orders.payment_method` / `payment_status` (fetched apart from the search RPC, which does not
+ * return them) into mapped rows. Ids missing from the map stay cash.
+ */
+export function withPayment(rows: OrderRow[], pay: ReadonlyMap<string, { payment_method?: unknown; payment_status?: unknown }>): OrderRow[] {
+  return rows.map((r) => {
+    const p = pay.get(r.id);
+    if (!p) return r;
+    const paymentMethod = toPaymentMethod(p.payment_method);
+    return { ...r, paymentMethod, paymentStatus: toPaymentStatus(p.payment_status, paymentMethod) };
+  });
 }
 
 export interface OrderCounts {
@@ -231,15 +272,16 @@ export function bulkCancelSelection(rows: OrderRow[], selected: ReadonlySet<stri
 }
 
 export interface CsvLabels {
-  headers: Record<"ref" | "type" | "status" | "customer" | "phone" | "store" | "rider" | "total" | "created" | "wilaya", string>;
+  headers: Record<"ref" | "type" | "status" | "customer" | "phone" | "store" | "rider" | "total" | "created" | "wilaya" | "payment", string>;
   type: (v: string) => string;
   status: (v: string) => string;
+  payment: (v: PaymentMethod) => string;
 }
 
 /** CSV of order rows (formula-injection safe through csvCell), UTF-8 BOM first. */
 export function ordersToCsv(rows: OrderRow[], l: CsvLabels): string {
   const h = l.headers;
-  const head = [h.ref, h.type, h.status, h.customer, h.phone, h.store, h.rider, h.total, h.created, h.wilaya];
+  const head = [h.ref, h.type, h.status, h.customer, h.phone, h.store, h.rider, h.total, h.created, h.wilaya, h.payment];
   const body = rows.map((r) =>
     [
       r.ref,
@@ -252,6 +294,7 @@ export function ordersToCsv(rows: OrderRow[], l: CsvLabels): string {
       r.total,
       r.createdAt,
       r.wilaya,
+      l.payment(r.paymentMethod),
     ]
       .map(csvCell)
       .join(","),

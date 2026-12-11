@@ -182,12 +182,14 @@
         "order": "Order",
         "customer": "Customer",
         "rider": "Rider",
-        "waiting": "Waiting"
+        "waiting": "Waiting",
+        "payment": "Payment"
       },
       "csv": {
         "ref": "Order",
         "phone": "Phone",
-        "wilaya": "Wilaya"
+        "wilaya": "Wilaya",
+        "payment": "Payment"
       },
       "no_rider": "No rider yet",
       "actions": {
@@ -212,7 +214,10 @@
       "load_error": "Couldn't load orders: {error}",
       "empty_filtered": "Try other filters or a different search.",
       "migration": "The order search is still being set up on the server. Showing the simple list for now: search, period, wilaya and needs-attention are not applied yet.",
-      "all_wilayas": "All wilayas"
+      "all_wilayas": "All wilayas",
+      "payment_label": "Payment method",
+      "all_payments": "All payments",
+      "payment_filter_note": "With a payment filter, search text, wilaya and \"Needs attention\" are not applied."
     },
     "staff": {
       "actions": "Order actions",
@@ -365,6 +370,17 @@
         "compensate": "{who} issued a compensation coupon of {amount}",
         "note": "{who} added a note",
         "pending": "Staff actions will show here once the server update is applied."
+      }
+    },
+    "payment": {
+      "method": "Payment method",
+      "status": "Payment status",
+      "cash": "Cash",
+      "blink_cash": "Blink Cash",
+      "statuses": {
+        "held": "Reserved",
+        "captured": "Charged",
+        "released": "Released"
       }
     }
   }
