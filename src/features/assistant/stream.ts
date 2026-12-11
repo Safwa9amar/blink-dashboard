@@ -1,5 +1,5 @@
 import { createSseParser, toStreamEvent } from "./sse";
-import type { AssistantErrorCode, StreamEvent } from "./types";
+import type { AssistantErrorCode, PageContext, StreamEvent } from "./types";
 
 export class AssistantStreamError extends Error {
   constructor(
@@ -29,17 +29,19 @@ export async function streamAssistantChat(opts: {
   threadId: string;
   message: string;
   locale: string;
+  /** The page the staff member is on; older servers ignore it. */
+  page?: PageContext | null;
   signal: AbortSignal;
   onEvent: (e: StreamEvent) => void;
 }): Promise<void> {
-  const { bases, token, threadId, message, locale, signal, onEvent } = opts;
+  const { bases, token, threadId, message, locale, page, signal, onEvent } = opts;
   let res: Response | null = null;
   for (const base of bases) {
     try {
       res = await fetch(`${base}/assistant/threads/${encodeURIComponent(threadId)}/chat`, {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", Accept: "text/event-stream" },
-        body: JSON.stringify({ message, locale }),
+        body: JSON.stringify({ message, locale, ...(page ? { page } : {}) }),
         signal,
       });
       break;

@@ -7,6 +7,7 @@ import type { ChatMessage } from "../types";
 import { AssistantMarkdown } from "./assistant-markdown";
 import { ToolActivity } from "./tool-activity";
 import { ActionList, type DecideFn } from "./action-card";
+import { PageNotes } from "./page-notes";
 
 export function MessageBubble({ message, onDecide }: { message: ChatMessage; onDecide: DecideFn }) {
   const t = useTranslations("assistant");
@@ -53,6 +54,7 @@ export function MessageBubble({ message, onDecide }: { message: ChatMessage; onD
             </span>
           )
         )}
+        <PageNotes notes={message.pageNotes} />
         <ActionList actions={message.actions} onDecide={onDecide} />
         {!message.streaming && message.content && (
           <div className="mt-1.5 flex justify-end opacity-60 transition-opacity group-hover:opacity-100 focus-within:opacity-100">

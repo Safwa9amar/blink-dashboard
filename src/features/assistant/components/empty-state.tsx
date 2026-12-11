@@ -12,7 +12,10 @@ export function AssistantEmptyState({
   staffName,
   tools,
   onPick,
+  pageLabel,
 }: {
+  /** The page they are on: adds a starter about it. */
+  pageLabel?: string | null;
   staffRole: StaffRole;
   staffName: string;
   tools: AssistantToolInfo[];
@@ -33,6 +36,16 @@ export function AssistantEmptyState({
       <p className="mt-1 text-xs text-subtext">{canPropose ? t("propose_note") : t("readonly_note")}</p>
 
       <div className="mt-5 grid w-full gap-2">
+        {pageLabel && (
+          <button
+            type="button"
+            onClick={() => onPick(t("page.starter"))}
+            className="flex items-center gap-2 rounded-xl border border-primary/40 bg-soft-pink px-3.5 py-2.5 text-start text-[13px] text-text transition-colors hover:border-primary cursor-pointer"
+          >
+            <DashIcon name="sparkles" className="h-4 w-4 shrink-0 text-primary" />
+            <span>{t("page.starter_label", { page: pageLabel })}</span>
+          </button>
+        )}
         {startersFor(staffRole).map((key) => {
           const text = t(`starters.${key}` as never);
           return (

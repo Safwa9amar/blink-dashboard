@@ -99,6 +99,18 @@
         "not_found": "Cette proposition n'existe plus.",
         "generic": "Impossible d'effectuer l'action. Réessayez."
       }
+    },
+    "page": {
+      "sees": "Voit cette page : {page}",
+      "sees_hint": "L'assistant sait sur quelle page vous êtes et peut remplir son formulaire. Il n'enregistre jamais à votre place.",
+      "starter_label": "Aide-moi sur cette page ({page})",
+      "starter": "Que peux-tu faire pour moi sur cette page ?",
+      "filled": "{count, plural, one {# champ rempli sur cette page} other {# champs remplis sur cette page}}",
+      "fill_failed": "Impossible de remplir le formulaire. La page a changé.",
+      "not_filled": "Non remplis : {fields}",
+      "review_hint": "Rien n'est encore enregistré. Vérifiez, puis utilisez le bouton de la page.",
+      "opened": "Page ouverte : {path}",
+      "open_failed": "Impossible d'ouvrir {path}"
     }
   }
 }

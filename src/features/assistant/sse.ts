@@ -1,3 +1,4 @@
+import { toPageAction } from "./page-context";
 import type { AssistantAction, AssistantActionStatus, AssistantErrorCode, StreamEvent } from "./types";
 
 export interface RawSseEvent {
@@ -96,6 +97,10 @@ export function toStreamEvent(raw: RawSseEvent): StreamEvent | null {
     case "action": {
       const action = toAssistantAction(o);
       return action ? { type: "action", action } : null;
+    }
+    case "page": {
+      const action = toPageAction(o);
+      return action ? { type: "page", action } : null;
     }
     case "tool": {
       const status = o.status;

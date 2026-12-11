@@ -99,6 +99,18 @@
         "not_found": "This proposal no longer exists.",
         "generic": "Couldn't do that. Try again."
       }
+    },
+    "page": {
+      "sees": "Sees this page: {page}",
+      "sees_hint": "The assistant knows which page you are on and can fill its form. It never saves for you.",
+      "starter_label": "Help me with this page ({page})",
+      "starter": "What can you do for me on this page?",
+      "filled": "{count, plural, one {Filled # field on this page} other {Filled # fields on this page}}",
+      "fill_failed": "Couldn't fill the form. The page changed.",
+      "not_filled": "Not filled: {fields}",
+      "review_hint": "Nothing is saved yet. Review it, then use the page's own button.",
+      "opened": "Opened {path}",
+      "open_failed": "Couldn't open {path}"
     }
   }
 }

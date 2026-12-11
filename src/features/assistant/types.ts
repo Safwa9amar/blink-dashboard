@@ -47,12 +47,56 @@ export interface ToolRun {
   rowCount?: number;
 }
 
+export type PageFieldKind = "text" | "textarea" | "number" | "date" | "datetime" | "time" | "select" | "choice" | "checkbox" | "switch";
+
+/** A form control on the page the staff member is looking at. */
+export interface PageField {
+  /** f1, f2… in page order; only valid for the snapshot it came from. */
+  id: string;
+  label: string;
+  kind: PageFieldKind;
+  /** Current value ("true" / "false" for checkbox and switch). */
+  value?: string;
+  /** Allowed values for select / choice. */
+  options?: string[];
+  required?: boolean;
+  /** The card, section or modal the field sits in. */
+  group?: string;
+}
+
+export interface PageNavEntry {
+  path: string;
+  label: string;
+}
+
+/** What the assistant is told about the current page, sent with each message. */
+export interface PageContext {
+  path: string;
+  title: string;
+  text: string;
+  fields: PageField[];
+  /** Pages this staff member's role can open. */
+  nav: PageNavEntry[];
+}
+
+/** Something the assistant asks the browser to do on the page (never a save). */
+export type PageAction =
+  | { id: string; kind: "fill"; fields: { id: string; value: string }[] }
+  | { id: string; kind: "navigate"; path: string };
+
+/** What happened when a page action ran, shown in the chat. */
+export type PageNote =
+  | { id: string; kind: "fill"; filled: string[]; failed: string[] }
+  | { id: string; kind: "navigate"; path: string; ok: boolean };
+
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
   content: string;
   tools: ToolRun[];
   actions: AssistantAction[];
+  /** Live only: what the assistant did on the page during this answer. */
+  pageNotes?: PageNote[];
   streaming?: boolean;
   /** Set on an assistant turn that failed. */
   errorCode?: AssistantErrorCode;
@@ -79,6 +123,7 @@ export type StreamEvent =
   | { type: "tool"; id: string; name: string; title: string; status: "start" | "done" | "error"; rowCount?: number; ms?: number }
   | { type: "delta"; text: string }
   | { type: "action"; action: AssistantAction }
+  | { type: "page"; action: PageAction }
   | { type: "done"; messageId: string }
   | { type: "error"; message: string; code: AssistantErrorCode };
 

@@ -6,6 +6,7 @@ import { DashIcon } from "@/components/ui";
 import type { StaffRole } from "@/lib/auth/access";
 import { useAssistantStore } from "../store";
 import { useAssistantChat } from "../use-assistant-chat";
+import { usePageBridge } from "../use-page-bridge";
 import { AssistantPanel } from "./assistant-panel";
 
 /** Floating assistant launcher + panel, mounted once in the dashboard shell. */
@@ -16,7 +17,8 @@ export function AssistantChatHead({ staffRole, staffName }: { staffRole: StaffRo
   const setOpen = useAssistantStore((s) => s.setOpen);
   const toggle = useAssistantStore((s) => s.toggle);
   const unread = useAssistantStore((s) => s.unread);
-  const chat = useAssistantChat(locale);
+  const { bridge, pageLabel } = usePageBridge(staffRole);
+  const chat = useAssistantChat(locale, bridge);
 
   const enabled = chat.configState.state !== "ready" || chat.configState.config.enabled;
 
@@ -43,7 +45,7 @@ export function AssistantChatHead({ staffRole, staffName }: { staffRole: StaffRo
   return (
     <>
       {open && (
-        <AssistantPanel chat={chat} config={config} staffRole={staffRole} staffName={staffName} onClose={() => setOpen(false)} />
+        <AssistantPanel chat={chat} config={config} staffRole={staffRole} staffName={staffName} pageLabel={pageLabel} onClose={() => setOpen(false)} />
       )}
       <button
         type="button"

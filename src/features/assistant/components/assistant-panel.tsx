@@ -32,12 +32,15 @@ export function AssistantPanel({
   config,
   staffRole,
   staffName,
+  pageLabel,
   onClose,
 }: {
   chat: AssistantChat;
   config: AssistantConfig | null;
   staffRole: StaffRole;
   staffName: string;
+  /** The dashboard page the staff member is on, as the menu names it. */
+  pageLabel: string | null;
   onClose: () => void;
 }) {
   const t = useTranslations("assistant");
@@ -64,6 +67,7 @@ export function AssistantPanel({
   return (
     <section
       role="dialog"
+      data-assistant-ignore
       aria-label={t("title")}
       className="fixed inset-0 z-[45] flex flex-col bg-card text-text sm:inset-auto sm:bottom-20 sm:end-5 sm:h-[640px] sm:max-h-[calc(100vh-6rem)] sm:w-[420px] sm:rounded-2xl sm:border sm:border-border sm:shadow-2xl"
     >
@@ -125,7 +129,7 @@ export function AssistantPanel({
           </div>
         ) : messages.length === 0 ? (
           <div className="p-4">
-            <AssistantEmptyState staffRole={staffRole} staffName={staffName} tools={configState.config.tools} onPick={chat.send} />
+            <AssistantEmptyState pageLabel={pageLabel} staffRole={staffRole} staffName={staffName} tools={configState.config.tools} onPick={chat.send} />
           </div>
         ) : (
           <div className="space-y-3 p-4">
@@ -148,6 +152,12 @@ export function AssistantPanel({
         </div>
       )}
 
+      {configState.state === "ready" && !historyOpen && pageLabel && (
+        <p className="mx-3 mb-1.5 flex items-center gap-1.5 truncate text-[11px] text-subtext" title={t("page.sees_hint")}>
+          <DashIcon name="eye" className="h-3.5 w-3.5 shrink-0 text-primary" />
+          <span className="truncate">{t("page.sees", { page: pageLabel })}</span>
+        </p>
+      )}
       {configState.state === "ready" && !historyOpen && <Composer streaming={streaming} onSend={chat.send} onStop={chat.stop} />}
       {configState.state === "ready" && !historyOpen && <p className="px-3 pb-2 text-center text-[10.5px] text-subtext">{t("footer")}</p>}
     </section>

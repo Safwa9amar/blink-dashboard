@@ -20,6 +20,9 @@ import type {
   AssistantErrorCode,
   AssistantThread,
   ChatMessage,
+  PageAction,
+  PageContext,
+  PageNote,
   PersistedMessage,
   StreamEvent,
   ToolRun,
@@ -66,6 +69,7 @@ export function upsertAction(msg: ChatMessage, action: AssistantAction): ChatMes
 function applyEvent(msg: ChatMessage, ev: StreamEvent): ChatMessage {
   if (ev.type === "delta") return { ...msg, content: msg.content + ev.text };
   if (ev.type === "action") return upsertAction(msg, ev.action);
+  if (ev.type === "page") return msg; // handled by the page bridge
   if (ev.type === "tool") {
     const status: ToolRun["status"] = ev.status === "start" ? "running" : ev.status;
     const run: ToolRun = { id: ev.id, name: ev.name, title: ev.title, status, rowCount: ev.rowCount };
@@ -76,7 +80,13 @@ function applyEvent(msg: ChatMessage, ev: StreamEvent): ChatMessage {
   return msg;
 }
 
-export function useAssistantChat(locale: string) {
+/** How the chat reaches the page the staff member is on (see use-page-bridge.ts). */
+export interface PageBridge {
+  snapshot: () => PageContext | null;
+  run: (action: PageAction) => Promise<PageNote>;
+}
+
+export function useAssistantChat(locale: string, bridge?: PageBridge) {
   const threadId = useAssistantStore((s) => s.threadId);
   const setThreadId = useAssistantStore((s) => s.setThreadId);
   const open = useAssistantStore((s) => s.open);
@@ -95,11 +105,13 @@ export function useAssistantChat(locale: string) {
   const loadedFor = useRef<string | null>(null);
   const openRef = useRef(open);
   const streamingRef = useRef(false);
+  const bridgeRef = useRef(bridge);
   useEffect(() => {
+    bridgeRef.current = bridge;
     openRef.current = open;
     streamingRef.current = streaming;
     messagesRef.current = messages;
-  }, [open, streaming, messages]);
+  }, [bridge, open, streaming, messages]);
 
   const loadConfig = useCallback(async () => {
     setConfigState({ state: "loading" });
@@ -162,11 +174,23 @@ export function useAssistantChat(locale: string) {
 
       const fail = (code: AssistantErrorCode) => {
         setError({ code, text });
-        setMessages((m) => m.flatMap((x) => (x.id === asstId && !x.content && x.tools.length === 0 && x.actions.length === 0 ? [] : [x.id === asstId ? { ...x, streaming: false } : x])));
+        setMessages((m) => m.flatMap((x) => (x.id === asstId && !x.content && x.tools.length === 0 && x.actions.length === 0 && !x.pageNotes?.length ? [] : [x.id === asstId ? { ...x, streaming: false } : x])));
       };
 
       const ctrl = new AbortController();
       abortRef.current = ctrl;
+      // What they are looking at as they press Send (the reply may arrive on another page).
+      const page = bridgeRef.current?.snapshot() ?? null;
+      // Page actions run one after another, in the order the assistant asked.
+      let pageQueue: Promise<void> = Promise.resolve();
+      const runPageAction = (action: PageAction) => {
+        const b = bridgeRef.current;
+        if (!b) return;
+        pageQueue = pageQueue
+          .then(() => b.run(action))
+          .then((note) => setMessages((m) => m.map((x) => (x.id === asstId ? { ...x, pageNotes: [...(x.pageNotes ?? []), note] } : x))))
+          .catch(() => undefined);
+      };
       try {
         let id = useAssistantStore.getState().threadId;
         if (!id) {
@@ -202,9 +226,11 @@ export function useAssistantChat(locale: string) {
           threadId: id,
           message: text,
           locale,
+          page,
           signal: ctrl.signal,
           onEvent: (ev) => {
             if (ev.type === "error") sawError = ev.code;
+            else if (ev.type === "page") runPageAction(ev.action);
             else setMessages((m) => m.map((x) => (x.id === asstId ? applyEvent(x, ev) : x)));
           },
         });
