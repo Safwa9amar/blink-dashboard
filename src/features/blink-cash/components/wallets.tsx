@@ -8,11 +8,12 @@ import { Badge, Button, DataTable, FilterPills, type Column } from "@/components
 import { fInput } from "@/components/ui/primitives";
 import { formatDA } from "../data";
 import { formatDateTime } from "../lib/format";
-import { toQuery, type WalletFilters } from "../lib/filters";
+import { toQuery, walletHref, type WalletFilters } from "../lib/filters";
 import { available } from "../lib/statement";
 import type { WalletRow } from "../ops-types";
 import type { TFn } from "../types";
 import { LoadError, MigrationNotice, Pagination } from "./ops-shared";
+import { WalletRoleBadge } from "./wallet-role-badge";
 
 export const WALLETS_PAGE = 25;
 
@@ -39,10 +40,10 @@ export function Wallets({
   const columns: Column<WalletRow>[] = [
     {
       key: "name",
-      label: t("wallets.col_user"),
+      label: t("col.account"),
       render: (r) => (
         <div className="min-w-[140px]">
-          <Link href={`/blink-cash/wallets/${r.userId}`} className="font-semibold text-primary hover:underline" dir="auto">
+          <Link href={walletHref(r.userId, r.role)} className="font-semibold text-primary hover:underline" dir="auto">
             {r.name ?? r.userId.slice(0, 8)}
           </Link>
           {r.phone && (
@@ -53,6 +54,7 @@ export function Wallets({
         </div>
       ),
     },
+    { key: "role", label: t("col.wallet"), render: (r) => <WalletRoleBadge t={t} role={r.role} /> },
     { key: "balance", label: t("wallet.balance"), render: (r) => <span className="font-mono font-semibold whitespace-nowrap">{formatDA(r.balance)}</span> },
     { key: "held", label: t("wallet.held"), render: (r) => <span className="font-mono text-subtext whitespace-nowrap">{formatDA(r.held)}</span> },
     {
@@ -82,6 +84,15 @@ export function Wallets({
         value={filters.status ?? ""}
         onChange={(v) => go({ status: v || undefined, q: filters.q })}
       />
+      <FilterPills<string>
+        options={[
+          ["", t("f.all_wallets")],
+          ["rider", t("wallet_role.rider")],
+          ["customer", t("wallet_role.customer")],
+        ]}
+        value={filters.role ?? ""}
+        onChange={(v) => go({ role: v || undefined, q: filters.q })}
+      />
       <form
         className="flex items-end gap-3 mb-4"
         onSubmit={(e) => {
@@ -105,7 +116,7 @@ export function Wallets({
             empty={t("wallets.empty")}
             enablePagination={false}
             enableSorting={false}
-            rowHref={(r) => `/blink-cash/wallets/${r.userId}`}
+            rowHref={(r) => walletHref(r.userId, r.role)}
           />
           <Pagination base="/blink-cash/wallets" query={rest} page={page} total={total} size={WALLETS_PAGE} />
         </>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Button, FilterPills } from "@/components/ui";
 import { fInput } from "@/components/ui/primitives";
-import { TX_STATUSES, toQuery, type LedgerFilters } from "../lib/filters";
+import { TX_STATUSES, WALLET_ROLES, toQuery, type LedgerFilters } from "../lib/filters";
 import type { TFn } from "../types";
 
 /**
@@ -19,13 +19,14 @@ export function LedgerFilterBar({ t, filters }: { t: TFn; filters: LedgerFilters
     q: filters.q,
     type: filters.type ?? "",
     method: filters.method ?? "",
+    wallet_role: filters.wallet_role ?? "",
     from: filters.from ?? "",
     to: filters.to ?? "",
   });
   const go = (next: Partial<typeof draft> & { status?: string }) =>
     router.push(`${pathname}?${toQuery({ ...draft, status: filters.status, ...next })}`.replace(/\?$/, ""));
   const set = (k: keyof typeof draft) => (e: { target: { value: string } }) => setDraft((d) => ({ ...d, [k]: e.target.value }));
-  const dirty = !!(filters.q || filters.type || filters.method || filters.from || filters.to || filters.status);
+  const dirty = !!(filters.q || filters.type || filters.method || filters.wallet_role || filters.from || filters.to || filters.status);
 
   return (
     <div className="mb-4">
@@ -60,6 +61,17 @@ export function LedgerFilterBar({ t, filters }: { t: TFn; filters: LedgerFilters
             <option value="agent">{t("method.agent")}</option>
             <option value="electronic">{t("method.electronic")}</option>
             <option value="online">{t("method.online")}</option>
+          </select>
+        </label>
+        <label className="flex flex-col gap-1 text-xs font-semibold text-text">
+          {t("col.wallet")}
+          <select className={fInput} value={draft.wallet_role} onChange={set("wallet_role")}>
+            <option value="">{t("f.all")}</option>
+            {WALLET_ROLES.map((r) => (
+              <option key={r} value={r}>
+                {t(`wallet_role.${r}`)}
+              </option>
+            ))}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-text">

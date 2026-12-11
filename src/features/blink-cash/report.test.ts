@@ -25,6 +25,16 @@ describe("summarizeBlinkCash", () => {
     expect(s.daily).toHaveLength(2);
     expect(hasCashFlow(s)).toBe(true);
   });
+  it("reads the customer circulation, and is null from a server that predates it", () => {
+    expect(summarizeBlinkCash(summaryFixture).customerCirculation).toBeNull();
+    const s = summarizeBlinkCash({
+      ...summaryFixture,
+      customer_circulation: { total: "1200", available: 1000, pending_withdrawals: 200, wallets: 3 },
+    });
+    expect(s.customerCirculation).toEqual({ total: 1200, available: 1000, pendingWithdrawals: 200, wallets: 3 });
+    // the rider circulation keeps its meaning
+    expect(s.circulation.total).toBe(8400000);
+  });
   it("detects an all-zero window", () => {
     const s = summarizeBlinkCash({
       ...summaryFixture,

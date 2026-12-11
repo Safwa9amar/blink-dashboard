@@ -9,9 +9,11 @@ import {
   LEDGER_PAGE_SIZE,
   dayRange,
   pageRange,
+  walletRoleOf,
   type AuditFilters,
   type LedgerFilters,
   type WalletFilters,
+  type WalletRole,
 } from "@/features/blink-cash/lib/filters";
 import {
   GATEWAY_METHODS,
@@ -160,7 +162,8 @@ export async function getTxDetail(id: string): Promise<{ detail: TxDetail | null
 
   const h = holdRes.data as Raw | null;
   const title = (offerRes.data as { title?: Raw } | null)?.title;
-  const { data: w } = await sb.from("blink_wallets").select("status").eq("user_id", t.user_id).maybeSingle();
+  // The wallet the row belongs to: a rider and a customer wallet of one account are separate.
+  const { data: w } = await sb.from("blink_wallets").select("status").eq("user_id", t.user_id).eq("role", walletRoleOf(t.wallet_role)).maybeSingle();
   return {
     detail: {
       tx: {
@@ -203,6 +206,7 @@ export async function getWalletsPage(f: WalletFilters): Promise<{ rows: WalletRo
   const sb = await admin();
   let q = sb.from("blink_wallets").select("*", { count: "exact" });
   if (f.status) q = q.eq("status", f.status);
+  if (f.role) q = q.eq("role", f.role);
   if (f.q) {
     const ids = await findUserIds(sb, f.q);
     if (!ids.length) return { rows: [], total: 0, migrationPending: false };
@@ -218,9 +222,22 @@ export async function getWalletsPage(f: WalletFilters): Promise<{ rows: WalletRo
 export const WALLET_PAGE_SIZE = WALLET_PAGE;
 export const ENTRY_PAGE_SIZE = ENTRY_PAGE;
 
+/**
+ * The wallet a staff page is about: (user, role) when the role is known (every link this dashboard
+ * builds carries it), otherwise the user's rider wallet, else their only other wallet.
+ */
+async function findWalletRow(sb: Sb, userId: string, role?: WalletRole) {
+  if (role) return sb.from("blink_wallets").select("*").eq("user_id", userId).eq("role", role).maybeSingle();
+  const { data, error } = await sb.from("blink_wallets").select("*").eq("user_id", userId);
+  if (error) return { data: null, error };
+  const all = (data as Raw[] | null) ?? [];
+  return { data: all.find((w) => w.role === "rider") ?? all[0] ?? null, error: null };
+}
+
 export async function getWalletDetail(
   userId: string,
-  page: number
+  page: number,
+  role?: WalletRole
 ): Promise<{
   detail: WalletDetail | null;
   transactions: LedgerRow[];
@@ -229,7 +246,7 @@ export async function getWalletDetail(
 }> {
   await requirePathAccess(SECTION);
   const sb = await admin();
-  const { data, error } = await sb.from("blink_wallets").select("*").eq("user_id", userId).limit(1).maybeSingle();
+  const { data, error } = await findWalletRow(sb, userId, role);
   if (error) return { detail: null, transactions: [], migrationPending: isMissingSchema(error), error: error.message };
   const names = await userNames(sb, [userId]);
   if (!data) return { detail: null, transactions: [], migrationPending: false };
@@ -262,7 +279,10 @@ export async function getWalletDetail(
     actorName: r.actor_id ? (actorNames.get(r.actor_id)?.name ?? null) : null,
   }));
 
-  const { data: tx } = await sb.from("transactions").select("*").eq("user_id", userId).order("created_at", { ascending: false }).limit(20);
+  // Only this wallet's requests (rider / customer); other roles' wallets have no transactions rows.
+  let txQuery = sb.from("transactions").select("*").eq("user_id", userId);
+  if (w.role === "rider" || w.role === "customer") txQuery = txQuery.eq("wallet_role", w.role);
+  const { data: tx } = await txQuery.order("created_at", { ascending: false }).limit(20);
   const txList = ((tx as unknown as BlinkTransaction[] | null) ?? []).map((t) => ({
     ...t,
     userName: names.get(userId)?.name ?? null,
@@ -287,8 +307,8 @@ export async function getWalletDetail(
 }
 
 /** Every entry for a wallet, oldest-last, for the statement CSV (capped). */
-export async function getWalletStatementAll(sb: Sb, userId: string, cap = 10000) {
-  const { data: w } = await sb.from("blink_wallets").select("id, balance").eq("user_id", userId).limit(1).maybeSingle();
+export async function getWalletStatementAll(sb: Sb, userId: string, role?: WalletRole, cap = 10000) {
+  const { data: w } = await findWalletRow(sb, userId, role);
   if (!w) return null;
   const out: StatementEntry[] = [];
   for (let from = 0; from < cap; from += 1000) {
@@ -458,9 +478,10 @@ export const getReconciliation = cache(
     if (!res.ok) return { data: null, notDeployed: res.status === 404, error: res.status ? `${res.error} (${res.status})` : res.error };
     try {
       const data = normalizeReconciliation(res.data);
-      if (data.mismatches.length) {
-        const names = await userNames(await admin(), data.mismatches.map((m) => m.userId));
-        for (const m of data.mismatches) m.name = m.name ?? names.get(m.userId)?.name ?? null;
+      const all = [...data.mismatches, ...(data.customer?.mismatches ?? [])];
+      if (all.length) {
+        const names = await userNames(await admin(), all.map((m) => m.userId));
+        for (const m of all) m.name = m.name ?? names.get(m.userId)?.name ?? null;
       }
       return { data, notDeployed: false };
     } catch (e) {

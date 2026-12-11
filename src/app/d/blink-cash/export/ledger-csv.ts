@@ -9,6 +9,7 @@ export const ledgerCsvColumns: CsvColumn<LedgerRow>[] = [
   { header: "type", value: (r) => r.type },
   { header: "status", value: (r) => r.status },
   { header: "method", value: (r) => r.method },
+  { header: "wallet_role", value: (r) => r.wallet_role ?? "rider" },
   { header: "user", value: (r) => r.userName },
   { header: "user_phone", value: (r) => r.userPhone },
   { header: "user_id", value: (r) => r.user_id },

@@ -7,7 +7,7 @@ import { Badge, Button, DataTable, type Column } from "@/components/ui";
 import { fInput } from "@/components/ui/primitives";
 import { formatDA } from "../data";
 import { formatDateTime, shortId } from "../lib/format";
-import { LEDGER_PAGE_SIZE, toQuery, type AuditFilters } from "../lib/filters";
+import { LEDGER_PAGE_SIZE, toQuery, walletHref, type AuditFilters } from "../lib/filters";
 import type { AuditEvent } from "../ops-types";
 import type { TFn } from "../types";
 import { LoadError, MigrationNotice, Pagination } from "./ops-shared";
@@ -44,7 +44,11 @@ const actionKey = (a: string) => a.replace(/\./g, "_");
 function targetHref(e: AuditEvent): string | null {
   if (!e.targetId) return null;
   if (e.targetType === "transaction") return `/blink-cash/ledger/${e.targetId}`;
-  if (e.targetType === "wallet") return `/blink-cash/wallets/${e.targetId}`;
+  if (e.targetType === "wallet") {
+    // Adjust / freeze rows record which wallet they hit (older rows are rider wallets).
+    const role = (e.details as { wallet_role?: unknown } | null)?.wallet_role;
+    return walletHref(e.targetId, role === "customer" ? "customer" : "rider");
+  }
   return null;
 }
 

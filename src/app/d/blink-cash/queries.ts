@@ -76,6 +76,7 @@ export async function queryLedger(
   if (f.type) query = query.eq("type", f.type);
   if (f.status) query = query.eq("status", f.status);
   if (f.method) query = query.eq("method", f.method);
+  if (f.wallet_role) query = query.eq("wallet_role", f.wallet_role);
   const { fromIso, toIso } = dayRange(f.from, f.to);
   if (fromIso) query = query.gte("created_at", fromIso);
   if (toIso) query = query.lt("created_at", toIso);

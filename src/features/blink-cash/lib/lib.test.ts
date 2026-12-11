@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dayRange, pageCount, pageRange, parseAuditFilters, parseLedgerFilters, parseWalletFilters, sanitizeSearch, toQuery } from "./filters";
+import { dayRange, pageCount, pageRange, parseAuditFilters, parseLedgerFilters, parseWalletFilters, sanitizeSearch, toQuery, walletHref, walletRoleOf } from "./filters";
 import { csvCell, toCsv } from "./csv";
 import { available, signedAdjustment, withRunningBalance } from "./statement";
 import { buildTimeline, needsReason, txActions } from "./lifecycle";
@@ -40,6 +40,10 @@ describe("filters", () => {
   it("parses wallet and audit filters", () => {
     expect(parseWalletFilters({ status: "frozen", q: "x" })).toEqual({ q: "x", status: "frozen", page: 1 });
     expect(parseWalletFilters({ status: "weird" }).status).toBeUndefined();
+    expect(parseWalletFilters({ role: "customer" }).role).toBe("customer");
+    expect(parseWalletFilters({ role: "merchant" }).role).toBeUndefined();
+    expect(parseLedgerFilters({ wallet_role: "customer" }).wallet_role).toBe("customer");
+    expect(parseLedgerFilters({ wallet_role: "x" }).wallet_role).toBeUndefined();
     expect(parseAuditFilters({ action: "wallet.adjust!", page: "2" })).toMatchObject({ action: "wallet.adjust", page: 2 });
   });
   it("computes page windows", () => {
@@ -267,6 +271,22 @@ describe("reconciliation", () => {
     expect(r.mismatches[0]).toMatchObject({ userId: "u1", ledger: 1000, derived: 900, diff: 100 });
     expect(r).toMatchObject({ circulation: 5000, held: 200, wallets: 3, drift: 1 });
   });
+  it("keeps the rider fields and reads the customer wallets apart", () => {
+    const r = normalizeReconciliation({
+      mismatches: [],
+      totals: { circulation: 5000, held: 0, wallets: 3, drift_count: 0 },
+      customer_totals: { circulation: 900, held: 100, wallets: 2, drift_count: 1 },
+      customer_mismatches: [{ user_id: "c1", ledger: 500, expected: 400, diff: 100 }],
+    });
+    expect(r).toMatchObject({ circulation: 5000, wallets: 3, drift: 0 });
+    expect(r.customer).toMatchObject({ circulation: 900, held: 100, wallets: 2, drift: 1 });
+    expect(r.customer?.mismatches[0]).toMatchObject({ userId: "c1", role: "customer", ledger: 500, derived: 400, diff: 100 });
+  });
+  it("has no customer section from a server that predates the customer wallet", () => {
+    const r = normalizeReconciliation({ mismatches: [], totals: { circulation: 1, held: 0, wallets: 1, drift_count: 0 } });
+    expect(r.customer).toBeNull();
+    expect(r.mismatches).toEqual([]);
+  });
   it("throws on an unrelated payload", () => {
     expect(() => normalizeReconciliation({ error: "x" })).toThrow();
   });
@@ -288,5 +308,19 @@ describe("format", () => {
     expect(safeHttpUrl("javascript:alert(1)")).toBeNull();
     expect(safeHttpUrl("")).toBeNull();
     expect(shortId("12345678-aaaa")).toBe("12345678");
+  });
+});
+
+describe("wallet role helpers", () => {
+  it("a row with no wallet_role is a rider row", () => {
+    expect(walletRoleOf(undefined)).toBe("rider");
+    expect(walletRoleOf(null)).toBe("rider");
+    expect(walletRoleOf("customer")).toBe("customer");
+  });
+  it("links carry the wallet so an account with two wallets opens the right one", () => {
+    expect(walletHref("u1", "customer")).toBe("/blink-cash/wallets/u1?role=customer");
+    expect(walletHref("u1", "rider")).toBe("/blink-cash/wallets/u1?role=rider");
+    expect(walletHref("u1", "merchant")).toBe("/blink-cash/wallets/u1");
+    expect(walletHref("u1")).toBe("/blink-cash/wallets/u1");
   });
 });

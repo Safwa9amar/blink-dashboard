@@ -25,6 +25,14 @@ export async function GET(req: Request) {
       ["circulation_available", summary.circulation.available],
       ["pending_withdrawals", summary.circulation.pendingWithdrawals],
       ["wallets", summary.circulation.wallets],
+      ...(summary.customerCirculation
+        ? ([
+            ["customer_circulation_total", summary.customerCirculation.total],
+            ["customer_circulation_available", summary.customerCirculation.available],
+            ["customer_pending_withdrawals", summary.customerCirculation.pendingWithdrawals],
+            ["customer_wallets", summary.customerCirculation.wallets],
+          ] as [string, number][])
+        : []),
       ["deposits_count", summary.deposits.count],
       ["deposits_amount", summary.deposits.amount],
       ["withdrawals_count", summary.withdrawals.count],

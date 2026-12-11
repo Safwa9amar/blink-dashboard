@@ -11,6 +11,7 @@ import { blinkApi, type BlinkApiMethod } from "@/lib/blink-api";
 import { blinkApiErrorMessage } from "@/lib/blink-api-errors";
 import { DUES_ROLES } from "./data";
 import { knownErrorCode } from "@/features/blink-cash/lib/errors";
+import type { WalletRole } from "@/features/blink-cash/lib/filters";
 import { validateSettings, type SettingsForm } from "@/features/blink-cash/lib/settings";
 import { validateOffer, type OfferForm } from "@/features/blink-cash/lib/offers";
 
@@ -69,19 +70,39 @@ export async function reverseTransaction(id: string, reason: string) {
 }
 
 // ── wallets ──────────────────────────────────────────────────────────────────
-// POST /blink-cash/admin/wallets/{user_id}/adjust {amount (signed), reason}
-export async function adjustWallet(userId: string, amount: number, reason: string) {
+// A wallet is (user, role): the rider and the customer wallet of one account are separate. The
+// rider wallet keeps the original paths (an older blink-server only knows those). Customer
+// actions add `?role=customer` AND are refused unless the server proves it understands the role,
+// because a server that predates it would ignore the query and act on the account's RIDER wallet.
+const walletUrl = (userId: string, action: string, role: WalletRole) =>
+  `/blink-cash/admin/wallets/${enc(userId)}/${action}${role === "customer" ? "?role=customer" : ""}`;
+
+/** Ok only when blink-server answers `?role=customer` with the customer wallet (not the rider one an old server would send). */
+async function customerRoleSupported(userId: string): Promise<boolean> {
+  const res = await blinkApi<{ wallet?: { role?: unknown } }>(`/blink-cash/admin/wallets/${enc(userId)}?role=customer`, { roles: DUES_ROLES });
+  return res.ok && res.data?.wallet?.role === "customer";
+}
+
+async function walletCall(role: WalletRole, userId: string, action: string, body: unknown): Promise<ActionResult> {
+  if (role === "customer" && !(await customerRoleSupported(userId))) {
+    return { ok: false, error: (await getTranslations("blink_cash.err"))("customer_unsupported") };
+  }
+  return call("POST", walletUrl(userId, action, role), body);
+}
+
+// POST /blink-cash/admin/wallets/{user_id}/adjust[?role=customer] {amount (signed), reason}
+export async function adjustWallet(userId: string, amount: number, reason: string, role: WalletRole = "rider") {
   if (!Number.isFinite(amount) || amount === 0 || !reasonOk(reason)) return invalid();
-  return call("POST", `/blink-cash/admin/wallets/${enc(userId)}/adjust`, { amount, reason: reason.trim() });
+  return walletCall(role, userId, "adjust", { amount, reason: reason.trim() });
 }
-// POST /blink-cash/admin/wallets/{user_id}/freeze {reason}
-export async function freezeWallet(userId: string, reason: string) {
+// POST /blink-cash/admin/wallets/{user_id}/freeze[?role=customer] {reason}
+export async function freezeWallet(userId: string, reason: string, role: WalletRole = "rider") {
   if (!reasonOk(reason)) return invalid();
-  return call("POST", `/blink-cash/admin/wallets/${enc(userId)}/freeze`, { reason: reason.trim() });
+  return walletCall(role, userId, "freeze", { reason: reason.trim() });
 }
-// POST /blink-cash/admin/wallets/{user_id}/unfreeze {reason?}
-export async function unfreezeWallet(userId: string, reason: string) {
-  return call("POST", `/blink-cash/admin/wallets/${enc(userId)}/unfreeze`, reason.trim() ? { reason: reason.trim() } : {});
+// POST /blink-cash/admin/wallets/{user_id}/unfreeze[?role=customer] {reason?}
+export async function unfreezeWallet(userId: string, reason: string, role: WalletRole = "rider") {
+  return walletCall(role, userId, "unfreeze", reason.trim() ? { reason: reason.trim() } : {});
 }
 
 // ── agent dues ───────────────────────────────────────────────────────────────

@@ -43,7 +43,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ d
         pendingAgentPayments: c.pendingAgentPayments ?? 0,
         pendingMerchantPayments: c.pendingMerchantPayments ?? 0,
         agentsNearLimit: near,
-        driftCount: recon.data?.drift ?? null,
+        driftCount: recon.data ? recon.data.drift + (recon.data.customer?.drift ?? 0) : null,
         frozenWallets: c.frozen ?? 0,
         gatewayIssues: c.gatewayIssues ?? 0,
       });

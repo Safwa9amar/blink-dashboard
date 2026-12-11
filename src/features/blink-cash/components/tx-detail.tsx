@@ -7,12 +7,14 @@ import { cancelTransaction, approveTransaction, rejectTransaction, reverseTransa
 import type { TxDetail } from "@/app/d/blink-cash/ops-data";
 import { TX_STATUS_VARIANT, formatDA } from "../data";
 import { formatDateTime, safeHttpUrl, shortId, signedDA } from "../lib/format";
+import { walletHref, walletRoleOf } from "../lib/filters";
 import { formatCharge, type TxPayment } from "../lib/gateway";
 import { buildTimeline, txActions, type TxAction } from "../lib/lifecycle";
 import type { StatementEntry } from "../lib/statement";
 import type { TFn } from "../types";
 import { FailureReason, GW_STATUS_VARIANT, RecheckButton } from "./online-payments";
 import { ActionDialog, useDialog, type DialogField } from "./ops-shared";
+import { WalletRoleBadge } from "./wallet-role-badge";
 
 function ActionButton({ t, action, id, reference }: { t: TFn; action: TxAction; id: string; reference: string | null }) {
   const d = useDialog();
@@ -159,7 +161,7 @@ export function TxDetailView({ detail }: { detail: TxDetail }) {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
         <Card title={t("tx.details")}>
           <Row k={t("col.account")}>
-            <Link href={`/blink-cash/wallets/${tx.user_id}`} className="text-primary hover:underline" dir="auto">
+            <Link href={walletHref(tx.user_id, walletRoleOf(tx.wallet_role))} className="text-primary hover:underline" dir="auto">
               {tx.userName ?? shortId(tx.user_id)}
             </Link>
             {tx.userPhone && (
@@ -168,6 +170,9 @@ export function TxDetailView({ detail }: { detail: TxDetail }) {
               </span>
             )}
             {walletFrozen && <Badge variant="danger" className="ms-2">{t("wallet.frozen")}</Badge>}
+          </Row>
+          <Row k={t("col.wallet")}>
+            <WalletRoleBadge t={t} role={tx.wallet_role} />
           </Row>
           <Row k={t("col.agent")}>
             <span dir="auto">{tx.agentName ?? "—"}</span>

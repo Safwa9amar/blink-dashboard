@@ -4,6 +4,7 @@ import { Badge, DashIcon, type Column } from "@/components/ui";
 import { formatDay } from "@/features/promotions";
 import { TX_TYPE_ICON, TX_METHOD_ICON, TX_STATUS_VARIANT } from "../data";
 import type { LedgerRow, TFn } from "../types";
+import { WalletRoleBadge } from "./wallet-role-badge";
 
 const money = (n: number) => Number(n ?? 0).toLocaleString();
 
@@ -38,6 +39,11 @@ export function ledgerColumns(t: TFn): Column<LedgerRow>[] {
           )}
         </div>
       ),
+    },
+    {
+      key: "wallet_role",
+      label: t("col.wallet"),
+      render: (r) => <WalletRoleBadge t={t} role={r.wallet_role} />,
     },
     {
       key: "agentName",

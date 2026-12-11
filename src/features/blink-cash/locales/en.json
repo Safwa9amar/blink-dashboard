@@ -27,7 +27,9 @@
       "review": "Review queue",
       "review_chg": "electronic requests to verify",
       "frozen": "Frozen wallets",
-      "frozen_chg": "blocked from withdrawing"
+      "frozen_chg": "blocked from withdrawing",
+      "customer_circulation": "Customer wallets",
+      "customer_unavailable": "needs the updated server"
     },
     "chart": {
       "dvw": "Deposits vs withdrawals",
@@ -83,7 +85,8 @@
       "paid": "Paid",
       "outstanding": "Outstanding",
       "last_payment": "Last payment",
-      "agent": "Agent"
+      "agent": "Agent",
+      "wallet": "Wallet"
     },
     "tx_type": {
       "deposit": "Deposit",
@@ -117,7 +120,8 @@
       "deposits": "Deposits",
       "withdrawals": "Withdrawals",
       "dues": "Dues",
-      "trip_tax": "Trip tax"
+      "trip_tax": "Trip tax",
+      "all_wallets": "All wallets"
     },
     "dues": {
       "total": "Outstanding Dues",
@@ -334,9 +338,9 @@
       "debit": "Debit (−)",
       "optional": "optional",
       "freeze": "Freeze",
-      "freeze_desc": "Blocks withdrawals from this wallet. The rider is notified.",
+      "freeze_desc": "Blocks withdrawals from this wallet. The wallet owner is notified.",
       "unfreeze": "Unfreeze",
-      "unfreeze_desc": "Lets this wallet withdraw again. The rider is notified.",
+      "unfreeze_desc": "Lets this wallet withdraw again. The wallet owner is notified.",
       "export": "Statement CSV",
       "statement": "Statement",
       "statement_desc": "Every ledger entry with the running balance, newest first",
@@ -515,7 +519,13 @@
       "none": "No mismatches.",
       "ledger": "Ledger",
       "derived": "Derived",
-      "diff": "Difference"
+      "diff": "Difference",
+      "customer_title": "Customer wallets",
+      "entries_sum": "Sum of entries",
+      "customer_drift_bad": "balance and sum of entries disagree",
+      "customer_drift_ok": "balances match their entries",
+      "customer_mismatches": "Customer mismatches",
+      "customer_mismatches_desc": "Wallet balance vs the sum of its ledger entries, differences above 0.01 DA"
     },
     "err": {
       "insufficient_funds": "Insufficient funds — the wallet's available balance can't cover this.",
@@ -532,7 +542,8 @@
       "not_frozen": "This wallet isn't frozen.",
       "agent_limit_reached": "The agent has reached their cash limit.",
       "invalid": "Check the fields — something isn't valid.",
-      "forbidden": "Your staff role isn't allowed to do this."
+      "forbidden": "Your staff role isn't allowed to do this.",
+      "customer_unsupported": "The server doesn't support customer wallets yet. Update blink-server before acting on a customer wallet."
     },
     "ops": {
       "errors": {
@@ -662,6 +673,12 @@
       "default_env": "Default",
       "save": "Save",
       "saved": "Saved."
+    },
+    "wallet_role": {
+      "rider": "Rider",
+      "customer": "Customer",
+      "merchant": "Merchant",
+      "agent": "Agent"
     }
   }
 }

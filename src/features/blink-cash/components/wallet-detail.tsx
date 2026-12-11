@@ -5,15 +5,17 @@ import { useLocale, useTranslations } from "next-intl";
 import { Badge, Button, Card, DashIcon, DataTable, StatCard, type Column } from "@/components/ui";
 import { adjustWallet, freezeWallet, unfreezeWallet } from "@/app/d/blink-cash/ops-action";
 import { TX_STATUS_VARIANT, formatDA } from "../data";
+import type { WalletRole } from "../lib/filters";
 import { formatDateTime, shortId, signedDA } from "../lib/format";
 import { available, signedAdjustment, type StatementRow } from "../lib/statement";
 import type { LedgerRow, TFn } from "../types";
 import type { WalletDetail } from "../ops-types";
 import { ActionDialog, ExportLink, Pagination, useDialog } from "./ops-shared";
+import { WalletRoleBadge } from "./wallet-role-badge";
 
 export const ENTRIES_PAGE = 50;
 
-function AdjustButton({ t, userId }: { t: TFn; userId: string }) {
+function AdjustButton({ t, userId, role }: { t: TFn; userId: string; role: WalletRole }) {
   const d = useDialog();
   return (
     <>
@@ -43,14 +45,14 @@ function AdjustButton({ t, userId }: { t: TFn; userId: string }) {
         onSubmit={async (v) => {
           const amount = signedAdjustment(v.direction === "debit" ? "debit" : "credit", v.amount);
           if (amount === null) return { ok: false, error: t("err.invalid") };
-          return adjustWallet(userId, amount, v.reason);
+          return adjustWallet(userId, amount, v.reason, role);
         }}
       />
     </>
   );
 }
 
-function FreezeButtons({ t, userId, frozen }: { t: TFn; userId: string; frozen: boolean }) {
+function FreezeButtons({ t, userId, frozen, role }: { t: TFn; userId: string; frozen: boolean; role: WalletRole }) {
   const d = useDialog();
   return (
     <>
@@ -66,7 +68,7 @@ function FreezeButtons({ t, userId, frozen }: { t: TFn; userId: string; frozen: 
         confirmLabel={frozen ? t("wallet.unfreeze") : t("wallet.freeze")}
         danger={!frozen}
         fields={[{ key: "reason", label: t("tx.reason"), kind: "textarea", required: !frozen, hint: frozen ? t("wallet.optional") : t("tx.reason_hint") }]}
-        onSubmit={(v) => (frozen ? unfreezeWallet(userId, v.reason) : freezeWallet(userId, v.reason))}
+        onSubmit={(v) => (frozen ? unfreezeWallet(userId, v.reason, role) : freezeWallet(userId, v.reason, role))}
       />
     </>
   );
@@ -77,6 +79,8 @@ export function WalletDetailView({ detail, transactions, page }: { detail: Walle
   const locale = useLocale();
   const { wallet, entries, entriesTotal } = detail;
   const frozen = wallet.status === "frozen";
+  // Staff actions exist for the rider and customer wallets only (other roles keep their own pages).
+  const actionRole: WalletRole | null = wallet.role === "customer" || wallet.role === "rider" ? wallet.role : null;
 
   const entryColumns: Column<StatementRow & { actorName: string | null }>[] = [
     { key: "created_at", label: t("col.when"), render: (e) => <span className="text-subtext whitespace-nowrap">{formatDateTime(e.created_at, locale)}</span> },
@@ -141,11 +145,12 @@ export function WalletDetailView({ detail, transactions, page }: { detail: Walle
             </p>
           )}
         </div>
+        <WalletRoleBadge t={t} role={wallet.role} />
         <Badge variant={frozen ? "danger" : "success"}>{t(`wallet.status_${wallet.status}`)}</Badge>
         <div className="ms-auto flex flex-wrap gap-2">
-          <ExportLink href={`/blink-cash/export/wallet/${wallet.userId}`} label={t("wallet.export")} />
-          <AdjustButton t={t} userId={wallet.userId} />
-          <FreezeButtons t={t} userId={wallet.userId} frozen={frozen} />
+          <ExportLink href={`/blink-cash/export/wallet/${wallet.userId}?role=${wallet.role}`} label={t("wallet.export")} />
+          {actionRole && <AdjustButton t={t} userId={wallet.userId} role={actionRole} />}
+          {actionRole && <FreezeButtons t={t} userId={wallet.userId} frozen={frozen} role={actionRole} />}
         </div>
       </div>
 
@@ -160,12 +165,12 @@ export function WalletDetailView({ detail, transactions, page }: { detail: Walle
         <StatCard label={t("wallet.held")} value={formatDA(wallet.held)} variant="warning" icon="bank" change={t("wallet.held_chg")} />
         <StatCard label={t("wallet.available")} value={formatDA(available(wallet.balance, wallet.held))} variant="success" icon="trending" />
       </div>
-      {!wallet.backfilledAt && <p className="text-xs text-subtext mb-4">{t("wallet.not_backfilled")}</p>}
+      {!wallet.backfilledAt && wallet.role === "rider" && <p className="text-xs text-subtext mb-4">{t("wallet.not_backfilled")}</p>}
 
       <div className="mb-7">
         <Card title={t("wallet.statement")} description={t("wallet.statement_desc")}>
           <DataTable columns={entryColumns} data={entries} empty={t("wallet.statement_empty")} enablePagination={false} enableSorting={false} />
-          <Pagination base={`/blink-cash/wallets/${wallet.userId}`} query={{}} page={page} total={entriesTotal} size={ENTRIES_PAGE} />
+          <Pagination base={`/blink-cash/wallets/${wallet.userId}`} query={{ role: wallet.role }} page={page} total={entriesTotal} size={ENTRIES_PAGE} />
         </Card>
       </div>
 

@@ -27,7 +27,9 @@
       "review": "File de vérification",
       "review_chg": "demandes électroniques à vérifier",
       "frozen": "Portefeuilles gelés",
-      "frozen_chg": "retraits bloqués"
+      "frozen_chg": "retraits bloqués",
+      "customer_circulation": "Portefeuilles clients",
+      "customer_unavailable": "nécessite le serveur à jour"
     },
     "chart": {
       "dvw": "Dépôts vs retraits",
@@ -83,7 +85,8 @@
       "paid": "Payé",
       "outstanding": "Restant dû",
       "last_payment": "Dernier paiement",
-      "agent": "Agent"
+      "agent": "Agent",
+      "wallet": "Portefeuille"
     },
     "tx_type": {
       "deposit": "Dépôt",
@@ -117,7 +120,8 @@
       "deposits": "Dépôts",
       "withdrawals": "Retraits",
       "dues": "Dus",
-      "trip_tax": "Taxe trajet"
+      "trip_tax": "Taxe trajet",
+      "all_wallets": "Tous les portefeuilles"
     },
     "dues": {
       "total": "Commissions dues",
@@ -334,9 +338,9 @@
       "debit": "Débit (−)",
       "optional": "facultatif",
       "freeze": "Geler",
-      "freeze_desc": "Bloque les retraits de ce portefeuille. Le livreur est notifié.",
+      "freeze_desc": "Bloque les retraits de ce portefeuille. Le titulaire du portefeuille est notifié.",
       "unfreeze": "Dégeler",
-      "unfreeze_desc": "Autorise de nouveau les retraits. Le livreur est notifié.",
+      "unfreeze_desc": "Autorise de nouveau les retraits. Le titulaire du portefeuille est notifié.",
       "export": "Relevé CSV",
       "statement": "Relevé",
       "statement_desc": "Chaque écriture avec le solde courant, plus récentes d'abord",
@@ -515,7 +519,13 @@
       "none": "Aucun écart.",
       "ledger": "Grand livre",
       "derived": "Dérivé",
-      "diff": "Écart"
+      "diff": "Écart",
+      "customer_title": "Portefeuilles clients",
+      "entries_sum": "Somme des écritures",
+      "customer_drift_bad": "le solde et la somme des écritures divergent",
+      "customer_drift_ok": "les soldes correspondent aux écritures",
+      "customer_mismatches": "Écarts des portefeuilles clients",
+      "customer_mismatches_desc": "Solde du portefeuille vs somme de ses écritures, écarts supérieurs à 0,01 DA"
     },
     "err": {
       "insufficient_funds": "Fonds insuffisants — le solde disponible du portefeuille ne couvre pas ce montant.",
@@ -532,7 +542,8 @@
       "not_frozen": "Ce portefeuille n'est pas gelé.",
       "agent_limit_reached": "L'agent a atteint son plafond d'espèces.",
       "invalid": "Vérifiez les champs — quelque chose n'est pas valide.",
-      "forbidden": "Votre rôle ne permet pas cette action."
+      "forbidden": "Votre rôle ne permet pas cette action.",
+      "customer_unsupported": "Le serveur ne prend pas encore en charge les portefeuilles clients. Mettez à jour blink-server avant d'agir sur un portefeuille client."
     },
     "ops": {
       "errors": {
@@ -662,6 +673,12 @@
       "default_env": "Défaut",
       "save": "Enregistrer",
       "saved": "Enregistré."
+    },
+    "wallet_role": {
+      "rider": "Livreur",
+      "customer": "Client",
+      "merchant": "Marchand",
+      "agent": "Agent"
     }
   }
 }

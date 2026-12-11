@@ -80,7 +80,7 @@ export function BCStats({
   };
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3 mb-6">
+    <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3 mb-6">
       {stat("circulation", t("stats.circulation"), "primary", "wallet", (s) => ({
         value: formatDA(s.circulation.total),
         change: t("stats.circulation_chg", {
@@ -88,6 +88,17 @@ export function BCStats({
           pending: formatDA(s.circulation.pendingWithdrawals),
         }),
       }))}
+      {stat("customer_circulation", t("stats.customer_circulation"), "info", "wallet", (s) =>
+        s.customerCirculation
+          ? {
+              value: formatDA(s.customerCirculation.total),
+              change: t("stats.circulation_chg", {
+                wallets: s.customerCirculation.wallets,
+                pending: formatDA(s.customerCirculation.pendingWithdrawals),
+              }),
+            }
+          : { value: "—", change: t("stats.customer_unavailable") }
+      )}
       {stat("deposits", t("stats.deposits"), "success", "trending", (s) => ({
         value: formatDA(s.deposits.amount),
         change: t("stats.deposits_chg", { n: s.deposits.count, days }),

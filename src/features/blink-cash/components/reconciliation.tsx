@@ -6,6 +6,7 @@ import { Button, Card, DataTable, StatCard, StatGrid, type Column } from "@/comp
 import { runLedgerBackfill } from "@/app/d/blink-cash/ops-action";
 import { formatDA } from "../data";
 import { shortId, signedDA } from "../lib/format";
+import { walletHref } from "../lib/filters";
 import type { Reconciliation, ReconMismatch } from "../lib/reconciliation";
 import type { TFn } from "../types";
 import { LoadError, ActionDialog, useDialog } from "./ops-shared";
@@ -43,20 +44,21 @@ export function ReconciliationView({
   isSuper: boolean;
 }) {
   const t = useTranslations("blink_cash") as unknown as TFn;
-  const columns: Column<ReconMismatch>[] = [
+  const columnsFor = (expectedLabel: string): Column<ReconMismatch>[] => [
     {
       key: "name",
-      label: t("wallets.col_user"),
+      label: t("col.account"),
       render: (m) => (
-        <Link href={`/blink-cash/wallets/${m.userId}`} className="text-primary hover:underline" dir="auto">
+        <Link href={walletHref(m.userId, m.role)} className="text-primary hover:underline" dir="auto">
           {m.name ?? shortId(m.userId)}
         </Link>
       ),
     },
     { key: "ledger", label: t("recon.ledger"), render: (m) => <span className="font-mono">{formatDA(m.ledger)}</span> },
-    { key: "derived", label: t("recon.derived"), render: (m) => <span className="font-mono">{formatDA(m.derived)}</span> },
+    { key: "derived", label: expectedLabel, render: (m) => <span className="font-mono">{formatDA(m.derived)}</span> },
     { key: "diff", label: t("recon.diff"), render: (m) => <span className="font-mono font-semibold text-danger">{signedDA(m.diff)}</span> },
   ];
+  const columns = columnsFor(t("recon.derived"));
 
   return (
     <>
@@ -93,6 +95,33 @@ export function ReconciliationView({
           <Card title={t("recon.mismatches")} description={t("recon.mismatches_desc")}>
             <DataTable columns={columns} data={data.mismatches} keyField="userId" empty={t("recon.none")} enablePagination={false} enableSorting={false} />
           </Card>
+          {data.customer && (
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold text-text mb-3">{t("recon.customer_title")}</h3>
+              <StatGrid cols={4}>
+                <StatCard label={t("recon.circulation")} value={formatDA(data.customer.circulation)} variant="info" icon="wallet" />
+                <StatCard label={t("wallet.held")} value={formatDA(data.customer.held)} variant="warning" icon="bank" />
+                <StatCard label={t("recon.wallets")} value={data.customer.wallets} variant="info" icon="users" />
+                <StatCard
+                  label={t("recon.drift")}
+                  value={data.customer.drift}
+                  variant={data.customer.drift > 0 ? "danger" : "success"}
+                  icon={data.customer.drift > 0 ? "warn" : "check"}
+                  change={data.customer.drift > 0 ? t("recon.customer_drift_bad") : t("recon.customer_drift_ok")}
+                />
+              </StatGrid>
+              <Card title={t("recon.customer_mismatches")} description={t("recon.customer_mismatches_desc")}>
+                <DataTable
+                  columns={columnsFor(t("recon.entries_sum"))}
+                  data={data.customer.mismatches}
+                  keyField="userId"
+                  empty={t("recon.none")}
+                  enablePagination={false}
+                  enableSorting={false}
+                />
+              </Card>
+            </div>
+          )}
         </>
       )}
     </>

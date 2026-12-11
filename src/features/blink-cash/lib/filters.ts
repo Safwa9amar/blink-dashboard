@@ -8,6 +8,14 @@ export const TX_TYPES = ["deposit", "withdrawal"] as const;
 export const TX_STATUSES = ["pending", "review", "completed", "cancelled", "reversed"] as const;
 export const TX_METHODS = ["agent", "electronic", "online"] as const;
 export const WALLET_STATUSES = ["active", "frozen"] as const;
+/** The two Blink Cash wallets an account can own (a rider and a customer wallet are separate). */
+export const WALLET_ROLES = ["rider", "customer"] as const;
+export type WalletRole = (typeof WALLET_ROLES)[number];
+/** A row's wallet: transactions older than the customer wallet carry no wallet_role and are rider rows. */
+/** Link to a wallet page; the role picks the wallet when an account has both. */
+export const walletHref = (userId: string, role?: string | null) =>
+  `/blink-cash/wallets/${userId}${role === "customer" || role === "rider" ? `?role=${role}` : ""}`;
+export const walletRoleOf = (v: unknown): WalletRole => (v === "customer" ? "customer" : "rider");
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 const pick = <T extends string>(v: string | string[] | undefined, allowed: readonly T[]): T | undefined => {
@@ -36,6 +44,8 @@ export interface LedgerFilters {
   type?: (typeof TX_TYPES)[number];
   status?: (typeof TX_STATUSES)[number];
   method?: (typeof TX_METHODS)[number];
+  /** Which wallet the row belongs to (URL `wallet_role`). */
+  wallet_role?: WalletRole;
   /** YYYY-MM-DD, Algiers calendar day (inclusive). */
   from?: string;
   to?: string;
@@ -48,6 +58,7 @@ export function parseLedgerFilters(sp: SearchParams): LedgerFilters {
     type: pick(sp.type, TX_TYPES),
     status: pick(sp.status, TX_STATUSES),
     method: pick(sp.method, TX_METHODS),
+    wallet_role: pick(sp.wallet_role, WALLET_ROLES),
     from: day(sp.from),
     to: day(sp.to),
     q: text(sp.q),
@@ -78,10 +89,12 @@ export function dayRange(from?: string, to?: string): { fromIso?: string; toIso?
 export interface WalletFilters {
   q: string;
   status?: (typeof WALLET_STATUSES)[number];
+  /** Rider or customer wallets only; unset lists every wallet, as before. */
+  role?: WalletRole;
   page: number;
 }
 export function parseWalletFilters(sp: SearchParams): WalletFilters {
-  return { q: text(sp.q), status: pick(sp.status, WALLET_STATUSES), page: page(sp.page) };
+  return { q: text(sp.q), status: pick(sp.status, WALLET_STATUSES), role: pick(sp.role, WALLET_ROLES), page: page(sp.page) };
 }
 
 export interface AuditFilters {

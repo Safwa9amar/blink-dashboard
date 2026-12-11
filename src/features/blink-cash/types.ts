@@ -12,6 +12,8 @@ export interface BlinkTransaction {
   fees: number;
   total: number;
   status: "completed" | "cancelled" | "pending" | "review" | "reversed";
+  /** Which Blink Cash wallet the row belongs to (migration 20261216120000); absent = rider (every older row). */
+  wallet_role?: "rider" | "customer" | null;
   method: "electronic" | "agent" | "online" | null;
   offer_title: string | null;
   offer_detail: string | null;
@@ -121,7 +123,10 @@ export interface CashDaily {
 export interface BlinkCashSummary {
   windowDays: number;
   generatedAt: string | null;
+  /** Σ rider wallets (what this field has always meant). */
   circulation: { total: number; available: number; pendingWithdrawals: number; wallets: number };
+  /** Σ customer wallets; null when blink-server predates the customer wallet. */
+  customerCirculation: { total: number; available: number; pendingWithdrawals: number; wallets: number } | null;
   deposits: { count: number; amount: number };
   withdrawals: { count: number; amount: number };
   fees: { total: number; platform: number; tax: number; agentsNet: number };

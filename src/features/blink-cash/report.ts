@@ -38,6 +38,7 @@ export function summarizeBlinkCash(payload: unknown): BlinkCashSummary {
     throw new Error("Unexpected response from /blink-cash/admin/summary");
   }
   const c = obj(body.circulation);
+  const cc = obj(body.customer_circulation);
   const dep = obj(body.deposits);
   const wd = obj(body.withdrawals);
   const f = obj(body.fees);
@@ -59,6 +60,14 @@ export function summarizeBlinkCash(payload: unknown): BlinkCashSummary {
       pendingWithdrawals: num(c.pending_withdrawals),
       wallets: num(c.wallets),
     },
+    customerCirculation: body.customer_circulation
+      ? {
+          total: num(cc.total),
+          available: num(cc.available),
+          pendingWithdrawals: num(cc.pending_withdrawals),
+          wallets: num(cc.wallets),
+        }
+      : null,
     deposits: { count: num(dep.count), amount: num(dep.amount) },
     withdrawals: { count: num(wd.count), amount: num(wd.amount) },
     fees: { total: num(f.total), platform: num(f.platform), tax: num(f.tax), agentsNet: num(f.agents_net) },
