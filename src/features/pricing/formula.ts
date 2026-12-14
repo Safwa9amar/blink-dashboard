@@ -11,7 +11,7 @@ export type ParamRef = {
   path: string;
   /** i18n key under `pricing.formula.params.*`. */
   label: string;
-  unit: "x" | "da" | "km" | "kmh" | "min" | "text" | "bool";
+  unit: "x" | "da" | "km" | "kmh" | "min" | "kg" | "hour" | "text" | "bool";
   /** Vehicle class of a fare-leg param (label = the leg field, e.g. "base"). */
   classCode?: string;
   /** The service this param belongs to, for grouping in the raw-price step. */
@@ -49,6 +49,12 @@ export const PIPELINE: PipelineStep[] = [
       p("ride_fare", "car.per_km", "ride_car_per_km", "da"),
       p("ride_fare", "car.per_minute", "ride_car_per_minute", "da"),
       p("dropoff_surcharge", "amount", "dropoff_surcharge", "da"),
+      p("fare_extras", "night_start_hour", "night_start_hour", "hour"),
+      p("fare_extras", "night_end_hour", "night_end_hour", "hour"),
+      p("fare_extras", "female_rider_fee", "female_rider_fee", "da"),
+      p("traffic_surcharge", "active", "traffic_active", "bool"),
+      p("traffic_surcharge", "amount", "traffic_amount", "da"),
+      p("traffic_surcharge", "every_km", "traffic_every_km", "km"),
       { ...p("store_delivery", "mode", "mode", "text"), service: "store" },
     ],
   },
@@ -86,8 +92,16 @@ const LEG_FEES: { fee: PricingKey; service: ClassService }[] = [
   { fee: "store_delivery", service: "store" },
 ];
 /** Leg fields shown per class in the raw-price step. */
-const SHOWN_LEG_FIELDS = ["base", "included_km", "per_km", "per_minute"];
-const LEG_UNIT: Record<string, ParamRef["unit"]> = { base: "da", included_km: "km", per_km: "da", per_minute: "da" };
+const SHOWN_LEG_FIELDS = ["base", "included_km", "per_km", "per_minute", "night_per_km", "free_kg", "per_kg"];
+const LEG_UNIT: Record<string, ParamRef["unit"]> = {
+  base: "da",
+  included_km: "km",
+  per_km: "da",
+  per_minute: "da",
+  night_per_km: "da",
+  free_kg: "kg",
+  per_kg: "da",
+};
 
 /**
  * The raw-price params. Fare legs come from the catalog fields, so every vehicle class the server

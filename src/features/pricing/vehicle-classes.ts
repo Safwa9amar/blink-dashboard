@@ -4,7 +4,7 @@ import type { BaseVehicle, ClassService, FareTier, Fee, VehicleClass } from "./t
 // value splits into per-class legs, and which classes a rider may be given. No UI here.
 
 /** Fields of one fare leg. A path `<class>.<one of these>` is a class field even without `field.class`. */
-export const LEG_FIELDS = ["base", "included_km", "per_km", "per_minute", "max_km"] as const;
+export const LEG_FIELDS = ["base", "included_km", "per_km", "per_minute", "max_km", "night_per_km", "free_kg", "per_kg", "max_kg"] as const;
 const LEG_SET: ReadonlySet<string> = new Set(LEG_FIELDS);
 
 /** Classes the app has always had; the fallback when a server sends no `vehicle_classes`. */

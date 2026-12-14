@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fieldDefs, formMatchesValue, formToValue, formatValueInline, formatValueShort, isNumericUnit, valueToForm } from "./format";
+import { fieldDefs, formMatchesValue, formToValue, formatValueInline, formatValueLines, formatValueShort, isNumericUnit, valueToForm } from "./format";
 import type { Fee, TFn } from "./types";
 
 const formulaFee = {
@@ -125,5 +125,60 @@ describe("store_delivery formatting", () => {
   it("lists every class of a ride fare, including Comfort", () => {
     const ride = { motorcycle: leg(250), motorcycle_comfort: leg(300) } as never;
     expect(formatValueShort("ride_fare", ride, t)).toBe("250 units.da / 300 units.da");
+  });
+});
+
+describe("price sheet fields and values", () => {
+  const t: TFn = (k, v) => `${k}${v ? JSON.stringify(v) : ""}`;
+  const fee = {
+    key: "fare_extras",
+    fields: [
+      { path: "night_start_hour", unit: "hour", min: 0, max: 23, step: 1 },
+      { path: "vat_rate", unit: "rate", min: 0, max: 0.5, step: 0.0001 },
+      { path: "recommend_bicycle_max_km", unit: "km", min: 0, max: 500, step: 0.1 },
+    ],
+  } as unknown as Fee;
+  it("maps the hour unit to a whole-number input and keeps rates as percent", () => {
+    const defs = fieldDefs(fee);
+    expect(defs.map((d) => d.unit)).toEqual(["hour", "pct", "km"]);
+    expect(defs[0]).toMatchObject({ min: 0, max: 23, step: 1, label: "night_start_hour" });
+    expect(formToValue(defs, { night_start_hour: "22", vat_rate: "19", recommend_bicycle_max_km: "5" })).toEqual({
+      night_start_hour: 22,
+      vat_rate: 0.19,
+      recommend_bicycle_max_km: 5,
+    });
+  });
+  it("maps the kg unit and defaults a leg stored without weight fields to 0", () => {
+    const leg = {
+      key: "courier_fare",
+      fields: [
+        { path: "motorcycle.free_kg", unit: "kg", min: 0, max: 1000, step: 0.1 },
+        { path: "motorcycle.night_per_km", unit: "da", min: 0, max: 1000, step: 0.01 },
+      ],
+    } as unknown as Fee;
+    const defs = fieldDefs(leg);
+    expect(defs.map((d) => [d.unit, d.classCode, d.label])).toEqual([
+      ["kg", "motorcycle", "free_kg"],
+      ["da", "motorcycle", "night_per_km"],
+    ]);
+    expect(valueToForm(defs, { motorcycle: { base: 1 } } as never)).toEqual({ motorcycle_free_kg: "0", motorcycle_night_per_km: "0" });
+  });
+  it("describes fare extras and the traffic surcharge", () => {
+    const extras = { night_start_hour: 22, night_end_hour: 6, female_rider_fee: 50, vat_rate: 0.19, recommend_bicycle_max_km: 5, recommend_motorcycle_max_km: 15 };
+    const lines = formatValueLines("fare_extras", extras as never, t);
+    expect(lines[0]).toContain("fmt.extras_vat");
+    expect(lines[1]).toContain("fmt.extras_night");
+    expect(formatValueLines("fare_extras", { ...extras, night_end_hour: 22 } as never, t)[1]).toBe("fmt.extras_no_night");
+    expect(formatValueShort("fare_extras", extras as never, t)).toContain("19%");
+    expect(formatValueInline("traffic_surcharge", { active: true, amount: 10, every_km: 3 } as never, t)).toContain("fmt.traffic_on");
+    expect(formatValueInline("traffic_surcharge", { active: false, amount: 10, every_km: 3 } as never, t)).toContain("fmt.traffic_off");
+  });
+  it("adds night and weight to a fare line only when set", () => {
+    const leg = { base: 0, included_km: 0, per_km: 20, max_km: 40, night_per_km: 15, free_kg: 2, per_kg: 20, max_kg: 5 };
+    const line = formatValueInline("ride_fare", { motorcycle: leg } as never, t, (c) => c);
+    expect(line).toContain("fmt.per_night");
+    expect(line).toContain("fmt.weight");
+    expect(line).toContain("fmt.max_kg");
+    expect(formatValueInline("ride_fare", { motorcycle: { ...leg, night_per_km: 0, per_kg: 0, max_kg: 0 } } as never, t, (c) => c)).not.toContain("fmt.per_night");
   });
 });

@@ -18,6 +18,8 @@ export const PRICING_KEYS = [
   "service_area",
   "zone_defaults",
   "store_delivery",
+  "fare_extras",
+  "traffic_surcharge",
 ] as const;
 export type PricingKey = (typeof PRICING_KEYS)[number];
 
@@ -30,6 +32,14 @@ export interface FareTier {
   max_km: number;
   /** DA per driving minute (0 = off). Absent on rows stored before zone pricing. */
   per_minute?: number;
+  /** DA added per charged km at night. Absent on rows stored before the 2026-12 price sheet. */
+  night_per_km?: number;
+  /** Parcel kg carried at no extra (courier). Absent on older rows. */
+  free_kg?: number;
+  /** DA per started kg above `free_kg`. Absent on older rows. */
+  per_kg?: number;
+  /** Heaviest parcel in kg, 0 = no limit. Absent on older rows. */
+  max_kg?: number;
 }
 
 export type RoundingMode = "up" | "nearest" | "down";
@@ -53,6 +63,18 @@ export type FareLegs = Record<string, FareTier>;
 
 export type StoreDeliveryMode = "merchant" | "distance";
 
+/** Ride and courier extras (`fare_extras`): night window (Algeria time), female rider fee, VAT, "Recommended" bands. */
+export interface FareExtras {
+  /** 0–23. The window may wrap midnight; start = end means no night. */
+  night_start_hour: number;
+  night_end_hour: number;
+  female_rider_fee: number;
+  /** Rate fraction (0.19 = 19%). */
+  vat_rate: number;
+  recommend_bicycle_max_km: number;
+  recommend_motorcycle_max_km: number;
+}
+
 export interface FeeValueMap {
   service_fee: { amount: number };
   /** `extra_stop_fee` plus one leg per vehicle class. */
@@ -73,6 +95,9 @@ export interface FeeValueMap {
   zone_defaults: { unzoned_tier: string };
   /** Marketplace delivery fee: `mode`, clamp, plus one leg per `store` class (distance mode). */
   store_delivery: { mode: StoreDeliveryMode; min_fee: number; max_fee: number; [cls: string]: FareTier | number | string };
+  fare_extras: FareExtras;
+  /** High traffic, cars only: `amount` DA for every full `every_km` while `active`. */
+  traffic_surcharge: { active: boolean; amount: number; every_km: number };
 }
 /** A fee value — shape depends on the key (see FeeValueMap). */
 export type FeeValue = FeeValueMap[PricingKey];
@@ -90,7 +115,7 @@ export type Scopes = {
 export type FeeField = {
   /** Dotted path into the value, e.g. "amount", "bicycle.base". */
   path: string;
-  unit: "da" | "rate" | "km" | "multiplier" | "kmh" | "min" | "bool" | "choice" | "tier";
+  unit: "da" | "rate" | "km" | "multiplier" | "kmh" | "min" | "bool" | "choice" | "tier" | "kg" | "hour";
   /** Bounds are meaningless for bool / choice / tier fields. */
   min: number;
   max: number;
@@ -226,7 +251,8 @@ export type SimLabel =
   | "rider_commission"
   | "platform_share"
   | "stamp_duty"
-  | "agent_tax";
+  | "agent_tax"
+  | "vat";
 
 export type SimulateBody = {
   scenario: SimScenario;
@@ -250,12 +276,31 @@ export type SimulateBody = {
     /** Any vehicle class code. */
     vehicle?: FeeVehicle;
     amount?: number;
+    /** Courier / ride: price at the night rate (default: from `context.at`, else day). */
+    night?: boolean;
+    /** Courier: the parcel's weight in kg. */
+    weight_kg?: number;
+    /** Ride: the customer asked for a female rider. */
+    female_rider_only?: boolean;
   };
 };
 
 export type LatLng = { lat: number; lng: number };
 
-export type BreakdownStep = "base" | "distance" | "time" | "extra_stops" | "dropoff_surcharge" | "multiplier" | "clamp" | "rounding";
+/** Steps of the FARE (not of `payer_total`: VAT and the service fee come on top). */
+export type BreakdownStep =
+  | "base"
+  | "distance"
+  | "time"
+  | "night"
+  | "weight"
+  | "traffic"
+  | "extra_stops"
+  | "dropoff_surcharge"
+  | "female_rider"
+  | "multiplier"
+  | "clamp"
+  | "rounding";
 export type BreakdownLine = { step: BreakdownStep; amount: number };
 
 /** Where a point is priced: `place` of a simulate result. */
@@ -271,8 +316,8 @@ export type SimulateResult = {
   payer_total: number;
   lines: { party: SimParty; label: SimLabel; amount: number }[];
   values: PreviewValue[];
-  unavailable: null | "too_far" | "too_close" | "out_of_service_area";
-  /** Courier / ride / distance-priced store delivery: the fare, step by step. */
+  unavailable: null | "too_far" | "too_close" | "too_heavy" | "out_of_service_area";
+  /** Courier / ride / distance-priced store delivery: the fare, step by step. They sum to the fare, i.e. `payer_total` minus the `vat` and `service_fee` lines. */
   breakdown?: BreakdownLine[];
   place?: SimPlace | null;
   /** Store scenario with a store and a drop-off: how delivery was priced. */
