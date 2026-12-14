@@ -118,7 +118,10 @@ export function FormulaView({
 
   const show = (p: ResolvedParam) => {
     if (p.value === null) return "—";
-    if (typeof p.value === "boolean") return p.value ? t("fmt.service_on") : t("fmt.service_off");
+    if (typeof p.value === "boolean") {
+      if (p.fee === "traffic_surcharge") return t(p.value ? "fields.on" : "fields.off");
+      return p.value ? t("fmt.service_on") : t("fmt.service_off");
+    }
     if (typeof p.value === "string") return t(`choices.${p.label}.${p.value}` as never) as string;
     switch (p.unit) {
       case "da":
@@ -129,6 +132,10 @@ export function FormulaView({
         return `${num(p.value)} ${t("units.kmh")}`;
       case "min":
         return `${num(p.value)} ${t("units.min")}`;
+      case "kg":
+        return `${num(p.value)} ${t("units.kg")}`;
+      case "hour":
+        return `${num(p.value)} ${t("units.hour")}`;
       case "x":
         return `×${num(p.value)}`;
       default:
@@ -333,7 +340,10 @@ export function FormulaView({
                     </div>
                   )}
                   {view.breakdown && view.breakdown.length > 0 ? (
-                    <BreakdownList lines={view.breakdown} />
+                    <div>
+                      <BreakdownList lines={view.breakdown} />
+                      {view.lines.some((l) => l.label === "vat") && <p className="mt-2 text-[11.5px] text-subtext">{t("simulator.breakdown_note")}</p>}
+                    </div>
                   ) : (
                     <Badge>{storeScenario && view.delivery_mode === "merchant" ? t("formula.merchant_no_breakdown") : t("formula.no_breakdown")}</Badge>
                   )}

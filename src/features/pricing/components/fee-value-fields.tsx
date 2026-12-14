@@ -67,7 +67,11 @@ export function FeeValueFields({
             ? t("units.kmh")
             : f.unit === "min"
               ? t("units.min")
-              : t("units.da");
+              : f.unit === "kg"
+                ? t("units.kg")
+                : f.unit === "hour"
+                  ? t("units.hour")
+                  : t("units.da");
 
   const uid = useId().replace(/:/g, "");
   const idOf = (f: FieldDef) => `${uid}-${prefix}${f.name}`.replace(/\./g, "_");
@@ -180,7 +184,7 @@ export function FeeValueFields({
         </div>
       );
     }
-    const whole = f.unit === "kmh" || f.unit === "min";
+    const whole = f.unit === "kmh" || f.unit === "min" || f.unit === "hour";
     return (
       <div key={f.name}>
         {labelRow(f, id)}
@@ -201,7 +205,7 @@ export function FeeValueFields({
                 validate: (v: unknown) => {
                   const n = Number(String(v).replace(",", "."));
                   if (!Number.isFinite(n)) return t("errors.number_named", { field: fieldName(f) });
-                  // km/h and minutes are whole numbers.
+                  // km/h, minutes and hours are whole numbers.
                   if (whole && !Number.isInteger(n)) return t("errors.integer_named", { field: fieldName(f) });
                   if (n < f.min || n > f.max) return t("errors.range_named", { field: fieldName(f), min: f.min, max: f.max, unit: unitLabel(f) });
                   return true;

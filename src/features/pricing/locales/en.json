@@ -27,33 +27,33 @@
     "fees": {
       "service_fee": {
         "name": "Service fee",
-        "desc": "Flat amount charged once per checkout on store and shopper orders",
-        "what": "A small flat fee added to a customer's checkout when they order from stores or use a shopper.",
+        "desc": "Flat amount charged once per request: per checkout on store orders, per courier or ride request",
+        "what": "A small flat fee added to the customer's total: once per checkout for store and shopper orders, and once per courier or ride request.",
         "who_pays": "The customer.",
         "who_earns": "Blink.",
-        "applies_to": "Store orders and shopper orders. Not rides, courier trips or Blink Cash.",
-        "example": "A customer buys from 2 stores in one checkout and the fee is 1.50 DA. They pay 1.50 DA once, not 3 DA.",
-        "caution": "The service fee is charged once per checkout, even when the cart holds several stores."
+        "applies_to": "Store orders, shopper orders, courier and rides. Not Blink Cash.",
+        "example": "A customer buys from 2 stores in one checkout and the fee is 90 DA. They pay 90 DA once, not 180 DA.",
+        "caution": "The service fee is charged once per checkout (or once per courier or ride request), even when the cart holds several stores."
       },
       "courier_fare": {
         "name": "Courier fare",
         "desc": "Delivery price per vehicle: base, included km, price per km, max km",
-        "what": "The price of sending a parcel: a base price, some included kilometres, then a price for every extra km. Each vehicle class has its own prices.",
+        "what": "The price of sending a parcel: a base price, some included kilometres, a price for every extra km, a night extra and a price for heavy parcels. Each vehicle class (bicycle, moto, car) has its own prices.",
         "who_pays": "The customer who sends the parcel.",
         "who_earns": "The rider, after Blink's commission.",
         "applies_to": "Courier orders: a parcel picked up in one place and delivered to one or more places.",
         "example": "Moto: base 250 DA with 3 km included and 40 DA per km after. A 5 km parcel costs 250 + 2 × 40 = 330 DA, before any multiplier.",
-        "caution": "Extra stops add the extra stop fee. A new vehicle class only shows correctly in the latest app."
+        "caution": "Extra stops add the extra stop fee. VAT and the service fee are added on top. A parcel heavier than a vehicle's max weight cannot be ordered with it."
       },
       "ride_fare": {
         "name": "Ride fare",
         "desc": "Ride price: base, included km, price per km, max km",
-        "what": "The price of a passenger ride: a base price, some included kilometres, then a price for every extra km. Each vehicle class has its own prices.",
+        "what": "The price of a passenger ride: a base price, some included kilometres, a price for every extra km and a night extra. Each vehicle class has its own prices.",
         "who_pays": "The passenger.",
         "who_earns": "The rider, after Blink's commission.",
         "applies_to": "Ride requests.",
         "example": "Moto: base 200 DA with 3 km included and 40 DA per km after. A 6 km ride costs 200 + 3 × 40 = 320 DA, before any multiplier.",
-        "caution": "Moto Comfort needs the latest app. Keep it switched off in Vehicles until the update is out."
+        "caution": "VAT and the service fee are added on top. Moto Comfort needs the latest app. Keep it switched off in Vehicles until the update is out."
       },
       "fare_multiplier": {
         "name": "Fare multiplier",
@@ -181,6 +181,26 @@
         "applies_to": "Store orders in the marketplace.",
         "example": "Distance mode with base 250 DA, 3 km included and 40 DA per km: a store 5 km away charges 330 DA. In merchant mode it charges its own fee, for example 200 DA.",
         "caution": "Distance mode needs the latest app. Keep every zone on merchant mode until customers have updated."
+      },
+      "fare_extras": {
+        "name": "Ride & courier extras",
+        "desc": "Night hours, female rider fee, VAT and the distances behind the Recommended vehicle",
+        "what": "The extras on top of the per-vehicle rates: when night starts and ends (Algeria time), the fee for asking a female rider, VAT charged on every ride and courier fare, and the distances behind the \"Recommended\" vehicle badge in the app.",
+        "who_pays": "The customer. VAT goes to the state; the female rider fee is part of the ride fare.",
+        "who_earns": "Blink for VAT collection; the rider and Blink share the female rider fee like the rest of the fare.",
+        "applies_to": "Courier and ride requests. One set of values for everywhere, unless a zone, tier or wilaya has its own.",
+        "example": "VAT 19% on a 330 DA fare is 62.70 DA. Night from 22 to 6 applies the night extra per km to trips in those hours.",
+        "caution": "The night window may cross midnight (start 22, end 6). Same start and end hour means no night. VAT applies to every ride and courier fare, so test changes in the Simulator."
+      },
+      "traffic_surcharge": {
+        "name": "High traffic (cars)",
+        "desc": "Extra charge for car trips while traffic is heavy, switched on by staff",
+        "what": "While it is on, car trips pay an extra amount for every full block of kilometres. It is off by default.",
+        "who_pays": "The customer, inside the fare.",
+        "who_earns": "Shared between the rider and Blink, like the rest of the fare.",
+        "applies_to": "Car rides and car courier trips. Switch it on for one zone or a time window with a custom price.",
+        "example": "On, 10 DA every 3 km: a 7 km car trip has 2 full blocks and pays 20 DA extra.",
+        "caution": "Off for everyone until you switch it on. Prefer a custom price for one zone and dates so it stops by itself."
       }
     },
     "fields": {
@@ -211,7 +231,19 @@
       "off": "Off",
       "mode": "Pricing mode",
       "min_fee": "Minimum fee (0 = none)",
-      "max_fee": "Maximum fee (0 = no cap)"
+      "max_fee": "Maximum fee (0 = no cap)",
+      "night_per_km": "Night extra per km",
+      "free_kg": "Free weight (kg)",
+      "per_kg": "Price per extra kg",
+      "max_kg": "Max parcel weight (kg, 0 = no limit)",
+      "night_start_hour": "Night starts at (hour)",
+      "night_end_hour": "Night ends at (hour)",
+      "female_rider_fee": "Female rider fee",
+      "vat_rate": "VAT",
+      "recommend_bicycle_max_km": "Recommend bicycle up to (km)",
+      "recommend_motorcycle_max_km": "Recommend moto up to (km)",
+      "active": "High traffic is on",
+      "every_km": "Charge for every (km)"
     },
     "vehicle": {
       "bicycle": "Bicycle",
@@ -222,7 +254,9 @@
       "da": "DA",
       "km": "km",
       "kmh": "km/h",
-      "min": "min"
+      "min": "min",
+      "kg": "kg",
+      "hour": "h"
     },
     "fmt": {
       "fare": "{base} + {perKm}/km beyond {included} km (max {max} km)",
@@ -235,7 +269,17 @@
         "merchant": "Merchant's fee",
         "distance": "By distance"
       },
-      "store_clamp": "min {min} · max {max}"
+      "store_clamp": "min {min} · max {max}",
+      "per_night": "+ {night}/km at night",
+      "weight": "{free} kg free, then {perKg}/kg",
+      "max_kg": "max {max} kg",
+      "extras_vat": "VAT {rate}",
+      "extras_no_night": "No night rate",
+      "extras_night": "Night from {start}h to {end}h",
+      "extras_female": "Female rider +{fee}",
+      "extras_recommend": "Recommended: bicycle up to {bike} km, moto up to {moto} km",
+      "traffic_on": "On: {amount} every {km} km",
+      "traffic_off": "Off"
     },
     "example": {
       "before": "Now",
@@ -457,7 +501,9 @@
       "dues_payment_fee_rate": "Paying {input} of dues costs {output}",
       "fare_formula": "{km} km by {vehicle}: {output}",
       "dropoff_surcharge": "{output} at the drop-off",
-      "store_delivery": "{km} km by {vehicle}: {output}"
+      "store_delivery": "{km} km by {vehicle}: {output}",
+      "fare_extras": "VAT on a {input} ride: {output}",
+      "traffic_surcharge": "A 5 km car trip pays {output} extra while it is on"
     },
     "extend": {
       "label": "Extend",
@@ -560,13 +606,15 @@
         "rider_commission": "Commission",
         "platform_share": "Platform share",
         "stamp_duty": "Stamp duty",
-        "agent_tax": "Withholding tax"
+        "agent_tax": "Withholding tax",
+        "vat": "VAT"
       },
       "values_used": "Values used ({count})",
       "unavailable": {
         "too_far": "This distance is beyond the maximum for this service, so there is no price.",
         "too_close": "The pickup and drop-off are too close for a ride, so there is no price.",
-        "out_of_service_area": "This place is outside the service area, so there is no price."
+        "out_of_service_area": "This place is outside the service area, so there is no price.",
+        "too_heavy": "This parcel is heavier than the vehicle takes, so there is no price."
       },
       "store": "Store",
       "store_none": "No specific store",
@@ -586,14 +634,23 @@
         "dropoff_surcharge": "Drop-off surcharge",
         "multiplier": "Multiplier",
         "clamp": "Min / max fare",
-        "rounding": "Rounding"
+        "rounding": "Rounding",
+        "night": "Night extra",
+        "weight": "Weight",
+        "traffic": "High traffic",
+        "female_rider": "Female rider"
       },
       "store_route_hint": "Optional: click the map to set the store and the customer's drop-off",
       "store_route_hint_store": "The chosen store is the pickup: click the map for the customer's drop-off",
       "store_point": "Store",
       "customer_point": "Customer",
       "store_km_from_map": "With a store and a drop-off, the server prices delivery by the store's marketplace rule.",
-      "delivery_priced": "Delivery priced"
+      "delivery_priced": "Delivery priced",
+      "night": "Night rate",
+      "night_hint": "Night is taken from the date and time above. Switch it on to force the night rate.",
+      "female_rider": "Female rider",
+      "weight_kg": "Parcel weight (kg)",
+      "breakdown_note": "These steps add up to the fare. VAT and the service fee are added on top."
     },
     "choices": {
       "rounding_mode": {
@@ -661,7 +718,8 @@
           "too_far": "too far",
           "too_close": "too close",
           "out_of_service_area": "not served",
-          "unknown": "n/a"
+          "unknown": "n/a",
+          "too_heavy": "too heavy"
         },
         "merchant_fee": "merchant's fee",
         "set_zone_prices": "Set prices for {zone}",
@@ -723,7 +781,7 @@
         },
         "raw": {
           "title": "Raw price",
-          "desc": "Base + km beyond the included ones × price per km + minutes × price per minute + extra stops + drop-off surcharge."
+          "desc": "Base + km beyond the included ones × price per km + minutes × price per minute + night extra + weight + high traffic + extra stops + drop-off surcharge + female rider fee. VAT and the service fee are added after the fare."
         },
         "scale": {
           "title": "Multiplier",
@@ -764,7 +822,13 @@
         "rounding_mode": "Rounding mode",
         "mode": "Pricing mode",
         "min_fee": "Marketplace min fee",
-        "max_fee": "Marketplace max fee"
+        "max_fee": "Marketplace max fee",
+        "night_start_hour": "Night starts (hour)",
+        "night_end_hour": "Night ends (hour)",
+        "female_rider_fee": "Female rider fee",
+        "traffic_active": "High traffic",
+        "traffic_amount": "Traffic amount",
+        "traffic_every_km": "Traffic every (km)"
       },
       "example_title": "Worked example",
       "example_desc": "Computed by the server with today's prices, step by step.",
@@ -893,7 +957,19 @@
       "unzoned_tier": "The tier used for any point outside every drawn zone. Usually the cheapest kind of place, such as Rural.",
       "mode": "How the delivery fee is decided. See the two options below.",
       "min_fee": "Delivery is never cheaper than this, in DA, in both modes. 0 means no minimum. For example 100 DA.",
-      "max_fee": "Delivery is never dearer than this, in DA, in both modes. 0 means no cap. For example 600 DA."
+      "max_fee": "Delivery is never dearer than this, in DA, in both modes. 0 means no cap. For example 600 DA.",
+      "night_per_km": "DA added for every charged km during the night hours. 0 means no night extra. For example 15 DA/km.",
+      "free_kg": "Parcel weight carried at no extra price, in kg. For example 2 kg.",
+      "per_kg": "DA for every started kg above the free weight. For example 20 DA/kg.",
+      "max_kg": "Heaviest parcel this vehicle takes, in kg. 0 means no limit. Heavier parcels cannot be ordered with it.",
+      "night_start_hour": "Hour of the day when night starts, Algeria time, from 0 to 23. For example 22.",
+      "night_end_hour": "Hour of the day when night ends, Algeria time, from 0 to 23. It can be earlier than the start (night crosses midnight). Same as the start means no night.",
+      "female_rider_fee": "DA added to a ride when the customer asks for a female rider. For example 50 DA.",
+      "vat_rate": "VAT charged on top of every ride and courier fare. For example 19% on 330 DA is 62.70 DA.",
+      "recommend_bicycle_max_km": "Trips up to this distance show Bicycle as the Recommended vehicle in the app, in km. For example 5 km.",
+      "recommend_motorcycle_max_km": "Trips up to this distance show Moto as Recommended, in km. Longer trips recommend Car. For example 15 km.",
+      "active": "On: car trips pay the extra below. Off: no traffic charge.",
+      "every_km": "The extra is charged for every full block of this many km. For example 3 km."
     },
     "choices_help": {
       "rounding_mode": {
@@ -1028,7 +1104,7 @@
         "intro": "Courier and ride fares are built in six steps, always in this order:",
         "s1": "Measure the road distance: straight-line km times the road factor.",
         "s2": "Estimate the driving time from the distance and the vehicle speed.",
-        "s3": "Add the base price, the km beyond the included ones, any time charge, extra stops and the drop-off surcharge.",
+        "s3": "Add the base price, the km beyond the included ones, any time charge, the night extra, parcel weight, high traffic, extra stops, the drop-off surcharge and the female rider fee. VAT and the service fee come on top of the fare.",
         "s4": "Multiply by the fare multiplier (a surge or a discount).",
         "s5": "Keep the result between the minimum and the maximum fare.",
         "s6": "Round to the rounding step (up, nearest or down).",

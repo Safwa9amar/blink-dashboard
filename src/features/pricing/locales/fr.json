@@ -27,33 +27,33 @@
     "fees": {
       "service_fee": {
         "name": "Frais de service",
-        "desc": "Montant fixe par paiement sur les commandes magasin et shopper",
-        "what": "Un petit montant fixe ajouté au paiement du client quand il commande dans des magasins ou utilise un shopper.",
+        "desc": "Montant fixe facturé une fois par demande : par commande magasin, par coursier ou par course",
+        "what": "Un petit montant fixe ajouté au total du client : une fois par commande pour les magasins et le shopper, et une fois par demande de coursier ou de course.",
         "who_pays": "Le client.",
         "who_earns": "Blink.",
-        "applies_to": "Commandes magasin et commandes shopper. Pas les courses, les livraisons coursier ni Blink Cash.",
-        "example": "Un client achète dans 2 magasins en un seul paiement et les frais sont de 1,50 DA. Il paie 1,50 DA une fois, pas 3 DA.",
-        "caution": "Les frais de service sont facturés une seule fois par paiement, même si le panier contient plusieurs magasins."
+        "applies_to": "Commandes magasin, shopper, coursier et courses. Pas Blink Cash.",
+        "example": "Un client achète dans 2 magasins en une commande et les frais sont de 90 DA. Il paie 90 DA une fois, pas 180 DA.",
+        "caution": "Les frais de service sont facturés une fois par commande (ou une fois par demande de coursier ou de course), même si le panier contient plusieurs magasins."
       },
       "courier_fare": {
         "name": "Tarif coursier",
         "desc": "Prix de livraison par véhicule : base, km inclus, prix par km, km max",
-        "what": "Le prix pour envoyer un colis : un prix de base, des kilomètres inclus, puis un prix pour chaque km en plus. Chaque classe de véhicule a ses propres prix.",
+        "what": "Le prix pour envoyer un colis : un prix de base, des kilomètres inclus, un prix par km en plus, un supplément de nuit et un prix pour les colis lourds. Chaque classe de véhicule (vélo, moto, voiture) a ses propres prix.",
         "who_pays": "Le client qui envoie le colis.",
         "who_earns": "Le livreur, après la commission de Blink.",
         "applies_to": "Commandes coursier : un colis récupéré à un endroit et livré à un ou plusieurs autres.",
         "example": "Moto : base 250 DA avec 3 km inclus puis 40 DA par km. Un colis de 5 km coûte 250 + 2 × 40 = 330 DA, avant tout multiplicateur.",
-        "caution": "Les arrêts supplémentaires ajoutent les frais d'arrêt. Une nouvelle classe de véhicule ne s'affiche correctement que dans la dernière version de l'app."
+        "caution": "Les arrêts supplémentaires ajoutent le prix d'arrêt. La TVA et les frais de service s'ajoutent. Un colis plus lourd que le poids max d'un véhicule ne peut pas être commandé avec lui."
       },
       "ride_fare": {
         "name": "Tarif course",
         "desc": "Prix de la course : base, km inclus, prix par km, km max",
-        "what": "Le prix d'une course de passager : un prix de base, des kilomètres inclus, puis un prix pour chaque km en plus. Chaque classe de véhicule a ses propres prix.",
+        "what": "Le prix d'une course : un prix de base, des kilomètres inclus, un prix par km en plus et un supplément de nuit. Chaque classe de véhicule a ses propres prix.",
         "who_pays": "Le passager.",
         "who_earns": "Le livreur, après la commission de Blink.",
         "applies_to": "Demandes de course.",
         "example": "Moto : base 200 DA avec 3 km inclus puis 40 DA par km. Une course de 6 km coûte 200 + 3 × 40 = 320 DA, avant tout multiplicateur.",
-        "caution": "Moto Confort nécessite la dernière version de l'app. Gardez-la désactivée dans Véhicules jusqu'à la sortie de la mise à jour."
+        "caution": "La TVA et les frais de service s'ajoutent. Moto Confort nécessite la dernière version de l'app. Gardez-la désactivée dans Véhicules tant que la mise à jour n'est pas sortie."
       },
       "fare_multiplier": {
         "name": "Multiplicateur de tarif",
@@ -181,6 +181,26 @@
         "applies_to": "Commandes magasin de la marketplace.",
         "example": "Mode distance avec base 250 DA, 3 km inclus et 40 DA par km : un magasin à 5 km facture 330 DA. En mode marchand, il facture ses propres frais, par exemple 200 DA.",
         "caution": "Le mode distance nécessite la dernière version de l'app. Gardez toutes les zones en mode marchand tant que les clients n'ont pas mis à jour."
+      },
+      "fare_extras": {
+        "name": "Extras course et coursier",
+        "desc": "Heures de nuit, supplément conductrice, TVA et distances du véhicule recommandé",
+        "what": "Les extras en plus des tarifs par véhicule : début et fin de la nuit (heure d'Algérie), supplément quand on demande une conductrice, TVA sur chaque course et livraison, et distances derrière le badge « Recommandé » dans l'app.",
+        "who_pays": "Le client. La TVA revient à l'État ; le supplément conductrice fait partie du tarif de la course.",
+        "who_earns": "Blink pour la collecte de la TVA ; le livreur et Blink se partagent le supplément conductrice comme le reste du tarif.",
+        "applies_to": "Demandes de coursier et de course. Une seule valeur pour tout le pays, sauf si une zone, un niveau ou une wilaya a la sienne.",
+        "example": "Une TVA de 19 % sur un tarif de 330 DA fait 62,70 DA. La nuit de 22 h à 6 h applique le supplément de nuit par km aux trajets de ces heures.",
+        "caution": "La nuit peut passer minuit (début 22, fin 6). Même heure de début et de fin : pas de nuit. La TVA s'applique à chaque course et livraison, testez les changements dans le Simulateur."
+      },
+      "traffic_surcharge": {
+        "name": "Forte circulation (voitures)",
+        "desc": "Supplément pour les trajets en voiture quand la circulation est dense, activé par le personnel",
+        "what": "Quand il est activé, les trajets en voiture paient un supplément pour chaque tranche complète de kilomètres. Désactivé par défaut.",
+        "who_pays": "Le client, dans le tarif.",
+        "who_earns": "Partagé entre le livreur et Blink, comme le reste du tarif.",
+        "applies_to": "Courses en voiture et livraisons en voiture. Activez-le pour une zone ou une période avec un prix personnalisé.",
+        "example": "Activé, 10 DA tous les 3 km : un trajet de 7 km en voiture compte 2 tranches complètes et paie 20 DA en plus.",
+        "caution": "Désactivé pour tout le monde tant que vous ne l'activez pas. Préférez un prix personnalisé pour une zone et des dates, pour qu'il s'arrête seul."
       }
     },
     "fields": {
@@ -211,7 +231,19 @@
       "off": "Désactivé",
       "mode": "Mode de tarification",
       "min_fee": "Frais minimum (0 = aucun)",
-      "max_fee": "Frais maximum (0 = sans plafond)"
+      "max_fee": "Frais maximum (0 = sans plafond)",
+      "night_per_km": "Supplément de nuit par km",
+      "free_kg": "Poids gratuit (kg)",
+      "per_kg": "Prix par kg en plus",
+      "max_kg": "Poids max du colis (kg, 0 = sans limite)",
+      "night_start_hour": "La nuit commence à (heure)",
+      "night_end_hour": "La nuit finit à (heure)",
+      "female_rider_fee": "Supplément conductrice",
+      "vat_rate": "TVA",
+      "recommend_bicycle_max_km": "Recommander le vélo jusqu'à (km)",
+      "recommend_motorcycle_max_km": "Recommander la moto jusqu'à (km)",
+      "active": "Forte circulation activée",
+      "every_km": "Facturer tous les (km)"
     },
     "vehicle": {
       "bicycle": "Vélo",
@@ -222,7 +254,9 @@
       "da": "DA",
       "km": "km",
       "kmh": "km/h",
-      "min": "min"
+      "min": "min",
+      "kg": "kg",
+      "hour": "h"
     },
     "fmt": {
       "fare": "{base} + {perKm}/km au-delà de {included} km (max {max} km)",
@@ -235,7 +269,17 @@
         "merchant": "Tarif du marchand",
         "distance": "À la distance"
       },
-      "store_clamp": "min {min} · max {max}"
+      "store_clamp": "min {min} · max {max}",
+      "per_night": "+ {night}/km la nuit",
+      "weight": "{free} kg gratuits, puis {perKg}/kg",
+      "max_kg": "max {max} kg",
+      "extras_vat": "TVA {rate}",
+      "extras_no_night": "Pas de tarif de nuit",
+      "extras_night": "Nuit de {start} h à {end} h",
+      "extras_female": "Conductrice +{fee}",
+      "extras_recommend": "Recommandé : vélo jusqu'à {bike} km, moto jusqu'à {moto} km",
+      "traffic_on": "Activé : {amount} tous les {km} km",
+      "traffic_off": "Désactivé"
     },
     "example": {
       "before": "Actuel",
@@ -457,7 +501,9 @@
       "dues_payment_fee_rate": "Payer {input} de dus coûte {output}",
       "fare_formula": "{km} km en {vehicle} : {output}",
       "dropoff_surcharge": "{output} à la destination",
-      "store_delivery": "{km} km en {vehicle} : {output}"
+      "store_delivery": "{km} km en {vehicle} : {output}",
+      "fare_extras": "TVA sur une course de {input} : {output}",
+      "traffic_surcharge": "Un trajet de 5 km en voiture paie {output} en plus quand il est activé"
     },
     "extend": {
       "label": "Prolonger",
@@ -560,13 +606,15 @@
         "rider_commission": "Commission",
         "platform_share": "Part plateforme",
         "stamp_duty": "Droit de timbre",
-        "agent_tax": "Retenue à la source"
+        "agent_tax": "Retenue à la source",
+        "vat": "TVA"
       },
       "values_used": "Valeurs utilisées ({count})",
       "unavailable": {
         "too_far": "Cette distance dépasse le maximum du service : aucun prix.",
         "too_close": "Le départ et la destination sont trop proches pour une course : aucun prix.",
-        "out_of_service_area": "Ce lieu est hors de la zone de service : aucun prix."
+        "out_of_service_area": "Ce lieu est hors de la zone de service : aucun prix.",
+        "too_heavy": "Ce colis est plus lourd que ce que le véhicule accepte : aucun prix."
       },
       "store": "Magasin",
       "store_none": "Aucun magasin précis",
@@ -586,14 +634,23 @@
         "dropoff_surcharge": "Supplément de destination",
         "multiplier": "Multiplicateur",
         "clamp": "Tarif min / max",
-        "rounding": "Arrondi"
+        "rounding": "Arrondi",
+        "night": "Supplément de nuit",
+        "weight": "Poids",
+        "traffic": "Forte circulation",
+        "female_rider": "Conductrice"
       },
       "store_route_hint": "Facultatif : cliquez sur la carte pour placer le magasin et la dépose du client",
       "store_route_hint_store": "Le magasin choisi est le point de départ : cliquez sur la carte pour la dépose du client",
       "store_point": "Magasin",
       "customer_point": "Client",
       "store_km_from_map": "Avec un magasin et une dépose, le serveur calcule la livraison selon la règle marketplace du magasin.",
-      "delivery_priced": "Livraison calculée"
+      "delivery_priced": "Livraison calculée",
+      "night": "Tarif de nuit",
+      "night_hint": "La nuit est déduite de la date et de l'heure ci-dessus. Activez pour forcer le tarif de nuit.",
+      "female_rider": "Conductrice",
+      "weight_kg": "Poids du colis (kg)",
+      "breakdown_note": "Ces étapes donnent le tarif. La TVA et les frais de service s'ajoutent."
     },
     "choices": {
       "rounding_mode": {
@@ -661,7 +718,8 @@
           "too_far": "trop loin",
           "too_close": "trop près",
           "out_of_service_area": "non desservi",
-          "unknown": "n/d"
+          "unknown": "n/d",
+          "too_heavy": "trop lourd"
         },
         "merchant_fee": "tarif du marchand",
         "set_zone_prices": "Définir les prix de {zone}",
@@ -723,7 +781,7 @@
         },
         "raw": {
           "title": "Prix brut",
-          "desc": "Base + km au-delà des km inclus × prix par km + minutes × prix par minute + arrêts supplémentaires + supplément de destination."
+          "desc": "Base + km au-delà des km inclus × prix par km + minutes × prix par minute + supplément de nuit + poids + forte circulation + arrêts supplémentaires + supplément de destination + supplément conductrice. La TVA et les frais de service s'ajoutent au tarif."
         },
         "scale": {
           "title": "Multiplicateur",
@@ -764,7 +822,13 @@
         "rounding_mode": "Mode d'arrondi",
         "mode": "Mode de tarification",
         "min_fee": "Frais min marketplace",
-        "max_fee": "Frais max marketplace"
+        "max_fee": "Frais max marketplace",
+        "night_start_hour": "Début de nuit (heure)",
+        "night_end_hour": "Fin de nuit (heure)",
+        "female_rider_fee": "Supplément conductrice",
+        "traffic_active": "Forte circulation",
+        "traffic_amount": "Montant circulation",
+        "traffic_every_km": "Circulation tous les (km)"
       },
       "example_title": "Exemple chiffré",
       "example_desc": "Calculé par le serveur avec les prix actuels, étape par étape.",
@@ -893,7 +957,19 @@
       "unzoned_tier": "Le niveau utilisé pour tout point hors des zones dessinées. En général le type de lieu le moins cher, comme Rural.",
       "mode": "La façon de décider les frais de livraison. Voir les deux options ci-dessous.",
       "min_fee": "La livraison n'est jamais moins chère que ce montant, en DA, dans les deux modes. 0 signifie aucun minimum. Par exemple 100 DA.",
-      "max_fee": "La livraison n'est jamais plus chère que ce montant, en DA, dans les deux modes. 0 signifie aucun plafond. Par exemple 600 DA."
+      "max_fee": "La livraison n'est jamais plus chère que ce montant, en DA, dans les deux modes. 0 signifie aucun plafond. Par exemple 600 DA.",
+      "night_per_km": "DA ajoutés pour chaque km facturé pendant les heures de nuit. 0 : pas de supplément. Par exemple 15 DA/km.",
+      "free_kg": "Poids du colis transporté sans supplément, en kg. Par exemple 2 kg.",
+      "per_kg": "DA pour chaque kg entamé au-dessus du poids gratuit. Par exemple 20 DA/kg.",
+      "max_kg": "Colis le plus lourd accepté par ce véhicule, en kg. 0 : pas de limite. Un colis plus lourd ne peut pas être commandé avec lui.",
+      "night_start_hour": "Heure où la nuit commence, heure d'Algérie, de 0 à 23. Par exemple 22.",
+      "night_end_hour": "Heure où la nuit finit, heure d'Algérie, de 0 à 23. Elle peut être avant le début (la nuit passe minuit). Identique au début : pas de nuit.",
+      "female_rider_fee": "DA ajoutés à une course quand le client demande une conductrice. Par exemple 50 DA.",
+      "vat_rate": "TVA ajoutée à chaque course et livraison. Par exemple 19 % sur 330 DA font 62,70 DA.",
+      "recommend_bicycle_max_km": "Jusqu'à cette distance, le vélo est affiché « Recommandé » dans l'app, en km. Par exemple 5 km.",
+      "recommend_motorcycle_max_km": "Jusqu'à cette distance, la moto est « Recommandée », en km. Au-delà, c'est la voiture. Par exemple 15 km.",
+      "active": "Activé : les trajets en voiture paient le supplément ci-dessous. Désactivé : aucun supplément.",
+      "every_km": "Le supplément est facturé pour chaque tranche complète de ce nombre de km. Par exemple 3 km."
     },
     "choices_help": {
       "rounding_mode": {
@@ -1028,7 +1104,7 @@
         "intro": "Les tarifs coursier et course se construisent en six étapes, toujours dans cet ordre :",
         "s1": "Mesurer la distance routière : km à vol d'oiseau multipliés par le facteur routier.",
         "s2": "Estimer le temps de conduite à partir de la distance et de la vitesse du véhicule.",
-        "s3": "Ajouter le prix de base, les km au-delà des km inclus, l'éventuel prix au temps, les arrêts supplémentaires et le supplément de livraison.",
+        "s3": "Ajouter le prix de base, les km au-delà des km inclus, l'éventuel prix au temps, le supplément de nuit, le poids du colis, la forte circulation, les arrêts supplémentaires, le supplément de livraison et le supplément conductrice. La TVA et les frais de service s'ajoutent au tarif.",
         "s4": "Multiplier par le multiplicateur de tarif (hausse ou remise).",
         "s5": "Garder le résultat entre le tarif minimum et le tarif maximum.",
         "s6": "Arrondir au pas d'arrondi (au-dessus, au plus proche ou en dessous).",

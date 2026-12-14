@@ -1,4 +1,4 @@
-import type { FareFormula, FareTier, Fee, FeeExample, FeeField, FeeValue, PricingKey, StoreDeliveryMode, TFn } from "./types";
+import type { FareExtras, FareFormula, FareTier, Fee, FeeExample, FeeField, FeeValue, PricingKey, StoreDeliveryMode, TFn } from "./types";
 import { fieldClass, legsOf } from "./vehicle-classes";
 
 /** Resolves a vehicle class code to a display name (see `useClassName`). */
@@ -12,7 +12,7 @@ export const legacyClassName =
 
 // ---- field definitions (driven by the server catalog: `fee.fields`) ---------------------
 
-export type FieldUnit = "pct" | "da" | "km" | "x" | "kmh" | "min" | "bool" | "choice" | "tier";
+export type FieldUnit = "pct" | "da" | "km" | "x" | "kmh" | "min" | "bool" | "choice" | "tier" | "kg" | "hour";
 
 export interface FieldDef {
   /** Flat form-field name (react-hook-form safe, no dots). */
@@ -50,6 +50,8 @@ const UNIT_MAP: Record<FeeField["unit"], FieldUnit> = {
   bool: "bool",
   choice: "choice",
   tier: "tier",
+  kg: "kg",
+  hour: "hour",
 };
 
 /** Input definitions for a fee, from the server's field list (bounds, step, unit). */
@@ -148,12 +150,16 @@ export const formatDa = (n: number, t: TFn) => `${num(n)} ${t("units.da")}`;
 
 function fareLine(name: string, f: FareTier, t: TFn): string {
   const perMin = f.per_minute ? ` ${t("fmt.per_minute", { perMin: formatDa(f.per_minute, t) })}` : "";
+  const night = f.night_per_km ? ` ${t("fmt.per_night", { night: formatDa(f.night_per_km, t) })}` : "";
+  const weight = f.per_kg
+    ? ` ${t("fmt.weight", { free: num(f.free_kg ?? 0), perKg: formatDa(f.per_kg, t) })}${f.max_kg ? ` ${t("fmt.max_kg", { max: num(f.max_kg) })}` : ""}`
+    : "";
   return `${name}: ${t("fmt.fare", {
     base: formatDa(f.base, t),
     perKm: formatDa(f.per_km, t),
     included: num(f.included_km),
     max: num(f.max_km),
-  })}${perMin}`;
+  })}${perMin}${night}${weight}`;
 }
 
 const legLines = (value: unknown, t: TFn, name: ClassNamer) => legsOf(value).map(([code, leg]) => fareLine(name(code), leg, t));
@@ -208,6 +214,21 @@ export function formatValueLines(key: PricingKey, value: FeeValue | null | undef
       const d = value as { amount: number; only_when_tier_changes: boolean };
       return [d.only_when_tier_changes ? t("fmt.surcharge_tier", { amount: formatDa(d.amount, t) }) : formatDa(d.amount, t)];
     }
+    case "fare_extras": {
+      const e = value as FareExtras;
+      return [
+        t("fmt.extras_vat", { rate: formatPct(e.vat_rate) }),
+        e.night_start_hour === e.night_end_hour
+          ? t("fmt.extras_no_night")
+          : t("fmt.extras_night", { start: e.night_start_hour, end: e.night_end_hour }),
+        t("fmt.extras_female", { fee: formatDa(e.female_rider_fee, t) }),
+        t("fmt.extras_recommend", { bike: num(e.recommend_bicycle_max_km), moto: num(e.recommend_motorcycle_max_km) }),
+      ];
+    }
+    case "traffic_surcharge": {
+      const d = value as { active: boolean; amount: number; every_km: number };
+      return [t(d.active ? "fmt.traffic_on" : "fmt.traffic_off", { amount: formatDa(d.amount, t), km: num(d.every_km) })];
+    }
     case "service_area":
       return [t((value as { enabled: boolean }).enabled ? "fmt.service_on" : "fmt.service_off")];
     case "zone_defaults":
@@ -235,6 +256,7 @@ export function formatValueShort(key: PricingKey, value: FeeValue | null | undef
     const bases = legBases(value, t);
     return bases.length ? bases.join(" / ") : t("fmt.store_mode.distance");
   }
+  if (key === "fare_extras") return t("fmt.extras_vat", { rate: formatPct((value as FareExtras).vat_rate) });
   return formatValueLines(key, value, t, names)[0];
 }
 
@@ -267,7 +289,7 @@ export function bigValue(key: PricingKey, value: FeeValue | null | undefined, t:
   const v = value as unknown as Record<string, number>;
   if (key === "fare_multiplier") return `×${Number(v.multiplier).toFixed(2)}`;
   if (key === "fare_formula") return `×${num((value as FareFormula).road_factor)}`;
-  if (key === "ride_fare" || key === "store_delivery") return formatValueShort(key, value, t);
+  if (key === "ride_fare" || key === "store_delivery" || key === "fare_extras") return formatValueShort(key, value, t);
   return formatValueLines(key, value, t)[0];
 }
 

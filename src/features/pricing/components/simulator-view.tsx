@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { useLocale, useTranslations } from "next-intl";
-import { Badge, Card, Segmented, Skeleton, fInput } from "@/components/ui";
+import { Badge, Card, Segmented, Skeleton, Toggle, fInput } from "@/components/ui";
 import { listMerchantStores, simulatePricing, type StoreHit } from "@/app/d/pricing/action";
 import { fromInputDate } from "../cockpit";
 import { formatDa, formatValueInline } from "../format";
@@ -40,6 +40,8 @@ interface SimForm {
   vehicle: string;
   km: string;
   stops: string;
+  /** Courier: parcel weight in kg. */
+  weight_kg: string;
   amount: string;
 }
 
@@ -65,7 +67,7 @@ export function SimulatorView({
   const courierCodes = useServiceClassCodes("courier");
   const rideCodes = useServiceClassCodes("ride");
   const { register, control, setValue } = useForm<SimForm>({
-    defaultValues: { wilaya_code: "", zone_id: "", tier: "", store_id: "", at: "", subtotal: "", delivery_fee: "", vehicle: "", km: "", stops: "", amount: "" },
+    defaultValues: { wilaya_code: "", zone_id: "", tier: "", store_id: "", at: "", subtotal: "", delivery_fee: "", vehicle: "", km: "", stops: "", weight_kg: "", amount: "" },
   });
   const f = useWatch({ control });
   const [scenario, setScenario] = useState<SimScenario>(initialScenario);
@@ -78,6 +80,8 @@ export function SimulatorView({
   const [result, setResult] = useState<SimulateResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [night, setNight] = useState(false);
+  const [femaleRider, setFemaleRider] = useState(false);
   const seq = useRef(0);
 
   // A picked merchant's stores feed the store select.
@@ -101,7 +105,7 @@ export function SimulatorView({
   const storePoints = scenario === "store";
   const pointScenario = tripScenario || storePoints;
   const vehicle = pickVehicle(scenario === "ride" ? rideCodes : courierCodes, f.vehicle);
-  const bodyKey = JSON.stringify([scenario, f, vehicle, storeId, merchant?.id, agent?.id, pickup, dropoff]);
+  const bodyKey = JSON.stringify([scenario, f, vehicle, storeId, merchant?.id, agent?.id, pickup, dropoff, night, femaleRider]);
   useEffect(() => {
     const id = ++seq.current;
     // Any change to the scenario or an input invalidates the previous failure.
@@ -125,6 +129,10 @@ export function SimulatorView({
           ? { subtotal: numOrUndef(f.subtotal ?? ""), delivery_fee: numOrUndef(f.delivery_fee ?? "") }
           : {}),
         ...(tripScenario ? { km: routed ? undefined : numOrUndef(f.km ?? "") } : {}),
+        // Off sends nothing, so the server still decides night from the date.
+        ...(tripScenario && night ? { night: true } : {}),
+        ...(scenario === "courier" ? { weight_kg: numOrUndef(f.weight_kg ?? "") } : {}),
+        ...(scenario === "ride" && femaleRider ? { female_rider_only: true } : {}),
         ...(scenario === "courier" ? { stops: numOrUndef(f.stops ?? ""), vehicle } : {}),
         ...(scenario === "ride" && hasClasses && vehicle ? { vehicle } : {}),
         ...(scenario === "deposit" || scenario === "withdrawal" ? { amount: numOrUndef(f.amount ?? "") } : {}),
@@ -256,6 +264,7 @@ export function SimulatorView({
               </div>
               {!routed && label(t("simulator.km"), numInput("km", "5"))}
               {label(t("simulator.stops"), numInput("stops", "1"))}
+              {label(t("simulator.weight_kg"), numInput("weight_kg", "1"))}
             </>
           )}
           {scenario === "ride" && hasClasses && (
@@ -265,6 +274,21 @@ export function SimulatorView({
             </div>
           )}
           {scenario === "ride" && !routed && label(t("simulator.km"), numInput("km", "5"))}
+          {tripScenario && (
+            <div className="sm:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5">
+                <span className="text-[13px] text-text">{t("simulator.night")}</span>
+                <Toggle on={night} onClick={() => setNight((v) => !v)} label={t("simulator.night")} />
+              </div>
+              {scenario === "ride" && (
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5">
+                  <span className="text-[13px] text-text">{t("simulator.female_rider")}</span>
+                  <Toggle on={femaleRider} onClick={() => setFemaleRider((v) => !v)} label={t("simulator.female_rider")} />
+                </div>
+              )}
+              <p className="text-[11.5px] text-subtext sm:col-span-2">{t("simulator.night_hint")}</p>
+            </div>
+          )}
           {(scenario === "deposit" || scenario === "withdrawal") && (
             <>
               {label(t("simulator.amount"), numInput("amount", "1000"))}
@@ -354,6 +378,9 @@ export function SimulatorView({
                   <div className="mb-5">
                     <p className="text-[12px] font-bold text-text mb-2">{t("simulator.breakdown")}</p>
                     <BreakdownList lines={result.breakdown} />
+                    {lines.some((l) => l.label === "vat") && (
+                      <p className="mt-2 text-[11.5px] text-subtext">{t("simulator.breakdown_note")}</p>
+                    )}
                   </div>
                 )}
                 {total > 0 && (

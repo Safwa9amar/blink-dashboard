@@ -120,12 +120,25 @@ describe("pricing locales", () => {
       "base", "included_km", "per_km", "per_minute", "max_km", "road_factor", "rounding_step", "rounding_mode", "min_fare", "max_fare",
       "min_ride_km", "speed_kmh", "stop_minutes", "boarding_minutes", "extra_stop_fee", "amount", "rate", "multiplier",
       "only_when_tier_changes", "enabled", "unzoned_tier", "mode", "min_fee", "max_fee",
+      "night_per_km", "free_kg", "per_kg", "max_kg", "night_start_hour", "night_end_hour", "female_rider_fee", "vat_rate",
+      "recommend_bicycle_max_km", "recommend_motorcycle_max_km", "active", "every_km",
     ];
     for (const l of ["en", "fr", "ar"] as const) {
       for (const k of inputs) expect(L[l][`pricing.fieldHelp.${k}`], `${l} ${k}`).toBeTruthy();
       for (const o of ["up", "nearest", "down"]) expect(L[l][`pricing.choices_help.rounding_mode.${o}`]).toBeTruthy();
       for (const o of ["merchant", "distance"]) expect(L[l][`pricing.choices_help.mode.${o}`]).toBeTruthy();
     }
+  });
+  it("label every new field, step, line and unit", () => {
+    const keys = [
+      ...["night_per_km", "free_kg", "per_kg", "max_kg", "night_start_hour", "night_end_hour", "female_rider_fee", "vat_rate", "recommend_bicycle_max_km", "recommend_motorcycle_max_km", "active", "every_km"].map((k) => `pricing.fields.${k}`),
+      ...["base", "distance", "time", "night", "weight", "traffic", "extra_stops", "dropoff_surcharge", "female_rider", "multiplier", "clamp", "rounding"].map((k) => `pricing.simulator.steps.${k}`),
+      ...["too_far", "too_close", "too_heavy", "out_of_service_area"].map((k) => `pricing.simulator.unavailable.${k}`),
+      "pricing.simulator.lines.vat",
+      "pricing.units.kg",
+      "pricing.units.hour",
+    ];
+    for (const l of ["en", "fr", "ar"] as const) for (const k of keys) expect(L[l][k], `${l} ${k}`).toBeTruthy();
   });
   it("keep the same placeholders and tags in every language", () => {
     const sig = (s: string) => (s.match(/\{[a-z_]+|<\/?[a-z]+>/gi) ?? []).map((x) => x.replace(/^\{/, "{")).sort().join(",");
