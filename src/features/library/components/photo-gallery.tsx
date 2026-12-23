@@ -1,14 +1,15 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button, DashIcon, fInput } from "@/components/ui";
 import type { TFn } from "../data";
 
 // Product photo gallery: a grid of tiles (photos[0] is the cover) with hover
 // actions (set-as-cover, remove), a dashed "add" tile that opens a multi-file
-// picker, and a URL-paste row. Fully controlled via `photos` / `onChange`.
+// picker, and a URL-paste row. A copied image pasted anywhere on the page
+// (⌘V / Ctrl+V) uploads like a picked file. Fully controlled via `photos` / `onChange`.
 // Photos upload straight to Supabase Storage through `onUpload` (signed URL).
 export function PhotoGallery({
   t,
@@ -30,13 +31,13 @@ export function PhotoGallery({
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [url, setUrl] = useState("");
+  const urlRef = useRef<HTMLInputElement>(null);
 
   const room = max - photos.length;
   const canAdd = room > 0;
 
-  async function onPick(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? []).slice(0, room);
-    e.target.value = "";
+  async function addFiles(list: File[]) {
+    const files = list.slice(0, room);
     if (!files.length) return;
     setErr(null);
     setBusy(true);
@@ -50,6 +51,41 @@ export function PhotoGallery({
       setBusy(false);
     }
   }
+
+  function onPick(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(e.target.files ?? []);
+    e.target.value = "";
+    void addFiles(files);
+  }
+
+  // Paste a copied image (screenshot, "Copy image" in a browser, a file from
+  // Finder). Inside a text field we only take it when the clipboard holds no
+  // text, so pasting text that comes with an image still pastes the text.
+  const addFilesRef = useRef(addFiles);
+  useEffect(() => {
+    addFilesRef.current = addFiles;
+  });
+  useEffect(() => {
+    if (!canAdd) return;
+    function onPaste(e: ClipboardEvent) {
+      if (busy || !e.clipboardData) return;
+      const images = Array.from(e.clipboardData.files).filter((f) => f.type.startsWith("image/"));
+      if (!images.length) return;
+      const el = e.target as HTMLElement | null;
+      const editable =
+        !!el && el !== urlRef.current && (el.isContentEditable || el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+      if (editable && e.clipboardData.getData("text/plain").trim()) return;
+      e.preventDefault();
+      void addFilesRef.current(
+        images.map((f, i) => {
+          const ext = f.type.split("/")[1]?.replace("jpeg", "jpg") || "png";
+          return new File([f], `pasted-${Date.now()}-${i}.${ext}`, { type: f.type });
+        }),
+      );
+    }
+    document.addEventListener("paste", onPaste);
+    return () => document.removeEventListener("paste", onPaste);
+  }, [canAdd, busy]);
 
   const removeAt = (i: number) => onChange(photos.filter((_, idx) => idx !== i));
   const makeCover = (i: number) => onChange([photos[i], ...photos.filter((_, idx) => idx !== i)]);
@@ -136,6 +172,7 @@ export function PhotoGallery({
       {canAdd && (
         <div className="flex gap-2 mt-3">
           <input
+            ref={urlRef}
             className={fInput}
             value={url}
             onChange={(e) => setUrl(e.target.value)}
